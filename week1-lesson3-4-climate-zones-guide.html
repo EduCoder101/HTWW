@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate Zones Guide &middot; Week 1, Lesson 3-4 &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --zone-trop:#d3572e;
+    --zone-temp:#3e8e5a;
+    --zone-polar:#4a7fd4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;flex-wrap:wrap;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+  .back-link{
+    margin-left:auto;color:#fff;text-decoration:none;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.95rem;
+    background:var(--charcoal-2);border:1px solid #4a4b57;
+    padding:8px 18px;border-radius:999px;white-space:nowrap;
+  }
+  .back-link:hover{background:#3c3d47;}
+
+  /* ---------- sticky section nav ---------- */
+  .guide-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:2px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .guide-nav a{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);text-decoration:none;
+    padding:8px 13px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .guide-nav a:hover{color:var(--ink);}
+  .guide-nav a.active{color:var(--ink);border-color:var(--teal);}
+
+  /* ---------- main ---------- */
+  main{padding:36px 24px 80px;}
+  section{max-width:960px;margin:0 auto 44px auto;scroll-margin-top:70px;}
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:36px 44px;position:relative;
+  }
+  .card h2{font-size:2rem;margin-bottom:14px;}
+  .card h3{font-size:1.4rem;margin:18px 0 8px 0;}
+  .card p, .card li{font-size:1.3rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:8px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  .callout{
+    border-radius:12px;padding:18px 24px;margin:18px 0;
+    font-size:1.25rem;
+  }
+  .callout .co-title{font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+
+  .link-btn{
+    display:inline-block;text-decoration:none;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    padding:10px 24px;border-radius:999px;color:#fff;background:var(--teal);
+  }
+  .link-btn:hover{filter:brightness(1.08);}
+
+  .corner-ic{position:absolute;top:24px;right:28px;width:66px;height:66px;pointer-events:none;}
+  @media (max-width:900px){.corner-ic{display:none;}}
+
+  /* ---------- hotspot globe ---------- */
+  .globe-layout{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;}
+  .globe-left{flex:1.2;min-width:320px;}
+  .globe-right{flex:1;min-width:280px;}
+  .globe-svg{width:100%;height:auto;display:block;}
+  .lat-line{cursor:pointer;stroke-linecap:round;transition:stroke-width .15s ease;}
+  .lat-hit{stroke:rgba(255,255,255,0);stroke-width:30;fill:none;cursor:pointer;pointer-events:stroke;}
+  .lat-line.sel{stroke-width:9;}
+  .lat-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .lat-chips button{
+    display:flex;align-items:center;gap:8px;border:2px solid transparent;background:#fff;
+    border-radius:999px;padding:8px 18px;font-family:'Fredoka',sans-serif;font-size:1.02rem;
+    cursor:pointer;box-shadow:0 2px 6px rgba(43,47,56,0.08);
+  }
+  .lat-chips button.sel{border-color:var(--ink);}
+  .lat-chips .swatch{width:16px;height:16px;border-radius:4px;display:inline-block;}
+  .line-info{
+    border-radius:14px;padding:22px 26px;min-height:280px;background:#f6f4ef;
+  }
+  .line-info h3{margin-top:0;font-size:1.5rem;}
+  .line-info .li-deg{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.1rem;
+    letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .line-info p{font-size:1.25rem;}
+
+  /* ---------- sunbeam simulator ---------- */
+  .sun-layout{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;margin-top:6px;}
+  .sun-left{flex:1.5;min-width:340px;}
+  .sun-right{flex:1;min-width:280px;}
+  .sun-svg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(180deg,#fdf9ef 0%,#f3ede0 100%);}
+  .sun-lab{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;display:block;margin-bottom:6px;}
+  .sun-lab span{color:#a8500f;}
+  input[type=range].lat-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber) 0%,#f3d9a4 100%);outline:none;cursor:pointer;
+    margin:10px 0 4px 0;touch-action:pan-y;
+  }
+  input[type=range].lat-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
+    background:var(--charcoal);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,47,56,0.35);cursor:pointer;
+  }
+  input[type=range].lat-slider::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--charcoal);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,47,56,0.35);cursor:pointer;
+  }
+  .sun-scale{display:flex;justify-content:space-between;font-size:1.05rem;color:var(--muted);margin-bottom:14px;}
+  .energy-lab{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.2rem;margin-bottom:6px;}
+  .energy-track{height:26px;border-radius:999px;background:var(--amber-soft);overflow:hidden;}
+  .energy-fill{height:100%;border-radius:999px;background:var(--amber);transition:width .1s linear;}
+  .energy-val{font-size:1.2rem;margin:6px 0 10px 0;}
+  .spread-line{font-size:1.2rem;margin-bottom:4px;}
+
+  /* ---------- world map ---------- */
+  .map-layout{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;}
+  .map-left{flex:1.6;min-width:380px;}
+  .map-right{flex:1;min-width:280px;}
+  .world-svg{width:100%;height:auto;display:block;border-radius:12px;}
+  .band{cursor:pointer;transition:opacity .15s ease;opacity:0.42;}
+  .band:hover{opacity:0.55;}
+  .world-svg.band-selected .band{opacity:0.15;}
+  .world-svg.band-selected .band.sel{opacity:0.62;}
+  .band-label{font-family:'Fredoka',sans-serif;font-weight:600;fill:#2b2f38;
+    stroke:#ffffff;stroke-width:3;paint-order:stroke;pointer-events:none;}
+  .zone-info{
+    border-radius:14px;padding:22px 26px;min-height:300px;background:#f6f4ef;
+  }
+  .zone-info h3{margin-top:0;font-size:1.5rem;}
+  .zone-info p{font-size:1.2rem;margin-bottom:10px;}
+  .zone-info .zi-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1rem;
+    letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:12px;}
+
+  /* flip cards */
+  .flip-grid{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;}
+  .flip{flex:1;min-width:230px;height:250px;perspective:1000px;cursor:pointer;}
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .5s;transform-style:preserve-3d;
+  }
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:14px;padding:20px 22px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    box-shadow:0 4px 14px rgba(43,47,56,0.12);
+  }
+  .flip-front{color:#fff;}
+  .flip-front .ff-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.45rem;}
+  .flip-front .ff-tap{font-size:1rem;opacity:0.85;margin-top:10px;}
+  .flip-back{background:#fff;transform:rotateY(180deg);border:2px solid var(--line);}
+  .flip-back p{font-size:1.08rem;margin-bottom:6px;}
+  .flip.trop .flip-front{background:var(--zone-trop);}
+  .flip.temp .flip-front{background:var(--zone-temp);}
+  .flip.polar .flip-front{background:var(--zone-polar);}
+
+  /* ---------- choropleth demo ---------- */
+  .choro-pair{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;}
+  .choro-box{flex:1;min-width:280px;background:#f6f4ef;border-radius:14px;padding:20px 22px;}
+  .choro-box h3{margin-top:0;font-size:1.3rem;}
+  .choro-box svg{width:100%;height:auto;display:block;}
+  .choro-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:1.05rem;}
+  .choro-key span{display:inline-flex;align-items:center;gap:7px;}
+  .choro-key i{width:15px;height:15px;border-radius:4px;display:inline-block;}
+
+  /* ---------- climate graph ---------- */
+  .cg-wrap{max-width:760px;}
+  .cg-svg{width:100%;height:auto;display:block;}
+  .cg-legend{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:1.1rem;margin-bottom:4px;}
+  .cg-legend .lg{display:inline-flex;align-items:center;gap:8px;}
+  .cg-key-line{display:inline-block;width:26px;height:0;border-top:3px solid var(--red);border-radius:2px;position:relative;}
+  .cg-key-line::after{content:'';position:absolute;left:9px;top:-6px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff;}
+  .cg-key-rect{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--blue);}
+  .cg-grid{stroke:#ece7dc;stroke-width:1;}
+  .cg-grid0{stroke:#c9c2b2;stroke-width:1;}
+  .cg-base{stroke:#c9c2b2;stroke-width:1;}
+  .cg-tick{font-family:'Source Sans 3',sans-serif;font-size:13px;fill:var(--muted);}
+  .cg-unit{font-family:'Fredoka',sans-serif;font-size:13px;fill:var(--muted);}
+  .cg-month{font-family:'Fredoka',sans-serif;font-size:14px;fill:var(--ink);}
+  .cg-bar{fill:var(--blue);}
+  .cg-bar.hot{fill:#7fa4e2;}
+  .cg-line{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;}
+  .cg-dot{fill:var(--red);stroke:#fff;stroke-width:2;}
+  .cg-hit{fill:transparent;cursor:pointer;}
+  .cg-readout{
+    background:#f6f4ef;border-radius:10px;padding:10px 18px;margin-top:8px;
+    font-size:1.2rem;display:flex;gap:20px;align-items:center;flex-wrap:wrap;color:var(--muted);
+  }
+  .cg-readout.has{color:var(--ink);}
+  .cg-readout strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .cg-rt,.cg-rr{display:inline-flex;align-items:center;gap:8px;}
+  .cg-rt::before{content:'';width:18px;border-top:3px solid var(--red);border-radius:2px;}
+  .cg-rr::before{content:'';width:13px;height:13px;border-radius:3px;background:var(--blue);}
+  .cg-note{font-size:1.02rem;color:var(--muted);margin-top:8px;font-style:italic;}
+  .cg-mode-temp .cg-rain{opacity:0.15;}
+  .cg-mode-rain .cg-temp{opacity:0.15;}
+  .cg-toggle{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px 0;}
+  .cg-toggle button{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1rem;
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 20px;cursor:pointer;color:var(--ink);
+  }
+  .cg-toggle button.sel{border-color:var(--charcoal);background:var(--charcoal);color:#fff;}
+
+  /* ---------- glossary accordion ---------- */
+  .acc{border:2px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff;}
+  .acc-head{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:none;border:none;cursor:pointer;text-align:left;
+    padding:16px 22px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.3rem;color:var(--ink);
+  }
+  .acc-head .chev{transition:transform .2s ease;font-size:1rem;color:var(--muted);}
+  .acc.open .acc-head .chev{transform:rotate(180deg);}
+  .acc-body{display:none;padding:0 22px 16px 22px;font-size:1.25rem;}
+  .acc.open .acc-body{display:block;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* ---------- back to top ---------- */
+  .to-top{
+    position:fixed;right:26px;bottom:26px;z-index:320;
+    width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;font-size:1.5rem;
+    box-shadow:0 6px 18px rgba(43,47,56,0.3);
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;}
+  .to-top:hover{background:#3c3d47;}
+
+  @media (max-width: 900px){
+    main{padding:20px 14px 60px;}
+    .card{padding:24px 22px;}
+    .map-left,.sun-left{min-width:280px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 1, Lesson 3-4</span> &middot; Climate Zones Guide</h1>
+  <a class="back-link" href="week1-lesson3-4-world-climate-zones.html">Back to the lesson</a>
+</header>
+
+<nav class="guide-nav" id="guideNav">
+  <a href="#sec-welcome" class="active" data-sec="sec-welcome">Welcome</a>
+  <a href="#sec-lines" data-sec="sec-lines">Special lines</a>
+  <a href="#sec-latitude" data-sec="sec-latitude">Why latitude matters</a>
+  <a href="#sec-zones" data-sec="sec-zones">Five zones</a>
+  <a href="#sec-choropleth" data-sec="sec-choropleth">Choropleth maps</a>
+  <a href="#sec-graphs" data-sec="sec-graphs">Climate graphs</a>
+  <a href="#sec-glossary" data-sec="sec-glossary">Glossary</a>
+</nav>
+
+<main>
+
+<!-- ============ WELCOME ============ -->
+<section id="sec-welcome">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e2f4f1" stroke="#199e8c" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="10" ry="24" fill="none" stroke="#199e8c" stroke-width="3"/><line x1="8" y1="32" x2="56" y2="32" stroke="#199e8c" stroke-width="3"/></svg>
+    <span class="tag teal">Guide &middot; Welcome</span>
+    <h2>The Climate Zones Guide</h2>
+    <p>This guide covers everything you need for our climate zones lesson:</p>
+    <ul>
+      <li>the <strong>equator</strong> and the four special lines of latitude,</li>
+      <li><strong>why latitude changes the climate</strong>, using the sunbeam simulator,</li>
+      <li>the <strong>five climate zones</strong> and their vegetation,</li>
+      <li>what a <strong>choropleth map</strong> is, and</li>
+      <li>how to read a <strong>climate graph</strong>.</li>
+    </ul>
+    <p>We read it together in class, and you can come back to it whenever you need a reminder.</p>
+    <p style="margin-top:14px;"><a class="link-btn" href="week1-lesson3-4-world-climate-zones.html">Back to the lesson</a></p>
+  </div>
+</section>
+
+<!-- ============ SPECIAL LINES ============ -->
+<section id="sec-lines">
+  <div class="card">
+    <span class="tag blue">Guide &middot; The special lines</span>
+    <h2>The equator and the four special lines</h2>
+    <p>Five lines of latitude matter more than all the others. Click a line on the globe, or one of the buttons, to see what it marks.</p>
+    <div class="globe-layout">
+      <div class="globe-left">
+        <svg class="globe-svg" id="globe" viewBox="0 0 440 420" role="img" aria-label="A globe showing five special lines of latitude">
+          <circle cx="220" cy="200" r="175" fill="#e3eefa" stroke="#7ba7d4" stroke-width="2.5"/>
+          <ellipse cx="220" cy="200" rx="58" ry="175" fill="none" stroke="#c3d5ea" stroke-width="1"/>
+          <ellipse cx="220" cy="200" rx="116" ry="175" fill="none" stroke="#c3d5ea" stroke-width="1"/>
+          <line class="lat-line" data-key="arctic" x1="150" y1="40" x2="290" y2="40" stroke="#4a7fd4" stroke-width="5"/>
+          <line class="lat-hit" data-key="arctic" x1="150" y1="40" x2="290" y2="40"/>
+          <line class="lat-line" data-key="cancer" x1="60" y1="130" x2="380" y2="130" stroke="#e2762d" stroke-width="5"/>
+          <line class="lat-hit" data-key="cancer" x1="60" y1="130" x2="380" y2="130"/>
+          <line class="lat-line" data-key="equator" x1="45" y1="200" x2="395" y2="200" stroke="#e05252" stroke-width="5"/>
+          <line class="lat-hit" data-key="equator" x1="45" y1="200" x2="395" y2="200"/>
+          <line class="lat-line" data-key="capricorn" x1="60" y1="270" x2="380" y2="270" stroke="#e2762d" stroke-width="5"/>
+          <line class="lat-hit" data-key="capricorn" x1="60" y1="270" x2="380" y2="270"/>
+          <line class="lat-line" data-key="antarctic" x1="150" y1="360" x2="290" y2="360" stroke="#4a7fd4" stroke-width="5"/>
+          <line class="lat-hit" data-key="antarctic" x1="150" y1="360" x2="290" y2="360"/>
+          <text x="298" y="36" font-family="Source Sans 3, sans-serif" font-size="13" fill="#6b7280">66.5&#176; N</text>
+          <text x="388" y="126" font-family="Source Sans 3, sans-serif" font-size="13" fill="#6b7280">23.5&#176; N</text>
+          <text x="400" y="196" font-family="Source Sans 3, sans-serif" font-size="13" fill="#6b7280">0&#176;</text>
+          <text x="388" y="288" font-family="Source Sans 3, sans-serif" font-size="13" fill="#6b7280">23.5&#176; S</text>
+          <text x="298" y="382" font-family="Source Sans 3, sans-serif" font-size="13" fill="#6b7280">66.5&#176; S</text>
+        </svg>
+        <div class="lat-chips" id="latChips"></div>
+      </div>
+      <div class="globe-right">
+        <div class="line-info" id="lineInfo">
+          <h3>Five famous lines</h3>
+          <p>Every line of latitude tells you how far north or south of the equator you are. These five each mark something special about how sunlight reaches the Earth.</p>
+          <p>Click one to find out what it marks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY LATITUDE MATTERS ============ -->
+<section id="sec-latitude">
+  <div class="card">
+    <span class="tag amber">Guide &middot; Why latitude matters</span>
+    <h2>Why latitude changes climate</h2>
+    <div class="sun-layout">
+      <div class="sun-left">
+        <svg class="sun-svg" id="sunSim" viewBox="0 0 860 520" role="img" aria-label="A beam of sunlight landing on the curved surface of the Earth">
+          <g id="sunGroup">
+            <circle id="sunDisc" cx="52" cy="470" r="24" fill="#f7c948" stroke="#eda427" stroke-width="3"/>
+            <g id="sunRays" stroke="#eda427" stroke-width="3" stroke-linecap="round">
+              <line x1="52" y1="432" x2="52" y2="422"/>
+              <line x1="52" y1="508" x2="52" y2="518"/>
+              <line x1="25" y1="443" x2="18" y2="436"/>
+              <line x1="79" y1="443" x2="86" y2="436"/>
+              <line x1="25" y1="497" x2="18" y2="504"/>
+              <line x1="79" y1="497" x2="86" y2="504"/>
+            </g>
+          </g>
+          <polygon id="sunBeam" points="96,434 390,434 390,506 96,506" fill="rgba(247,201,72,0.4)" stroke="#eda427" stroke-width="1.5"/>
+          <circle cx="720" cy="470" r="330" fill="#cfe3f4" stroke="#7ba7d4" stroke-width="2.5"/>
+          <path id="sunFoot" d="M 390 470 A 330 330 0 0 1 390 470" fill="none" stroke="#e2762d" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="390" cy="470" r="5" fill="#2b2f38"/>
+          <circle cx="720" cy="140" r="5" fill="#2b2f38"/>
+          <text x="398" y="500" font-family="Fredoka, sans-serif" font-size="19" font-weight="600" fill="#2b2f38">Equator 0&#176;</text>
+          <text x="712" y="126" text-anchor="end" font-family="Fredoka, sans-serif" font-size="19" font-weight="600" fill="#2b2f38">North Pole 90&#176;</text>
+          <text x="700" y="330" font-family="Fredoka, sans-serif" font-size="22" font-weight="500" fill="#5b7ea6">Earth</text>
+        </svg>
+      </div>
+      <div class="sun-right">
+        <label class="sun-lab" for="latSlider">Latitude: <span id="latVal">0</span>&#176;</label>
+        <input type="range" class="lat-slider" id="latSlider" min="0" max="90" value="0" step="1" aria-label="Latitude of the sunbeam">
+        <div class="sun-scale"><span>Equator 0&#176;</span><span>Pole 90&#176;</span></div>
+        <div class="energy-lab">Energy landing on each square metre</div>
+        <div class="energy-track"><div class="energy-fill" id="energyFill" style="width:100%;"></div></div>
+        <div class="energy-val" id="energyVal">100% of the equator amount</div>
+        <div class="spread-line" id="spreadVal">The beam lights the smallest possible patch of ground.</div>
+      </div>
+    </div>
+    <h3>What the simulator shows</h3>
+    <p>Sunlight reaches the Earth in almost parallel rays. Near the <strong>equator</strong>, the rays strike the ground nearly straight on, so their energy is <strong>concentrated</strong> into a small patch: every square metre gets a big share, and the climate is hot.</p>
+    <p>Near the <strong>poles</strong>, the same rays arrive at a slant, because the Earth&rsquo;s surface curves away from the Sun. The identical beam is <strong>spread</strong> across far more ground, so every square metre gets a small share, and the climate is cold.</p>
+    <div class="callout amber">
+      <div class="co-title">The key idea</div>
+      It is the <strong>angle</strong> of the sunlight that changes with latitude, <strong>not</strong> the distance from the Sun. The equator is not meaningfully closer to the Sun than the poles are.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIVE ZONES ============ -->
+<section id="sec-zones">
+  <div class="card">
+    <span class="tag green">Guide &middot; The five climate zones</span>
+    <h2>The five climate zones</h2>
+    <p>The special lines slice the world into five bands: one tropical zone, two temperate zones and two polar zones. Click a band on the map to explore it.</p>
+    <div class="map-layout">
+      <div class="map-left">
+        <svg class="world-svg" id="worldMap" viewBox="0 0 720 360" role="img" aria-label="World map with five latitude bands">
+          <rect x="0" y="0" width="720" height="360" fill="#d9e7f2"/>
+          <g fill="#cfc7b6" stroke="#b3a98f" stroke-width="0.8" stroke-linejoin="round">
+            <path d="M24 50 L30 60 L48 64 L56 60 L68 60 L88 66 L96 70 L104 80 L112 84 L112 94 L116 106 L126 114 L130 122 L136 130 L140 134 L136 126 L132 118 L144 130 L150 140 L168 148 L176 150 L180 154 L186 154 L190 158 L194 162 L202 162 L196 156 L194 150 L184 148 L186 140 L180 138 L178 142 L170 142 L166 136 L166 128 L172 122 L182 122 L192 120 L198 130 L200 126 L198 118 L208 110 L212 102 L220 96 L226 90 L230 92 L240 88 L232 82 L244 78 L248 76 L244 70 L238 64 L230 60 L220 58 L204 56 L202 66 L196 74 L188 70 L180 66 L174 62 L176 54 L184 48 L170 44 L140 44 L110 40 L90 42 L70 40 L50 38 L36 48 Z"/>
+            <path d="M206 162 L216 156 L232 160 L240 163.0 L256 170 L260 180 L272 186 L290 194 L284 206 L280 224 L264 232 L256 246 L248 250 L244 258 L236 262 L230 270 L228 278 L224 284 L228 290 L218 288 L212 280 L214 270 L216 260 L218 246 L220 230 L220 216 L208 208 L198 192 L200 180 L206 172 L206 166 L202 162 Z"/>
+            <path d="M348 110 L366 106 L380 106 L382 114 L400 118 L420 118 L424 118 L428 124 L432 132 L436 144 L446 156 L446 158 L456 158 L462 156 L462 160 L452 174 L442 184 L438 196 L434 210 L430 220 L426 232 L422 238 L414 246 L400 250 L396 244 L390 234 L384 216 L386 204 L384 192 L378 180 L378 172 L372 172 L360 170 L350 170 L344 172 L334 164 L326 150 L328 140 L330 132 L334 126 L342 118 Z"/>
+            <path d="M342 94 L342 106 L350 108 L360 102 L366 96 L370 94 L380 92 L384 98 L392 104 L396 100 L388 96 L386 90 L398 96 L402 100 L402 104 L408 108 L412 104 L414 100 L422 106 L432 108 L432 114 L428 118 L428 122 L436 138 L446 155.0 L464 152 L478 136 L472 128 L456 122 L454 120 L464 126 L474 128 L482 130 L492 130 L498 136 L504 140 L506 148 L512 160 L514 164 L520 154 L524 146 L530 142 L538 137.0 L542 136 L548 148 L554 160 L556 164 L560 174 L566 177.4 L568 174 L562 166 L560 154 L570 162 L578 156 L576 148 L572 140 L576 138 L588 136 L594 132 L600 124 L604 118 L600 110 L604 106 L608 102 L612 110 L618 110 L618 104 L622 94 L630 92 L636 86 L642 74 L636 72 L644 62 L654 60 L664 62 L670 66 L674 74 L672 78 L680 68 L686 60 L700 56 L710 50 L718 50 L716 44 L700 40 L680 38 L660 36 L640 34 L620 36 L600 34 L580 32 L568 24 L540 30 L520 34 L504 46 L496 42 L480 42 L470 44 L448 48 L440 50 L434 52 L426 42 L416 38 L410 38 L396 42 L384 50 L370 58 L372 64 L380 62 L382 66 L386 70 L394 64 L398 58 L404 52 L410 48 L412 54 L410 60 L420 60 L416 62 L408 64 L402 68 L398 72 L388 72 L382 72 L378 70 L378 66 L376 72 L370 74 L364 78 L360 80 L356 84 L352 84 L358 88 L356 92 Z"/>
+            <path d="M586 224 L588 232 L590 248 L598 250 L608 246 L618 244 L624 244 L630 250 L636 250 L640 256 L650 256 L660 254 L664 244 L666 238 L666 230 L662 228 L658 220 L652 218 L650 210 L646 202 L644 202 L642 206 L640 214 L632 212 L632 204 L624 204 L618 210 L612 208 L604 216 L594 222 Z"/>
+            <path d="M650 262 L656 262 L654 267.0 L650 265.0 Z"/>
+            <path d="M622 183.0 L632 184 L642 186 L650 192 L660 198 L654 199.0 L644 198 L636 196 L630 190 L622 186 Z"/>
+            <path d="M268 60 L256 52 L250 42 L244 32 L238 28 L250 20 L270 15.0 L296 14 L316 20 L324 28 L316 36 L310 40 L296 46 L280 52 L274 58 Z"/>
+            <path d="M0 318 L40 324 L80 326 L120 326 L160 324 L200 322 L210 320 L224 312 L236 306 L244 308 L236 316 L244 324 L270 326 L320 320 L360 318 L400 318 L450 312 L500 314 L540 312 L580 312 L630 312 L680 320 L720 322 L720 360 L0 360 Z"/>
+            <path d="M448 204 L456 206 L460 212 L456 224 L450 230 L446 224 L446 212 Z"/>
+            <path d="M350 80 L362 78 L360 74 L356 70 L352 64 L346 66 L350 72 L348 76 Z"/>
+            <path d="M340 76 L348 76 L348 70 L340 72 Z"/>
+            <path d="M640 96 L646 92 L650 92 L644 98 L642 106 L640 110 L632 112 L626 112 L622 118 L620 114 L630 109.0 L636 106 L638 98 Z"/>
+            <path d="M578 176 L588 171.0 L598 178 L592 186 L580 184 Z"/>
+            <path d="M550 169.0 L558 174 L568 186 L572 192 L564 188 L554 176 Z"/>
+            <path d="M570 193.0 L584 194 L590 196 L580 196.4 L570 194.4 Z"/>
+            <path d="M704 249.0 L712 256 L708 262 L706 256 Z"/>
+            <path d="M704 262 L708 264 L698 272 L692 272 L700 266 Z"/>
+            <path d="M316 52 L330 52 L332 48 L320 48 Z"/>
+            <path d="M192 136 L204 138 L212 140 L204 136 L196 134 Z"/>
+            <path d="M204 54 L220 48 L236 46 L224 40 L210 36 L200 40 L190 48 Z"/>
+          </g>
+          <rect class="band" data-band="npolar" x="0" y="0" width="720" height="47" fill="#4a7fd4"/>
+          <rect class="band" data-band="ntemp" x="0" y="47" width="720" height="86" fill="#3e8e5a"/>
+          <rect class="band" data-band="tropical" x="0" y="133" width="720" height="94" fill="#d3572e"/>
+          <rect class="band" data-band="stemp" x="0" y="227" width="720" height="86" fill="#3e8e5a"/>
+          <rect class="band" data-band="spolar" x="0" y="313" width="720" height="47" fill="#4a7fd4"/>
+          <g stroke="#ffffff" stroke-width="1.5" stroke-dasharray="7 5">
+            <line x1="0" y1="47" x2="720" y2="47"/>
+            <line x1="0" y1="133" x2="720" y2="133"/>
+            <line x1="0" y1="180" x2="720" y2="180" stroke-dasharray="2 6"/>
+            <line x1="0" y1="227" x2="720" y2="227"/>
+            <line x1="0" y1="313" x2="720" y2="313"/>
+          </g>
+          <text class="band-label" x="10" y="30" font-size="15">Polar</text>
+          <text class="band-label" x="10" y="95" font-size="15">Temperate</text>
+          <text class="band-label" x="10" y="176" font-size="15">Tropical</text>
+          <text class="band-label" x="10" y="275" font-size="15">Temperate</text>
+          <text class="band-label" x="10" y="344" font-size="15">Polar</text>
+        </svg>
+      </div>
+      <div class="map-right">
+        <div class="zone-info" id="zoneInfo">
+          <h3>Explore the zones</h3>
+          <p>The closer a band sits to the equator, the more concentrated its sunlight, and the hotter its climate.</p>
+          <p class="zi-label">Try this</p>
+          <p>Which band do we live in? Which band gets the least energy per square metre?</p>
+        </div>
+      </div>
+    </div>
+    <div class="flip-grid">
+      <div class="flip trop" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><div class="ff-name">Tropical zone</div><div class="ff-tap">Tap to flip</div></div>
+          <div class="flip-face flip-back"><p><strong>Where:</strong> between the two tropics, either side of the equator.</p><p><strong>Climate:</strong> hot all year, often very wet.</p><p><strong>Vegetation:</strong> rainforests, with savanna in drier parts.</p></div>
+        </div>
+      </div>
+      <div class="flip temp" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><div class="ff-name">Temperate zone (north)</div><div class="ff-tap">Tap to flip</div></div>
+          <div class="flip-face flip-back"><p><strong>Where:</strong> Tropic of Cancer to the Arctic Circle.</p><p><strong>Climate:</strong> four seasons, warm summers and cool winters.</p><p><strong>Vegetation:</strong> forests and grasslands.</p></div>
+        </div>
+      </div>
+      <div class="flip temp" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><div class="ff-name">Temperate zone (south)</div><div class="ff-tap">Tap to flip</div></div>
+          <div class="flip-face flip-back"><p><strong>Where:</strong> Tropic of Capricorn to the Antarctic Circle.</p><p><strong>Climate:</strong> four seasons, flipped: July is midwinter.</p><p><strong>Vegetation:</strong> forests and grasslands.</p></div>
+        </div>
+      </div>
+      <div class="flip polar" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><div class="ff-name">Polar zone (north)</div><div class="ff-tap">Tap to flip</div></div>
+          <div class="flip-face flip-back"><p><strong>Where:</strong> Arctic Circle to the North Pole.</p><p><strong>Climate:</strong> cold all year, with long dark winters.</p><p><strong>Vegetation:</strong> tundra: mosses and lichens, few plants, no trees.</p></div>
+        </div>
+      </div>
+      <div class="flip polar" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front"><div class="ff-name">Polar zone (south)</div><div class="ff-tap">Tap to flip</div></div>
+          <div class="flip-face flip-back"><p><strong>Where:</strong> Antarctic Circle to the South Pole.</p><p><strong>Climate:</strong> the coldest on Earth: ice all year.</p><p><strong>Vegetation:</strong> almost none: a little moss and lichen at the coast.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHOROPLETH ============ -->
+<section id="sec-choropleth">
+  <div class="card">
+    <span class="tag purple">Guide &middot; Choropleth maps</span>
+    <h2>What is a choropleth map?</h2>
+    <div class="callout purple">
+      <div class="co-title">Definition</div>
+      A <strong>choropleth map</strong> uses colour to show how something varies from area to area. The key tells you what the colours mean.
+    </div>
+    <p>Here is the same imaginary island, coloured two different ways:</p>
+    <div class="choro-pair">
+      <div class="choro-box">
+        <h3>Average yearly rainfall</h3>
+        <svg viewBox="0 0 260 220" role="img" aria-label="Mini map coloured by rainfall">
+          <rect x="0" y="0" width="260" height="220" rx="12" fill="#e8f1fa"/>
+          <g font-family="Fredoka, sans-serif" font-size="13" fill="#5b7ea6">
+            <text x="22" y="34" font-weight="600">N</text>
+            <path d="M27 40 L27 54 M27 40 L22 48 M27 40 L32 48" stroke="#5b7ea6" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M33,95 C20,70 30,45 55,38 C75,30 95,40 110,30 C125,20 150,18 168,28 C180,34 200,30 215,42 C232,52 238,66 225,78 C195,84 170,104 140,92 C110,78 70,105 33,95 Z" fill="#3f6db8" stroke="#fff" stroke-width="2"/>
+          <path d="M33,95 C70,105 110,78 140,92 C170,104 195,84 225,78 C240,95 210,100 228,112 C240,124 230,132 218,138 C200,150 185,136 155,146 C120,158 80,138 40,150 C28,135 45,120 30,108 C24,102 28,99 33,95 Z" fill="#8fb2e3" stroke="#fff" stroke-width="2"/>
+          <path d="M40,150 C80,138 120,158 155,146 C185,136 200,150 218,138 C225,165 205,185 175,182 C160,180 150,196 130,196 C105,196 100,178 80,184 C60,190 42,175 40,150 Z" fill="#dbe7f7" stroke="#fff" stroke-width="2"/>
+          <path d="M232,168 C244,164 252,172 248,182 C244,190 232,190 228,182 C225,175 226,170 232,168 Z" fill="#dbe7f7" stroke="#fff" stroke-width="1.5"/>
+          <path d="M33,95 C20,70 30,45 55,38 C75,30 95,40 110,30 C125,20 150,18 168,28 C180,34 200,30 215,42 C232,52 238,66 225,78 C240,95 210,100 228,112 C240,124 230,132 218,138 C225,165 205,185 175,182 C160,180 150,196 130,196 C105,196 100,178 80,184 C60,190 42,175 40,150 C28,135 45,120 30,108 C24,102 28,99 33,95 Z" fill="none" stroke="#7d97b5" stroke-width="1.5"/>
+          <path d="M232,168 C244,164 252,172 248,182 C244,190 232,190 228,182 C225,175 226,170 232,168 Z" fill="none" stroke="#7d97b5" stroke-width="1.2"/>
+        </svg>
+        <div class="choro-key">
+          <span><i style="background:#dbe7f7;"></i>Low</span>
+          <span><i style="background:#8fb2e3;"></i>Medium</span>
+          <span><i style="background:#3f6db8;"></i>High</span>
+        </div>
+      </div>
+      <div class="choro-box">
+        <h3>How many people live there</h3>
+        <svg viewBox="0 0 260 220" role="img" aria-label="Mini map coloured by population">
+          <rect x="0" y="0" width="260" height="220" rx="12" fill="#e8f1fa"/>
+          <g font-family="Fredoka, sans-serif" font-size="13" fill="#5b7ea6">
+            <text x="22" y="34" font-weight="600">N</text>
+            <path d="M27 40 L27 54 M27 40 L22 48 M27 40 L32 48" stroke="#5b7ea6" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M33,95 C20,70 30,45 55,38 C75,30 95,40 110,30 C125,20 150,18 168,28 C180,34 200,30 215,42 C232,52 238,66 225,78 C195,84 170,104 140,92 C110,78 70,105 33,95 Z" fill="#fbe8d8" stroke="#fff" stroke-width="2"/>
+          <path d="M33,95 C70,105 110,78 140,92 C170,104 195,84 225,78 C240,95 210,100 228,112 C240,124 230,132 218,138 C200,150 185,136 155,146 C120,158 80,138 40,150 C28,135 45,120 30,108 C24,102 28,99 33,95 Z" fill="#efab72" stroke="#fff" stroke-width="2"/>
+          <path d="M40,150 C80,138 120,158 155,146 C185,136 200,150 218,138 C225,165 205,185 175,182 C160,180 150,196 130,196 C105,196 100,178 80,184 C60,190 42,175 40,150 Z" fill="#cf6a1f" stroke="#fff" stroke-width="2"/>
+          <path d="M232,168 C244,164 252,172 248,182 C244,190 232,190 228,182 C225,175 226,170 232,168 Z" fill="#cf6a1f" stroke="#fff" stroke-width="1.5"/>
+          <path d="M33,95 C20,70 30,45 55,38 C75,30 95,40 110,30 C125,20 150,18 168,28 C180,34 200,30 215,42 C232,52 238,66 225,78 C240,95 210,100 228,112 C240,124 230,132 218,138 C225,165 205,185 175,182 C160,180 150,196 130,196 C105,196 100,178 80,184 C60,190 42,175 40,150 C28,135 45,120 30,108 C24,102 28,99 33,95 Z" fill="none" stroke="#7d97b5" stroke-width="1.5"/>
+          <path d="M232,168 C244,164 252,172 248,182 C244,190 232,190 228,182 C225,175 226,170 232,168 Z" fill="none" stroke="#7d97b5" stroke-width="1.2"/>
+        </svg>
+        <div class="choro-key">
+          <span><i style="background:#fbe8d8;"></i>Low</span>
+          <span><i style="background:#efab72;"></i>Medium</span>
+          <span><i style="background:#cf6a1f;"></i>High</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:16px;">Same island, two different stories: the rainy north is the emptiest part, and the drier south is where most people live. Only the <strong>key</strong> tells you which story a choropleth map is telling.</p>
+    <p>The climate zone map above is a choropleth map too. The world map you colour in Task 2 will be your very own.</p>
+  </div>
+</section>
+
+<!-- ============ CLIMATE GRAPHS ============ -->
+<section id="sec-graphs">
+  <div class="card">
+    <span class="tag orange">Guide &middot; Climate graphs</span>
+    <h2>How to read a climate graph</h2>
+    <p>A climate graph squeezes a whole year of climate into one picture. Here is Sydney&rsquo;s:</p>
+    <div class="cg-wrap" id="cgSydneyGuide"></div>
+    <p class="cg-note">Approximate long-term monthly averages.</p>
+    <div class="cg-toggle" id="sydToggle">
+      <button class="sel" onclick="cgMode('cgSydneyGuide','both',this)">Both</button>
+      <button onclick="cgMode('cgSydneyGuide','temp',this)">Temperature</button>
+      <button onclick="cgMode('cgSydneyGuide','rain',this)">Rainfall</button>
+    </div>
+    <h3>The reading routine</h3>
+    <ol>
+      <li><strong>Check the temperature line:</strong> hot or cold? Steady all year, or seasonal?</li>
+      <li><strong>Check the rainfall bars:</strong> wet or dry? Rain all year, or only in some months?</li>
+      <li><strong>Name the shape:</strong> which climate zone behaves like this?</li>
+    </ol>
+    <div class="callout orange">
+      <div class="co-title">Use it in the lesson</div>
+      The mystery graphs in the Climate Graph Challenge are read exactly this way, and every graph is drawn to the same scales, so you can compare their shapes honestly.
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="sec-glossary">
+  <div class="card">
+    <span class="tag red">Guide &middot; Glossary</span>
+    <h2>Glossary</h2>
+    <div id="glossary">
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">latitude<span class="chev">&#9660;</span></button><div class="acc-body">How far north or south of the equator a place is, measured in degrees.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">longitude<span class="chev">&#9660;</span></button><div class="acc-body">How far east or west of the prime meridian a place is, measured in degrees.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">equator<span class="chev">&#9660;</span></button><div class="acc-body">The 0&#176; latitude line around the middle of the Earth, halfway between the poles.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">the tropics<span class="chev">&#9660;</span></button><div class="acc-body">The hot zone between the Tropic of Cancer and the Tropic of Capricorn, where the Sun can be directly overhead.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">Tropic of Cancer<span class="chev">&#9660;</span></button><div class="acc-body">The line at 23.5&#176; North: the most northerly place where the midday Sun can be directly overhead.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">Tropic of Capricorn<span class="chev">&#9660;</span></button><div class="acc-body">The line at 23.5&#176; South: the most southerly place where the midday Sun can be directly overhead. It crosses the middle of Australia.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">Arctic Circle<span class="chev">&#9660;</span></button><div class="acc-body">The line at 66.5&#176; North. North of it, midsummer brings the midnight sun and midwinter brings the polar night.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">Antarctic Circle<span class="chev">&#9660;</span></button><div class="acc-body">The line at 66.5&#176; South: the southern twin of the Arctic Circle.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">tropical<span class="chev">&#9660;</span></button><div class="acc-body">Hot all year: the climate of the zone between the tropics.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">temperate<span class="chev">&#9660;</span></button><div class="acc-body">Mild, with four seasons: the climate of the zones between the tropics and the polar circles.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">polar<span class="chev">&#9660;</span></button><div class="acc-body">Cold all year: the climate of the zones beyond the polar circles.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">vegetation<span class="chev">&#9660;</span></button><div class="acc-body">The plants that grow naturally in a place.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">choropleth map<span class="chev">&#9660;</span></button><div class="acc-body">A map that uses colour to show how something varies from area to area.</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">climate graph<span class="chev">&#9660;</span></button><div class="acc-body">A graph showing a place&rsquo;s average monthly temperature (the line) and rainfall (the bars).</div></div>
+      <div class="acc"><button class="acc-head" onclick="accToggle(this)">axis (Earth&rsquo;s tilt)<span class="chev">&#9660;</span></button><div class="acc-body">The imaginary line the Earth spins around. It is tilted at 23.5&#176;, which is exactly why the tropics and polar circles sit where they do.</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+
+<script>
+/* ---------- hotspot globe ---------- */
+const latData = {
+  equator: {name:'Equator', deg:'0° latitude', colour:'#e05252',
+    body:'The line around the middle of the Earth, halfway between the two poles. Latitude is measured from here. Near the equator the midday Sun is always high in the sky, so this is the hottest part of the Earth.'},
+  cancer: {name:'Tropic of Cancer', deg:'23.5° North', colour:'#e2762d',
+    body:'The most northerly line where the Sun can ever be directly overhead. Around 21 June, the midday Sun stands straight above the Tropic of Cancer.'},
+  capricorn: {name:'Tropic of Capricorn', deg:'23.5° South', colour:'#e2762d',
+    body:'The most southerly line where the Sun can ever be directly overhead. Around 21 December, the midday Sun stands straight above the Tropic of Capricorn. It crosses right through the middle of Australia.'},
+  arctic: {name:'Arctic Circle', deg:'66.5° North', colour:'#4a7fd4',
+    body:'North of this line, midsummer brings at least one day when the Sun never sets (the midnight sun), and midwinter brings at least one day when it never rises (the polar night).'},
+  antarctic: {name:'Antarctic Circle', deg:'66.5° South', colour:'#4a7fd4',
+    body:'The southern twin of the Arctic Circle. South of this line the midnight sun and the polar night happen too, with the seasons flipped against the north.'}
+};
+function selectLine(key){
+  document.querySelectorAll('#globe .lat-line').forEach(l => {
+    l.classList.toggle('sel', l.dataset.key === key);
+  });
+  document.querySelectorAll('#latChips button').forEach(b => {
+    b.classList.toggle('sel', b.dataset.key === key);
+  });
+  const d = latData[key];
+  const info = document.getElementById('lineInfo');
+  info.textContent = '';
+  const h = document.createElement('h3'); h.textContent = d.name;
+  const deg = document.createElement('div'); deg.className = 'li-deg'; deg.textContent = d.deg;
+  const p = document.createElement('p'); p.textContent = d.body;
+  info.appendChild(h); info.appendChild(deg); info.appendChild(p);
+}
+function buildLatChips(){
+  const order = ['equator','cancer','capricorn','arctic','antarctic'];
+  const wrap = document.getElementById('latChips');
+  order.forEach(k => {
+    const b = document.createElement('button');
+    b.dataset.key = k;
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.background = latData[k].colour;
+    b.appendChild(sw);
+    b.appendChild(document.createTextNode(latData[k].name));
+    b.addEventListener('click', () => selectLine(k));
+    wrap.appendChild(b);
+  });
+}
+
+/* ---------- world map bands ---------- */
+const bandData = {
+  npolar: {name:'Northern polar zone',
+    where:'From the Arctic Circle (66.5° N) to the North Pole.',
+    climate:'Cold all year, with long dark winters. The ground is often frozen.',
+    veg:'Tundra: mosses, lichens and tough low shrubs. Too cold for trees, and ice covers the far north.'},
+  ntemp: {name:'Northern temperate zone',
+    where:'Between the Tropic of Cancer (23.5° N) and the Arctic Circle (66.5° N).',
+    climate:'Four clear seasons: warm summers and cool or cold winters.',
+    veg:'Forests and grasslands. Most of Europe, Asia and North America lie here.'},
+  tropical: {name:'Tropical zone',
+    where:'Between the two tropics, either side of the equator.',
+    climate:'Hot all year. Many places also get heavy rain.',
+    veg:'Rainforests thrive here, along with savanna grasslands in the drier parts.'},
+  stemp: {name:'Southern temperate zone',
+    where:'Between the Tropic of Capricorn (23.5° S) and the Antarctic Circle (66.5° S).',
+    climate:'Four seasons, flipped against the north: July is midwinter here.',
+    veg:'Forests and grasslands. Most of Australia and New Zealand lie here.'},
+  spolar: {name:'Southern polar zone',
+    where:'From the Antarctic Circle (66.5° S) to the South Pole.',
+    climate:'The coldest place on Earth: Antarctica and its ice sheet.',
+    veg:'Almost no plants at all: a little moss and lichen cling to the coast.'}
+};
+function selectBand(key){
+  const map = document.getElementById('worldMap');
+  map.classList.add('band-selected');
+  map.querySelectorAll('.band').forEach(b => {
+    b.classList.toggle('sel', b.dataset.band === key);
+  });
+  const d = bandData[key];
+  const info = document.getElementById('zoneInfo');
+  info.textContent = '';
+  const h = document.createElement('h3'); h.textContent = d.name;
+  info.appendChild(h);
+  [['Where it lies', d.where], ['What the climate is like', d.climate], ['Typical vegetation', d.veg]].forEach(pair => {
+    const lab = document.createElement('p'); lab.className = 'zi-label'; lab.textContent = pair[0];
+    const p = document.createElement('p'); p.textContent = pair[1];
+    info.appendChild(lab); info.appendChild(p);
+  });
+}
+
+/* ---------- sunbeam simulator ---------- */
+function initSunSim(){
+  const slider = document.getElementById('latSlider');
+  if(!slider) return;
+  const C = {x:720, y:470}, R = 330, BH = 36;
+  const beam = document.getElementById('sunBeam');
+  const foot = document.getElementById('sunFoot');
+  const sunGroup = document.getElementById('sunGroup');
+  const fill = document.getElementById('energyFill');
+  const latVal = document.getElementById('latVal');
+  const energyVal = document.getElementById('energyVal');
+  const spreadVal = document.getElementById('spreadVal');
+  function update(){
+    const phi = Number(slider.value);
+    latVal.textContent = phi;
+    const rad = Math.min(phi, 80) * Math.PI / 180;
+    const P = {x: C.x - R * Math.cos(rad), y: C.y - R * Math.sin(rad)};
+    let yA = P.y - BH, yB = P.y + BH;
+    const topY = C.y - R;
+    if(yA < topY + 4){ const d = (topY + 4) - yA; yA += d; yB += d; }
+    const xAt = y => C.x - Math.sqrt(Math.max(0, R * R - (C.y - y) * (C.y - y)));
+    const xA = xAt(yA), xB = xAt(yB);
+    beam.setAttribute('points',
+      '96,' + yA.toFixed(1) + ' ' + xA.toFixed(1) + ',' + yA.toFixed(1) + ' ' +
+      xB.toFixed(1) + ',' + yB.toFixed(1) + ' 96,' + yB.toFixed(1));
+    const ang = y => Math.asin((C.y - y) / R);
+    const aA = ang(yA), aB = ang(yB);
+    const pA = {x: C.x - R * Math.cos(aA), y: C.y - R * Math.sin(aA)};
+    const pB = {x: C.x - R * Math.cos(aB), y: C.y - R * Math.sin(aB)};
+    foot.setAttribute('d', 'M ' + pB.x.toFixed(1) + ' ' + pB.y.toFixed(1) +
+      ' A ' + R + ' ' + R + ' 0 0 1 ' + pA.x.toFixed(1) + ' ' + pA.y.toFixed(1));
+    sunGroup.setAttribute('transform', 'translate(0 ' + (((yA + yB) / 2) - 470).toFixed(1) + ')');
+    const cos = Math.cos(phi * Math.PI / 180);
+    const pct = Math.round(cos * 100);
+    fill.style.width = Math.max(pct, 1.5) + '%';
+    energyVal.textContent = pct > 0 ? pct + '% of the equator amount' : 'Almost nothing: the light just grazes the surface';
+    if(phi >= 86){
+      spreadVal.textContent = 'The sunlight grazes the surface and smears across a huge stretch of ground.';
+    } else if(phi === 0){
+      spreadVal.textContent = 'The beam lights the smallest possible patch of ground.';
+    } else {
+      spreadVal.textContent = 'The beam now lights about ' + (1 / cos).toFixed(1) + ' times as much ground as it does at the equator.';
+    }
+  }
+  slider.addEventListener('input', update);
+  update();
+}
+
+/* ---------- climate graph component ---------- */
+const CG_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CG_LETTERS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+const CG = {TMIN:-30, TMAX:35, RMAX:350, W:760, H:420, L:62, R:62, T:30, B:40};
+function cgBuild(rootId, temps, rains){
+  const root = document.getElementById(rootId);
+  if(!root) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const pw = CG.W - CG.L - CG.R, ph = CG.H - CG.T - CG.B;
+  const slot = pw / 12;
+  const xm = i => CG.L + slot * (i + 0.5);
+  const yT = t => CG.T + ph * (CG.TMAX - t) / (CG.TMAX - CG.TMIN);
+  const yR = r => CG.T + ph * (1 - r / CG.RMAX);
+
+  const legend = document.createElement('div');
+  legend.className = 'cg-legend';
+  const lg1 = document.createElement('span'); lg1.className = 'lg';
+  const k1 = document.createElement('span'); k1.className = 'cg-key-line';
+  lg1.appendChild(k1); lg1.appendChild(document.createTextNode('Temperature (°C)'));
+  const lg2 = document.createElement('span'); lg2.className = 'lg';
+  const k2 = document.createElement('span'); k2.className = 'cg-key-rect';
+  lg2.appendChild(k2); lg2.appendChild(document.createTextNode('Rainfall (mm)'));
+  legend.appendChild(lg1); legend.appendChild(lg2);
+  root.appendChild(legend);
+
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + CG.W + ' ' + CG.H);
+  svg.setAttribute('class', 'cg-svg');
+  svg.setAttribute('role', 'img');
+  function el(tag, attrs, parent){
+    const e = document.createElementNS(ns, tag);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function txt(x, y, str, cls, anchor, parent){
+    const t = el('text', {x:x, y:y, 'class':cls, 'text-anchor':anchor || 'middle'}, parent);
+    t.textContent = str;
+    return t;
+  }
+  for(let t = -30; t <= 30; t += 10){
+    el('line', {x1:CG.L, x2:CG.W - CG.R, y1:yT(t).toFixed(1), y2:yT(t).toFixed(1), 'class': t === 0 ? 'cg-grid0' : 'cg-grid'});
+    txt(CG.L - 10, yT(t) + 4.5, String(t), 'cg-tick', 'end');
+  }
+  for(let r = 0; r <= 350; r += 70){
+    txt(CG.W - CG.R + 10, yR(r) + 4.5, String(r), 'cg-tick', 'start');
+  }
+  txt(CG.L - 10, 12, '°C', 'cg-unit', 'end');
+  txt(CG.W - CG.R + 10, 12, 'mm', 'cg-unit', 'start');
+  el('line', {x1:CG.L, x2:CG.W - CG.R, y1:yR(0), y2:yR(0), 'class':'cg-base'});
+
+  const barsG = el('g', {'class':'cg-rain'});
+  rains.forEach((r, i) => {
+    const bx = xm(i), y = yR(r), y0 = yR(0), w = 22;
+    const rr = Math.min(4, Math.max(0, (y0 - y) / 2));
+    const d = 'M' + (bx - w/2).toFixed(1) + ' ' + y0.toFixed(1) +
+      ' L' + (bx - w/2).toFixed(1) + ' ' + (y + rr).toFixed(1) +
+      ' Q' + (bx - w/2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (bx - w/2 + rr).toFixed(1) + ' ' + y.toFixed(1) +
+      ' L' + (bx + w/2 - rr).toFixed(1) + ' ' + y.toFixed(1) +
+      ' Q' + (bx + w/2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (bx + w/2).toFixed(1) + ' ' + (y + rr).toFixed(1) +
+      ' L' + (bx + w/2).toFixed(1) + ' ' + y0.toFixed(1) + ' Z';
+    el('path', {d:d, 'class':'cg-bar', 'data-i':i}, barsG);
+  });
+
+  const lineG = el('g', {'class':'cg-temp'});
+  el('polyline', {points: temps.map((t, i) => xm(i).toFixed(1) + ',' + yT(t).toFixed(1)).join(' '), 'class':'cg-line'}, lineG);
+  const dots = temps.map((t, i) => el('circle', {cx:xm(i).toFixed(1), cy:yT(t).toFixed(1), r:4.5, 'class':'cg-dot', 'data-i':i}, lineG));
+
+  for(let i = 0; i < 12; i++){
+    txt(xm(i), CG.H - 14, CG_LETTERS[i], 'cg-month');
+  }
+
+  const read = document.createElement('div');
+  read.className = 'cg-readout';
+  read.textContent = 'Hover or tap a month to read its values.';
+
+  function focus(i){
+    barsG.querySelectorAll('.cg-bar').forEach(b => b.classList.toggle('hot', Number(b.dataset.i) === i));
+    dots.forEach((d, j) => d.setAttribute('r', j === i ? 7 : 4.5));
+    if(i < 0){
+      read.textContent = 'Hover or tap a month to read its values.';
+      read.classList.remove('has');
+      return;
+    }
+    read.textContent = '';
+    const m = document.createElement('strong'); m.textContent = CG_FULL[i];
+    const t = document.createElement('span'); t.className = 'cg-rt'; t.textContent = temps[i] + ' °C';
+    const r = document.createElement('span'); r.className = 'cg-rr'; r.textContent = rains[i] + ' mm';
+    read.appendChild(m); read.appendChild(t); read.appendChild(r);
+    read.classList.add('has');
+  }
+  for(let i = 0; i < 12; i++){
+    const h = el('rect', {x:(CG.L + slot * i).toFixed(1), y:CG.T, width:slot.toFixed(1), height:ph, 'class':'cg-hit', 'data-i':i});
+    h.addEventListener('pointerenter', () => focus(i));
+    h.addEventListener('pointerdown', (e) => { focus(i); });
+  }
+  svg.addEventListener('pointerleave', () => focus(-1));
+
+  root.appendChild(svg);
+  root.appendChild(read);
+}
+function cgMode(rootId, mode, btn){
+  const root = document.getElementById(rootId);
+  root.classList.remove('cg-mode-temp', 'cg-mode-rain');
+  if(mode === 'temp') root.classList.add('cg-mode-temp');
+  if(mode === 'rain') root.classList.add('cg-mode-rain');
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === btn));
+}
+
+/* ---------- glossary accordion ---------- */
+function accToggle(btn){
+  btn.parentNode.classList.toggle('open');
+}
+
+/* ---------- scrollspy and back-to-top ---------- */
+function initScrollspy(){
+  const links = Array.from(document.querySelectorAll('#guideNav a'));
+  const secs = links.map(a => document.getElementById(a.dataset.sec));
+  const toTop = document.getElementById('toTop');
+  function onScroll(){
+    const y = window.scrollY;
+    toTop.classList.toggle('show', y > 600);
+    let activeIdx = 0;
+    secs.forEach((s, i) => {
+      if(s.getBoundingClientRect().top <= 120) activeIdx = i;
+    });
+    links.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+}
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildLatChips();
+  document.querySelectorAll('#globe .lat-hit').forEach(l => {
+    l.addEventListener('click', () => selectLine(l.dataset.key));
+  });
+  document.querySelectorAll('#worldMap .band').forEach(b => {
+    b.addEventListener('click', () => selectBand(b.dataset.band));
+  });
+  initSunSim();
+  cgBuild('cgSydneyGuide',
+    [23,23,22,19.5,17,14.5,13.5,15,17.5,20,21.5,22.5],
+    [90,110,120,110,90,120,70,80,60,75,85,80]);
+  initScrollspy();
+});
+</script>
+
+</body>
+</html>

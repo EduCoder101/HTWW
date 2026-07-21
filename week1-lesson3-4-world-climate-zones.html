@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1, Lesson 3-4 &middot; World Climate Zones &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --zone-trop:#d3572e;
+    --zone-temp:#3e8e5a;
+    --zone-polar:#4a7fd4;
+
+    --header-h: 118px;
+    --sidebar-w: 260px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- compact header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+
+  /* ---------- phase nav ---------- */
+  .phase-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .sidebar-toggle{
+    background:none;border:none;font-size:1.3rem;cursor:pointer;
+    color:var(--ink);padding:4px 12px 4px 4px;line-height:1;
+  }
+  .phase-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);
+    background:none;border:none;cursor:pointer;
+    padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .phase-btn:hover{color:var(--ink);}
+  .phase-btn.active{color:var(--ink);}
+  .phase-btn[data-phase="learning"].active{border-color:var(--red);}
+  .phase-btn[data-phase="hook"].active{border-color:var(--amber);}
+  .phase-btn[data-phase="recall"].active{border-color:var(--blue);}
+  .phase-btn[data-phase="video"].active{border-color:var(--teal);}
+  .phase-btn[data-phase="teaching"].active{border-color:var(--green);}
+  .phase-btn[data-phase="yourturn"].active{border-color:var(--orange);}
+  .phase-btn[data-phase="plenary"].active{border-color:var(--purple);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--charcoal);color:#cfd3dc;
+    padding:calc(var(--header-h) + 14px) 0 30px 0;
+    overflow-y:auto;z-index:200;
+    transition:width .25s ease;
+  }
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;overflow:hidden;}
+  .sidebar .sec-title{
+    font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#8b93a5;padding:16px 18px 6px 18px;
+  }
+  .sidebar button.side-item{
+    display:block;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;
+    color:#cfd3dc;font-family:'Source Sans 3',sans-serif;font-size:0.95rem;
+    padding:7px 18px;border-left:4px solid transparent;
+  }
+  .sidebar button.side-item:hover{background:var(--charcoal-2);color:#fff;}
+  .sidebar button.side-item.current{
+    background:var(--charcoal-2);color:#fff;border-left-color:var(--teal);
+  }
+
+  /* ---------- main / slides ---------- */
+  main{
+    margin-left:var(--sidebar-w);
+    padding:32px 60px 40px;
+    transition:margin-left .25s ease;
+  }
+  body.sidebar-collapsed main{margin-left:0;}
+  .slide{display:none;max-width:960px;margin:0 auto;}
+  .slide.wide{max-width:1420px;}
+  .slide.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:36px 44px;
+  }
+  .card h2{font-size:2rem;margin-bottom:14px;}
+  .card h3{font-size:1.4rem;margin:18px 0 8px 0;}
+  .card p, .card li{font-size:1.35rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:8px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  /* LISC */
+  .lisc-card{border-top:6px solid var(--red);}
+  .lisc-card h2{margin-bottom:16px;}
+  .lisc-card h3{color:var(--ink);margin-top:18px;}
+  .lisc-card p, .lisc-card li{font-size:1.4rem;}
+  .lisc-card ul{list-style:none;margin-left:0;}
+  .lisc-card ul li{padding-left:34px;position:relative;margin-bottom:8px;}
+  .lisc-card ul li::before{
+    content:'\2713';position:absolute;left:0;top:0;
+    color:var(--teal);font-weight:700;
+  }
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:18px 24px;margin:18px 0;
+    font-size:1.3rem;
+  }
+  .callout .co-title{font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+
+  /* big idea */
+  .big-idea{
+    background:linear-gradient(135deg,#fdf3e0 0%,#fbe9d9 100%);
+    text-align:center;padding:56px 44px;
+  }
+  .big-idea p{font-size:1.6rem;}
+  .big-idea .headline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2.1rem;margin-bottom:14px;}
+
+  /* reveal buttons */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:10px 26px;color:#fff;background:var(--teal);
+    margin:6px 0;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.blue{background:var(--blue);}
+  .reveal-btn.orange{background:var(--orange);}
+  .reveal-content{display:none;margin-top:10px;}
+  .reveal-content.open{display:block;animation:fadeIn .25s ease;}
+
+  /* sort game */
+  .sort-item{
+    border:2px solid var(--line);border-radius:12px;
+    padding:10px 20px;margin-bottom:9px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  }
+  .sort-item .st{font-size:1.3rem;flex:1;min-width:260px;}
+  .sort-answer{display:none;flex-basis:100%;align-items:center;gap:14px;flex-wrap:wrap;}
+  .sort-answer.open{display:flex;animation:fadeIn .25s ease;}
+  .sort-answer .pill{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.1rem;
+    padding:5px 18px;border-radius:999px;}
+  .sort-answer .pill.yes{background:var(--green-soft);color:#33702f;}
+  .sort-answer .pill.no{background:#fbe4e4;color:var(--red-dark);}
+  .sort-answer .fix{font-size:1.15rem;color:var(--muted);}
+
+  /* video link card */
+  .gg-card{
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    background:var(--teal-soft);border-radius:14px;padding:26px 30px;margin:16px 0 20px 0;
+  }
+  .gg-card .gg-text{flex:1;min-width:280px;}
+  .gg-card h3{margin:0 0 6px 0;}
+  .gg-card p{font-size:1.2rem;margin:0;}
+  .link-btn{
+    display:inline-block;text-decoration:none;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    padding:10px 24px;border-radius:999px;color:#fff;background:var(--teal);
+  }
+  .link-btn:hover{filter:brightness(1.08);}
+  .link-btn.grey{background:#5b6474;}
+  .link-btn.green{background:var(--green);}
+  .link-btn.big{font-size:1.3rem;padding:16px 38px;}
+
+  /* teaching guide card */
+  .guide-card{
+    background:linear-gradient(135deg,#e9f4e8 0%,#dcefe0 100%);
+    border-radius:14px;padding:34px 36px;margin-top:18px;
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  }
+  .guide-card .gc-text{flex:1;min-width:280px;font-size:1.3rem;}
+
+  /* tasks: sticky notes */
+  .sticky-row{display:flex;gap:26px;flex-wrap:wrap;margin:20px 0 8px;}
+  .sticky{
+    flex:1;min-width:250px;padding:24px 26px;font-size:1.22rem;
+    box-shadow:4px 6px 14px rgba(43,47,56,0.16);
+  }
+  .sticky h3{margin-top:0;font-size:1.4rem;display:flex;align-items:center;gap:12px;}
+  .sticky.know{background:#fdf0a8;transform:rotate(-1.6deg);}
+  .sticky.wonder{background:#fbd7e4;transform:rotate(1.4deg);}
+  .task-num{
+    flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+
+  /* speech bubbles */
+  .bubble{
+    position:relative;border-radius:20px;padding:22px 30px;font-size:1.5rem;
+    margin:20px 0;max-width:86%;display:none;
+  }
+  .bubble.show{display:block;animation:fadeIn .3s ease;}
+  .bubble::after{
+    content:'';position:absolute;bottom:-16px;width:0;height:0;
+    border:16px solid transparent;border-bottom:0;
+  }
+  .bubble.left{background:var(--teal-soft);}
+  .bubble.left::after{left:44px;border-top-color:var(--teal-soft);}
+  .bubble.right{background:var(--purple-soft);margin-left:auto;}
+  .bubble.right::after{right:44px;border-top-color:var(--purple-soft);}
+  .bubble .bq{font-family:'Fredoka',sans-serif;font-weight:500;}
+
+  /* ---------- sunbeam simulator ---------- */
+  .sun-layout{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;margin-top:6px;}
+  .sun-left{flex:1.5;min-width:400px;}
+  .sun-right{flex:1;min-width:280px;}
+  .sun-svg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(180deg,#fdf9ef 0%,#f3ede0 100%);}
+  .sun-lab{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;display:block;margin-bottom:6px;}
+  .sun-lab span{color:#a8500f;}
+  input[type=range].lat-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber) 0%,#f3d9a4 100%);outline:none;cursor:pointer;
+    margin:10px 0 4px 0;touch-action:pan-y;
+  }
+  input[type=range].lat-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
+    background:var(--charcoal);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,47,56,0.35);cursor:pointer;
+  }
+  input[type=range].lat-slider::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--charcoal);border:4px solid #fff;box-shadow:0 2px 8px rgba(43,47,56,0.35);cursor:pointer;
+  }
+  .sun-scale{display:flex;justify-content:space-between;font-size:1.05rem;color:var(--muted);margin-bottom:14px;}
+  .energy-lab{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.2rem;margin-bottom:6px;}
+  .energy-track{height:26px;border-radius:999px;background:var(--amber-soft);overflow:hidden;}
+  .energy-fill{height:100%;border-radius:999px;background:var(--amber);transition:width .1s linear;}
+  .energy-val{font-size:1.2rem;margin:6px 0 10px 0;}
+  .spread-line{font-size:1.2rem;margin-bottom:4px;}
+  .sun-cap{margin-top:14px;font-size:1.15rem;}
+
+  /* ---------- climate graphs ---------- */
+  .cg-wrap{max-width:720px;}
+  .cg-svg{width:100%;height:auto;display:block;}
+  .cg-legend{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:1.1rem;margin-bottom:4px;}
+  .cg-legend .lg{display:inline-flex;align-items:center;gap:8px;}
+  .cg-key-line{display:inline-block;width:26px;height:0;border-top:3px solid var(--red);border-radius:2px;position:relative;}
+  .cg-key-line::after{content:'';position:absolute;left:9px;top:-6px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff;}
+  .cg-key-rect{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--blue);}
+  .cg-grid{stroke:#ece7dc;stroke-width:1;}
+  .cg-grid0{stroke:#c9c2b2;stroke-width:1;}
+  .cg-base{stroke:#c9c2b2;stroke-width:1;}
+  .cg-tick{font-family:'Source Sans 3',sans-serif;font-size:13px;fill:var(--muted);}
+  .cg-unit{font-family:'Fredoka',sans-serif;font-size:13px;fill:var(--muted);}
+  .cg-month{font-family:'Fredoka',sans-serif;font-size:14px;fill:var(--ink);}
+  .cg-bar{fill:var(--blue);}
+  .cg-bar.hot{fill:#7fa4e2;}
+  .cg-line{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;}
+  .cg-dot{fill:var(--red);stroke:#fff;stroke-width:2;}
+  .cg-hit{fill:transparent;cursor:pointer;}
+  .cg-readout{
+    background:#f6f4ef;border-radius:10px;padding:10px 18px;margin-top:8px;
+    font-size:1.2rem;display:flex;gap:20px;align-items:center;flex-wrap:wrap;color:var(--muted);
+  }
+  .cg-readout.has{color:var(--ink);}
+  .cg-readout strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .cg-rt,.cg-rr{display:inline-flex;align-items:center;gap:8px;}
+  .cg-rt::before{content:'';width:18px;border-top:3px solid var(--red);border-radius:2px;}
+  .cg-rr::before{content:'';width:13px;height:13px;border-radius:3px;background:var(--blue);}
+  .cg-note{font-size:1.02rem;color:var(--muted);margin-top:5px;font-style:italic;}
+  .cg-mode-temp .cg-rain{opacity:0.15;}
+  .cg-mode-rain .cg-temp{opacity:0.15;}
+  .cg-toggle{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px 0;}
+  .cg-toggle button{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1rem;
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 20px;cursor:pointer;color:var(--ink);
+  }
+  .cg-toggle button.sel{border-color:var(--charcoal);background:var(--charcoal);color:#fff;}
+  .chart-layout{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;}
+  .chart-left{flex:1.6;min-width:420px;}
+  .chart-right{flex:1;min-width:260px;}
+  .chart-right li{font-size:1.25rem;}
+
+  /* mystery answers */
+  .mys-panel{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;}
+  .mys-chip{
+    flex:1;min-width:200px;background:#f6f4ef;border-radius:12px;padding:12px 18px;
+  }
+  #cgMysA,#cgMysB,#cgMysC,#cgMysD{max-width:640px;}
+  .mys-row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:4px;}
+  .mys-left{flex:1 1 560px;min-width:460px;}
+  .mys-right{flex:1 1 300px;min-width:270px;}
+  .mys-right .mys-panel{flex-direction:column;gap:10px;}
+  .mys-right .mys-chip{min-width:0;flex:none;}
+  .sort-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:6px;}
+  .sort-grid .sort-item{margin-bottom:0;align-content:start;}
+  @media (max-width:1100px){.sort-grid{grid-template-columns:1fr;}}
+  .mys-chip .mys-lab{display:block;font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.9rem;
+    letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+  .mys-chip strong{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.3rem;}
+  .mys-chip.zone-trop{background:#f9e2d8;}
+  .mys-chip.zone-trop strong{color:#a83f1e;}
+  .mys-chip.zone-temp{background:#e2f0e6;}
+  .mys-chip.zone-temp strong{color:#2c6b43;}
+  .mys-chip.zone-polar{background:var(--blue-soft);}
+  .mys-chip.zone-polar strong{color:#2c5aa8;}
+  .mys-note{font-size:1.15rem;color:var(--muted);margin-top:6px;}
+
+  /* phase tints and corner icons */
+  body{transition:background-color .35s ease;}
+  body[data-phase="hook"]{background:#fbf4e6;}
+  body[data-phase="recall"]{background:#f3f6fb;}
+  body[data-phase="video"]{background:#eff7f5;}
+  body[data-phase="teaching"]{background:#f2f7f0;}
+  body[data-phase="yourturn"]{background:#fbf2e9;}
+  body[data-phase="plenary"]{background:#f6f2fa;}
+  .card{position:relative;}
+  body[data-phase="hook"] .card{border-top:6px solid var(--amber);}
+  body[data-phase="recall"] .card{border-top:6px solid var(--blue);}
+  body[data-phase="video"] .card{border-top:6px solid var(--teal);}
+  body[data-phase="teaching"] .card{border-top:6px solid var(--green);}
+  body[data-phase="yourturn"] .card{border-top:6px solid var(--orange);}
+  body[data-phase="plenary"] .card{border-top:6px solid var(--purple);}
+  .corner-ic{position:absolute;top:24px;right:28px;width:66px;height:66px;pointer-events:none;}
+  @media (max-width:900px){.corner-ic{display:none;}}
+
+  /* slide nav */
+  .slide-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:16px;
+    padding:14px 32px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;
+  }
+  .nav-btn:hover:not(:disabled){background:#3c3d47;}
+  .nav-btn:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{font-size:1rem;color:var(--muted);}
+
+  @media (max-width: 900px){
+    main{padding:20px 18px 30px;}
+    .card{padding:24px 22px;}
+    :root{--sidebar-w:230px;}
+    .sun-left{min-width:280px;}
+    .chart-left{min-width:280px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 1, Lesson 3-4</span> &middot; World Climate Zones</h1>
+</header>
+
+<nav class="phase-nav" id="phaseNav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  <button class="phase-btn active" data-phase="learning" onclick="goToPhase('Learning')">LISC</button>
+  <button class="phase-btn" data-phase="hook" onclick="goToPhase('Hook')">Hook</button>
+  <button class="phase-btn" data-phase="recall" onclick="goToPhase('Recall')">Recall</button>
+  <button class="phase-btn" data-phase="video" onclick="goToPhase('Video')">Video</button>
+  <button class="phase-btn" data-phase="teaching" onclick="goToPhase('Teaching')">Teaching</button>
+  <button class="phase-btn" data-phase="yourturn" onclick="goToPhase('Your Turn')">Your Turn</button>
+  <button class="phase-btn" data-phase="plenary" onclick="goToPhase('Plenary')">Plenary</button>
+</nav>
+
+<div class="sidebar" id="sidebar"></div>
+
+<main id="main">
+
+<!-- ============ SLIDE 0 : LISC ============ -->
+<div class="slide" id="slide-0">
+  <div class="card lisc-card">
+    <span class="tag red">Learning Intention &amp; Success Criteria</span>
+    <h2>World Climate Zones</h2>
+    <h3>Learning Intention</h3>
+    <p>We are learning to explain how latitude shapes the world&rsquo;s climate zones, and to read climate graphs and choropleth maps.</p>
+    <h3>Success Criteria</h3>
+    <ul>
+      <li>I can locate the equator, the Tropics of Cancer and Capricorn, and the Arctic and Antarctic Circles on a world map.</li>
+      <li>I can explain why it is hot at the equator and cold at the poles, using the angle of the Sun&rsquo;s rays.</li>
+      <li>I can read a climate graph, using the line for temperature and the bars for rainfall.</li>
+      <li>I can use a choropleth map to link a climate zone to its typical vegetation.</li>
+    </ul>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 1 : HOOK DISCUSSION ============ -->
+<div class="slide" id="slide-1">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#fdf3e0" stroke="#eda427" stroke-width="3.5"/><g stroke="#eda427" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/><line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/><line x1="13" y1="13" x2="19" y2="19"/><line x1="45" y1="45" x2="51" y2="51"/><line x1="13" y1="51" x2="19" y2="45"/><line x1="45" y1="19" x2="51" y2="13"/></g></svg>
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>Why is it hot at the equator and cold at the poles?</h2>
+    <div id="bubblesHook">
+      <div class="bubble left"><span class="bq">What do you think? Why should the middle of the Earth be warmer than the ends?</span></div>
+      <div class="bubble right"><span class="bq">Does the Sun feel different in different places you have visited?</span></div>
+      <div class="bubble left"><span class="bq">Is the equator closer to the Sun than the poles are? What makes you say that?</span></div>
+      <div class="bubble right"><span class="bq">Careful: Earth&rsquo;s shape does not bring the equator meaningfully closer to the Sun. So what else could the curve of the Earth change?</span></div>
+    </div>
+    <button class="reveal-btn" onclick="revealNextBubble(this,'bubblesHook')">Reveal a question</button>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 2 : SUNBEAM SIMULATOR ============ -->
+<div class="slide" id="slide-2">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>The sunbeam simulator</h2>
+    <div class="sun-layout">
+      <div class="sun-left">
+        <svg class="sun-svg" id="sunSim" viewBox="0 0 860 520" role="img" aria-label="A beam of sunlight landing on the curved surface of the Earth">
+          <g id="sunGroup">
+            <circle id="sunDisc" cx="52" cy="470" r="24" fill="#f7c948" stroke="#eda427" stroke-width="3"/>
+            <g id="sunRays" stroke="#eda427" stroke-width="3" stroke-linecap="round">
+              <line x1="52" y1="432" x2="52" y2="422"/>
+              <line x1="52" y1="508" x2="52" y2="518"/>
+              <line x1="25" y1="443" x2="18" y2="436"/>
+              <line x1="79" y1="443" x2="86" y2="436"/>
+              <line x1="25" y1="497" x2="18" y2="504"/>
+              <line x1="79" y1="497" x2="86" y2="504"/>
+            </g>
+          </g>
+          <polygon id="sunBeam" points="96,434 390,434 390,506 96,506" fill="rgba(247,201,72,0.4)" stroke="#eda427" stroke-width="1.5"/>
+          <circle cx="720" cy="470" r="330" fill="#cfe3f4" stroke="#7ba7d4" stroke-width="2.5"/>
+          <path id="sunFoot" d="M 390 470 A 330 330 0 0 1 390 470" fill="none" stroke="#e2762d" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="390" cy="470" r="5" fill="#2b2f38"/>
+          <circle cx="720" cy="140" r="5" fill="#2b2f38"/>
+          <text x="398" y="500" font-family="Fredoka, sans-serif" font-size="19" font-weight="600" fill="#2b2f38">Equator 0&#176;</text>
+          <text x="712" y="126" text-anchor="end" font-family="Fredoka, sans-serif" font-size="19" font-weight="600" fill="#2b2f38">North Pole 90&#176;</text>
+          <text x="700" y="330" font-family="Fredoka, sans-serif" font-size="22" font-weight="500" fill="#5b7ea6">Earth</text>
+        </svg>
+      </div>
+      <div class="sun-right">
+        <label class="sun-lab" for="latSlider">Latitude: <span id="latVal">0</span>&#176;</label>
+        <input type="range" class="lat-slider" id="latSlider" min="0" max="90" value="0" step="1" aria-label="Latitude of the sunbeam">
+        <div class="sun-scale"><span>Equator 0&#176;</span><span>Pole 90&#176;</span></div>
+        <div class="energy-lab">Energy landing on each square metre</div>
+        <div class="energy-track"><div class="energy-fill" id="energyFill" style="width:100%;"></div></div>
+        <div class="energy-val" id="energyVal">100% of the equator amount</div>
+        <div class="spread-line" id="spreadVal">The beam lights the smallest possible patch of ground.</div>
+        <div class="callout amber sun-cap" style="margin-bottom:0;">
+          <div class="co-title">Same sunlight, more ground</div>
+          The beam always carries the same energy. Near the poles it lands at a low <strong>angle</strong>, so it spreads across more ground and each square metre gets less. It is the angle of the sunlight that changes, <strong>not</strong> the distance from the Sun.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 3 : RECALL SORT ============ -->
+<div class="slide wide" id="slide-3">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="10" ry="24" fill="none" stroke="#4a7fd4" stroke-width="3"/><line x1="8" y1="32" x2="56" y2="32" stroke="#4a7fd4" stroke-width="3"/></svg>
+    <span class="tag blue">Recall &middot; Quick fire</span>
+    <h2>True or false? Latitude and longitude</h2>
+    <p>Vote with your hands, then reveal the answer.</p>
+    <div class="sort-grid">
+    <div class="sort-item"><div class="st">Lines of latitude run from north to south.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra1')">Reveal</button><div class="sort-answer" id="ra1"><span class="pill no">False</span><span class="fix">They run east to west around the Earth, and measure how far <strong>north or south</strong> you are.</span></div></div>
+    <div class="sort-item"><div class="st">The equator is 0&#176; latitude.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra2')">Reveal</button><div class="sort-answer" id="ra2"><span class="pill yes">True</span><span class="fix">It is the starting line that latitude is measured from.</span></div></div>
+    <div class="sort-item"><div class="st">Sydney&rsquo;s latitude is about 34&#176; South.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra3')">Reveal</button><div class="sort-answer" id="ra3"><span class="pill yes">True</span><span class="fix">Sydney sits at close to 34&#176; south of the equator.</span></div></div>
+    <div class="sort-item"><div class="st">Longitude measures how far north or south you are.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra4')">Reveal</button><div class="sort-answer" id="ra4"><span class="pill no">False</span><span class="fix">Longitude measures how far <strong>east or west</strong> you are of the prime meridian.</span></div></div>
+    <div class="sort-item"><div class="st">The North Pole is at 90&#176; North.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra5')">Reveal</button><div class="sort-answer" id="ra5"><span class="pill yes">True</span><span class="fix">That is as far north as latitude goes.</span></div></div>
+    <div class="sort-item"><div class="st">Every line of latitude is the same length.</div><button class="reveal-btn blue" onclick="revealPanel(this,'ra6')">Reveal</button><div class="sort-answer" id="ra6"><span class="pill no">False</span><span class="fix">They shrink towards the poles; the equator is the longest of all.</span></div></div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4 : VIDEO ============ -->
+<div class="slide" id="slide-4">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#e2f4f1" stroke="#199e8c" stroke-width="3.5"/><path d="M26 22 L44 32 L26 42 Z" fill="#199e8c"/></svg>
+    <span class="tag teal">Video &middot; Whole class</span>
+    <h2>Climate zones and ocean currents</h2>
+    <div class="gg-card">
+      <div class="gg-text">
+        <h3>Generation Genius</h3>
+        <p>Climate Zones &amp; Ocean Currents: we will watch this together on the board.</p>
+      </div>
+      <a class="link-btn" href="https://www.generationgenius.com/videolessons/climate-zones-and-ocean-currents-video-for-kids/" target="_blank" rel="noopener">Open the video</a>
+    </div>
+    <div id="bubblesVideo">
+      <div class="bubble left"><span class="bq">Near the equator, the rays hit the ground almost straight on, so the light is concentrated. Where did the video show this?</span></div>
+      <div class="bubble right"><span class="bq">Near the poles, the rays arrive at a slant, so the same light spreads out. How did our sunbeam simulator show the same thing?</span></div>
+    </div>
+    <button class="reveal-btn" onclick="revealNextBubble(this,'bubblesVideo')">Reveal a question</button>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5 : TEACHING GUIDE LINK ============ -->
+<div class="slide" id="slide-5">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M10 14 Q22 8 32 14 Q42 8 54 14 L54 50 Q42 44 32 50 Q22 44 10 50 Z" fill="#e9f4e8" stroke="#4d9b48" stroke-width="3.5" stroke-linejoin="round"/><line x1="32" y1="14" x2="32" y2="50" stroke="#4d9b48" stroke-width="3"/></svg>
+    <span class="tag green">Teaching &middot; Whole class</span>
+    <h2>The Climate Zones Guide</h2>
+    <p>The guide teaches the equator and the four special lines, the five climate zones, choropleth maps, and how to read a climate graph. We will work through it together, and you can come back to it any time.</p>
+    <div class="guide-card">
+      <div class="gc-text">Everything you need for today&rsquo;s tasks lives in the guide: the special lines, the five zones, and the graph-reading routine.</div>
+      <a class="link-btn green big" href="week1-lesson3-4-climate-zones-guide.html" target="_blank" rel="noopener">Open the Climate Zones Guide</a>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6 : YOUR TURN TASKS ============ -->
+<div class="slide" id="slide-6">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M14 50 L18 38 L44 12 L52 20 L26 46 Z" fill="#fcefe3" stroke="#e2762d" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 50 L18 38 L26 46 Z" fill="#e2762d"/></svg>
+    <span class="tag orange">Your Turn &middot; In your books</span>
+    <h2>Your turn: three tasks</h2>
+    <div class="sticky-row">
+      <div class="sticky know"><h3><span class="task-num">1</span>Read and respond</h3>Read your information text and answer the comprehension questions. <strong>Stop</strong> at the Climate Graph Challenge section: we do that part together.</div>
+      <div class="sticky wonder"><h3><span class="task-num">2</span>Build a climate map</h3>On the blank world map, draw and label the equator and the four special lines, then colour the five climate zones to match your key. This becomes your own choropleth map.</div>
+      <div class="sticky know" style="transform:rotate(1.8deg);"><h3><span class="task-num">3</span>Climate Graph Challenge</h3>Together as a class, then finish in your worksheet: for each mystery graph, describe the pattern, decide the zone and its likely vegetation, and mark where it belongs on your map.</div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7 : SYDNEY CLIMATE GRAPH ============ -->
+<div class="slide" id="slide-7">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Whole class</span>
+    <h2>Reading a climate graph: Sydney</h2>
+    <div class="chart-layout">
+      <div class="chart-left">
+        <div class="cg-wrap" id="cgSydney"></div>
+        <p class="cg-note">Approximate long-term monthly averages.</p>
+      </div>
+      <div class="chart-right">
+        <div class="cg-toggle" id="sydToggle">
+          <button class="sel" onclick="cgMode('cgSydney','both',this)">Both</button>
+          <button onclick="cgMode('cgSydney','temp',this)">Temperature</button>
+          <button onclick="cgMode('cgSydney','rain',this)">Rainfall</button>
+        </div>
+        <h3 style="margin-top:0;">How to read it</h3>
+        <ul>
+          <li>The <strong>line</strong> shows the average temperature each month.</li>
+          <li>The <strong>bars</strong> show the average rainfall each month.</li>
+          <li>The <strong>shape</strong> of the graph names the climate zone.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8 : MYSTERY A ============ -->
+<div class="slide wide" id="slide-8">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Climate Graph Challenge</span>
+    <h2>Mystery graph A</h2>
+    <div class="mys-row"><div class="mys-left"><div class="cg-wrap" id="cgMysA"></div>
+    <p class="cg-note">Approximate long-term monthly averages. All mystery graphs share the same scales.</p></div>
+    <div class="mys-right"><button class="reveal-btn orange" onclick="revealPanel(this,'mysAnsA')">Reveal the answer</button>
+    <div class="reveal-content" id="mysAnsA">
+      <div class="mys-panel">
+        <div class="mys-chip"><span class="mys-lab">City</span><strong>Singapore</strong></div>
+        <div class="mys-chip zone-trop"><span class="mys-lab">Climate zone</span><strong>Tropical</strong></div>
+        <div class="mys-chip"><span class="mys-lab">Typical vegetation</span><strong>Rainforest</strong></div>
+      </div>
+      <p class="mys-note">Hot all year, wet all year: the temperature line barely moves, and the rain never stops for long.</p>
+    </div></div></div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9 : MYSTERY B ============ -->
+<div class="slide wide" id="slide-9">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Climate Graph Challenge</span>
+    <h2>Mystery graph B</h2>
+    <div class="mys-row"><div class="mys-left"><div class="cg-wrap" id="cgMysB"></div>
+    <p class="cg-note">Approximate long-term monthly averages. All mystery graphs share the same scales.</p></div>
+    <div class="mys-right"><button class="reveal-btn orange" onclick="revealPanel(this,'mysAnsB')">Reveal the answer</button>
+    <div class="reveal-content" id="mysAnsB">
+      <div class="mys-panel">
+        <div class="mys-chip"><span class="mys-lab">City</span><strong>Madrid, Spain</strong></div>
+        <div class="mys-chip zone-temp"><span class="mys-lab">Climate zone</span><strong>Temperate (northern)</strong></div>
+        <div class="mys-chip"><span class="mys-lab">Typical vegetation</span><strong>Dry-summer woodland, shrubland and grasslands</strong></div>
+      </div>
+      <p class="mys-note">Four clear seasons, with warm dry summers: the line peaks in July, when the bars are at their smallest.</p>
+    </div></div></div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10 : MYSTERY C ============ -->
+<div class="slide wide" id="slide-10">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Climate Graph Challenge</span>
+    <h2>Mystery graph C</h2>
+    <div class="mys-row"><div class="mys-left"><div class="cg-wrap" id="cgMysC"></div>
+    <p class="cg-note">Approximate long-term monthly averages. All mystery graphs share the same scales.</p></div>
+    <div class="mys-right"><button class="reveal-btn orange" onclick="revealPanel(this,'mysAnsC')">Reveal the answer</button>
+    <div class="reveal-content" id="mysAnsC">
+      <div class="mys-panel">
+        <div class="mys-chip"><span class="mys-lab">City</span><strong>Hobart, Australia</strong></div>
+        <div class="mys-chip zone-temp"><span class="mys-lab">Climate zone</span><strong>Temperate (southern)</strong></div>
+        <div class="mys-chip"><span class="mys-lab">Typical vegetation</span><strong>Cool temperate forest</strong></div>
+      </div>
+      <p class="mys-note">Compare it with graph B: the seasons are flipped. In the southern hemisphere, July is midwinter.</p>
+    </div></div></div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 11 : MYSTERY D ============ -->
+<div class="slide wide" id="slide-11">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Climate Graph Challenge</span>
+    <h2>Mystery graph D</h2>
+    <div class="mys-row"><div class="mys-left"><div class="cg-wrap" id="cgMysD"></div>
+    <p class="cg-note">Approximate long-term monthly averages. All mystery graphs share the same scales.</p></div>
+    <div class="mys-right"><button class="reveal-btn orange" onclick="revealPanel(this,'mysAnsD')">Reveal the answer</button>
+    <div class="reveal-content" id="mysAnsD">
+      <div class="mys-panel">
+        <div class="mys-chip"><span class="mys-lab">City</span><strong>Utqiagvik (Barrow), Alaska</strong></div>
+        <div class="mys-chip zone-polar"><span class="mys-lab">Climate zone</span><strong>Polar</strong></div>
+        <div class="mys-chip"><span class="mys-lab">Typical vegetation</span><strong>Tundra: mosses and lichens, no trees</strong></div>
+      </div>
+      <p class="mys-note">The temperature line spends most of the year below zero, and even the wettest month is barely damp.</p>
+    </div></div></div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 12 : PLENARY PAIR SHARE ============ -->
+<div class="slide" id="slide-12">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="#f1eaf9" stroke="#8455b8" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <span class="tag purple">Plenary &middot; Pair share</span>
+    <h2>Talk it through</h2>
+    <div id="bubblesPlenary">
+      <div class="bubble left"><span class="bq">Share your Climate Graph Challenge conclusions. Which zones did you find, and how did you know?</span></div>
+      <div class="bubble right"><span class="bq">What is the relationship between climate and vegetation?</span></div>
+      <div class="bubble left"><span class="bq">Which mystery graph surprised you most, and why?</span></div>
+    </div>
+    <button class="reveal-btn" onclick="revealNextBubble(this,'bubblesPlenary')">Reveal a question</button>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 13 : PLENARY EXIT TICKET ============ -->
+<div class="slide" id="slide-13">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><rect x="10" y="16" width="44" height="32" rx="6" fill="#f1eaf9" stroke="#8455b8" stroke-width="3.5"/><circle cx="10" cy="32" r="5" fill="#faf6ef" stroke="#8455b8" stroke-width="3"/><circle cx="54" cy="32" r="5" fill="#faf6ef" stroke="#8455b8" stroke-width="3"/><line x1="22" y1="27" x2="42" y2="27" stroke="#8455b8" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="37" x2="36" y2="37" stroke="#8455b8" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="tag purple">Plenary &middot; On your way out</span>
+    <h2>Exit ticket</h2>
+    <div class="callout purple">
+      <div class="co-title">Before you go</div>
+      Explain why the equator is hot and the poles are cold. Use the word <strong>latitude</strong> or <strong>sunlight</strong> in your answer.
+    </div>
+    <div class="callout blue">
+      <div class="co-title">Inquiry chart</div>
+      Did today raise any new questions about how our world works? Add them to our inquiry chart before you pack up.
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------- slide model ---------- */
+const slides = [
+  {id:'slide-0',  section:'Learning',  label:'Learning Intention'},
+  {id:'slide-1',  section:'Hook',      label:'Hot ends, cold ends'},
+  {id:'slide-2',  section:'Hook',      label:'Sunbeam simulator'},
+  {id:'slide-3',  section:'Recall',    label:'Latitude and longitude'},
+  {id:'slide-4',  section:'Video',     label:'Climate zones video'},
+  {id:'slide-5',  section:'Teaching',  label:'The Climate Zones Guide'},
+  {id:'slide-6',  section:'Your Turn', label:'Three tasks'},
+  {id:'slide-7',  section:'Your Turn', label:'Sydney climate graph'},
+  {id:'slide-8',  section:'Your Turn', label:'Mystery graph A'},
+  {id:'slide-9',  section:'Your Turn', label:'Mystery graph B'},
+  {id:'slide-10', section:'Your Turn', label:'Mystery graph C'},
+  {id:'slide-11', section:'Your Turn', label:'Mystery graph D'},
+  {id:'slide-12', section:'Plenary',   label:'Pair share'},
+  {id:'slide-13', section:'Plenary',   label:'Exit ticket'}
+];
+const sectionToPhase = {
+  'Learning':'learning',
+  'Hook':'hook',
+  'Recall':'recall',
+  'Video':'video',
+  'Teaching':'teaching',
+  'Your Turn':'yourturn',
+  'Plenary':'plenary'
+};
+let current = 0;
+
+/* ---------- navigation ---------- */
+function goToSlide(i){
+  if(i < 0 || i >= slides.length) return;
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = i;
+  document.getElementById(slides[current].id).classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.body.dataset.phase = sectionToPhase[slides[current].section];
+  window.scrollTo({top:0});
+}
+function goToPhase(section){
+  const idx = slides.findIndex(s => s.section === section);
+  if(idx >= 0) goToSlide(idx);
+}
+function nextSlide(){ goToSlide(current + 1); }
+function prevSlide(){ goToSlide(current - 1); }
+function updateNavButtons(){
+  document.querySelectorAll('.slide').forEach((slideEl) => {
+    const btns = slideEl.querySelectorAll('.nav-btn');
+    if(btns.length === 2){
+      btns[0].disabled = (current === 0);
+      btns[1].disabled = (current === slides.length - 1);
+    }
+    const counter = slideEl.querySelector('.slide-counter');
+    if(counter) counter.textContent = 'Card ' + (current + 1) + ' of ' + slides.length;
+  });
+}
+function updatePhaseNav(){
+  const phase = sectionToPhase[slides[current].section];
+  document.querySelectorAll('.phase-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.phase === phase);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  let html = '', lastSection = null;
+  slides.forEach((s, i) => {
+    if(s.section !== lastSection){
+      html += '<div class="sec-title">' + s.section + '</div>';
+      lastSection = s.section;
+    }
+    html += '<button class="side-item" data-i="' + i + '" onclick="goToSlide(' + i + ')">' + s.label + '</button>';
+  });
+  sb.innerHTML = html;
+}
+function updateSidebar(){
+  document.querySelectorAll('.side-item').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.i) === current);
+  });
+}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function setHeaderHeight(){
+  const h = document.querySelector('header').offsetHeight +
+            document.getElementById('phaseNav').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+
+/* ---------- reveals ---------- */
+function revealPanel(btn, id){
+  document.getElementById(id).classList.add('open');
+  btn.style.display = 'none';
+}
+function revealNextBubble(btn, id){
+  const hidden = document.querySelectorAll('#' + id + ' .bubble:not(.show)');
+  if(hidden.length){ hidden[0].classList.add('show'); }
+  if(hidden.length <= 1){ btn.style.display = 'none'; }
+}
+
+/* ---------- sunbeam simulator ---------- */
+function initSunSim(){
+  const slider = document.getElementById('latSlider');
+  if(!slider) return;
+  const C = {x:720, y:470}, R = 330, BH = 36;
+  const beam = document.getElementById('sunBeam');
+  const foot = document.getElementById('sunFoot');
+  const sunGroup = document.getElementById('sunGroup');
+  const fill = document.getElementById('energyFill');
+  const latVal = document.getElementById('latVal');
+  const energyVal = document.getElementById('energyVal');
+  const spreadVal = document.getElementById('spreadVal');
+  function update(){
+    const phi = Number(slider.value);
+    latVal.textContent = phi;
+    const rad = Math.min(phi, 80) * Math.PI / 180;
+    const P = {x: C.x - R * Math.cos(rad), y: C.y - R * Math.sin(rad)};
+    let yA = P.y - BH, yB = P.y + BH;
+    const topY = C.y - R;
+    if(yA < topY + 4){ const d = (topY + 4) - yA; yA += d; yB += d; }
+    const xAt = y => C.x - Math.sqrt(Math.max(0, R * R - (C.y - y) * (C.y - y)));
+    const xA = xAt(yA), xB = xAt(yB);
+    beam.setAttribute('points',
+      '96,' + yA.toFixed(1) + ' ' + xA.toFixed(1) + ',' + yA.toFixed(1) + ' ' +
+      xB.toFixed(1) + ',' + yB.toFixed(1) + ' 96,' + yB.toFixed(1));
+    const ang = y => Math.asin((C.y - y) / R);
+    const aA = ang(yA), aB = ang(yB);
+    const pA = {x: C.x - R * Math.cos(aA), y: C.y - R * Math.sin(aA)};
+    const pB = {x: C.x - R * Math.cos(aB), y: C.y - R * Math.sin(aB)};
+    foot.setAttribute('d', 'M ' + pB.x.toFixed(1) + ' ' + pB.y.toFixed(1) +
+      ' A ' + R + ' ' + R + ' 0 0 1 ' + pA.x.toFixed(1) + ' ' + pA.y.toFixed(1));
+    sunGroup.setAttribute('transform', 'translate(0 ' + (((yA + yB) / 2) - 470).toFixed(1) + ')');
+    const cos = Math.cos(phi * Math.PI / 180);
+    const pct = Math.round(cos * 100);
+    fill.style.width = Math.max(pct, 1.5) + '%';
+    energyVal.textContent = pct > 0 ? pct + '% of the equator amount' : 'Almost nothing: the light just grazes the surface';
+    if(phi >= 86){
+      spreadVal.textContent = 'The sunlight grazes the surface and smears across a huge stretch of ground.';
+    } else if(phi === 0){
+      spreadVal.textContent = 'The beam lights the smallest possible patch of ground.';
+    } else {
+      spreadVal.textContent = 'The beam now lights about ' + (1 / cos).toFixed(1) + ' times as much ground as it does at the equator.';
+    }
+  }
+  slider.addEventListener('input', update);
+  update();
+}
+
+/* ---------- climate graph component ---------- */
+const CG_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CG_LETTERS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+const CG = {TMIN:-30, TMAX:35, RMAX:350, W:760, H:420, L:62, R:62, T:30, B:40};
+function cgBuild(rootId, temps, rains){
+  const root = document.getElementById(rootId);
+  if(!root) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const pw = CG.W - CG.L - CG.R, ph = CG.H - CG.T - CG.B;
+  const slot = pw / 12;
+  const xm = i => CG.L + slot * (i + 0.5);
+  const yT = t => CG.T + ph * (CG.TMAX - t) / (CG.TMAX - CG.TMIN);
+  const yR = r => CG.T + ph * (1 - r / CG.RMAX);
+
+  const legend = document.createElement('div');
+  legend.className = 'cg-legend';
+  const lg1 = document.createElement('span'); lg1.className = 'lg';
+  const k1 = document.createElement('span'); k1.className = 'cg-key-line';
+  lg1.appendChild(k1); lg1.appendChild(document.createTextNode('Temperature (°C)'));
+  const lg2 = document.createElement('span'); lg2.className = 'lg';
+  const k2 = document.createElement('span'); k2.className = 'cg-key-rect';
+  lg2.appendChild(k2); lg2.appendChild(document.createTextNode('Rainfall (mm)'));
+  legend.appendChild(lg1); legend.appendChild(lg2);
+  root.appendChild(legend);
+
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + CG.W + ' ' + CG.H);
+  svg.setAttribute('class', 'cg-svg');
+  svg.setAttribute('role', 'img');
+  function el(tag, attrs, parent){
+    const e = document.createElementNS(ns, tag);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function txt(x, y, str, cls, anchor, parent){
+    const t = el('text', {x:x, y:y, 'class':cls, 'text-anchor':anchor || 'middle'}, parent);
+    t.textContent = str;
+    return t;
+  }
+  for(let t = -30; t <= 30; t += 10){
+    el('line', {x1:CG.L, x2:CG.W - CG.R, y1:yT(t).toFixed(1), y2:yT(t).toFixed(1), 'class': t === 0 ? 'cg-grid0' : 'cg-grid'});
+    txt(CG.L - 10, yT(t) + 4.5, String(t), 'cg-tick', 'end');
+  }
+  for(let r = 0; r <= 350; r += 70){
+    txt(CG.W - CG.R + 10, yR(r) + 4.5, String(r), 'cg-tick', 'start');
+  }
+  txt(CG.L - 10, 12, '°C', 'cg-unit', 'end');
+  txt(CG.W - CG.R + 10, 12, 'mm', 'cg-unit', 'start');
+  el('line', {x1:CG.L, x2:CG.W - CG.R, y1:yR(0), y2:yR(0), 'class':'cg-base'});
+
+  const barsG = el('g', {'class':'cg-rain'});
+  rains.forEach((r, i) => {
+    const bx = xm(i), y = yR(r), y0 = yR(0), w = 22;
+    const rr = Math.min(4, Math.max(0, (y0 - y) / 2));
+    const d = 'M' + (bx - w/2).toFixed(1) + ' ' + y0.toFixed(1) +
+      ' L' + (bx - w/2).toFixed(1) + ' ' + (y + rr).toFixed(1) +
+      ' Q' + (bx - w/2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (bx - w/2 + rr).toFixed(1) + ' ' + y.toFixed(1) +
+      ' L' + (bx + w/2 - rr).toFixed(1) + ' ' + y.toFixed(1) +
+      ' Q' + (bx + w/2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (bx + w/2).toFixed(1) + ' ' + (y + rr).toFixed(1) +
+      ' L' + (bx + w/2).toFixed(1) + ' ' + y0.toFixed(1) + ' Z';
+    el('path', {d:d, 'class':'cg-bar', 'data-i':i}, barsG);
+  });
+
+  const lineG = el('g', {'class':'cg-temp'});
+  el('polyline', {points: temps.map((t, i) => xm(i).toFixed(1) + ',' + yT(t).toFixed(1)).join(' '), 'class':'cg-line'}, lineG);
+  const dots = temps.map((t, i) => el('circle', {cx:xm(i).toFixed(1), cy:yT(t).toFixed(1), r:4.5, 'class':'cg-dot', 'data-i':i}, lineG));
+
+  for(let i = 0; i < 12; i++){
+    txt(xm(i), CG.H - 14, CG_LETTERS[i], 'cg-month');
+  }
+
+  const read = document.createElement('div');
+  read.className = 'cg-readout';
+  read.textContent = 'Hover or tap a month to read its values.';
+
+  function focus(i){
+    barsG.querySelectorAll('.cg-bar').forEach(b => b.classList.toggle('hot', Number(b.dataset.i) === i));
+    dots.forEach((d, j) => d.setAttribute('r', j === i ? 7 : 4.5));
+    if(i < 0){
+      read.textContent = 'Hover or tap a month to read its values.';
+      read.classList.remove('has');
+      return;
+    }
+    read.textContent = '';
+    const m = document.createElement('strong'); m.textContent = CG_FULL[i];
+    const t = document.createElement('span'); t.className = 'cg-rt'; t.textContent = temps[i] + ' °C';
+    const r = document.createElement('span'); r.className = 'cg-rr'; r.textContent = rains[i] + ' mm';
+    read.appendChild(m); read.appendChild(t); read.appendChild(r);
+    read.classList.add('has');
+  }
+  for(let i = 0; i < 12; i++){
+    const h = el('rect', {x:(CG.L + slot * i).toFixed(1), y:CG.T, width:slot.toFixed(1), height:ph, 'class':'cg-hit', 'data-i':i});
+    h.addEventListener('pointerenter', () => focus(i));
+    h.addEventListener('pointerdown', (e) => { focus(i); });
+  }
+  svg.addEventListener('pointerleave', () => focus(-1));
+
+  root.appendChild(svg);
+  root.appendChild(read);
+}
+function cgMode(rootId, mode, btn){
+  const root = document.getElementById(rootId);
+  root.classList.remove('cg-mode-temp', 'cg-mode-rain');
+  if(mode === 'temp') root.classList.add('cg-mode-temp');
+  if(mode === 'rain') root.classList.add('cg-mode-rain');
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === btn));
+}
+
+const climateData = {
+  sydney: {t:[23,23,22,19.5,17,14.5,13.5,15,17.5,20,21.5,22.5], r:[90,110,120,110,90,120,70,80,60,75,85,80]},
+  a: {t:[26.5,27,27.5,28,28.5,28.5,28,28,27.5,27.5,27,26.5], r:[235,110,175,155,170,135,145,145,165,190,255,330]},
+  b: {t:[6.5,8,11,13,17,22.5,25.5,25,20.5,15,10,7], r:[30,35,25,40,50,20,10,10,25,60,55,45]},
+  c: {t:[17,17,15.5,13,10.5,8.5,8,9,10.5,12,14,15.5], r:[45,40,45,50,45,55,50,50,45,60,55,55]},
+  d: {t:[-25,-26,-25,-17,-6,2,5,4,0,-9,-18,-23], r:[4,4,3,4,4,8,25,26,17,12,6,5]}
+};
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  setHeaderHeight();
+  document.getElementById('slide-0').classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  initSunSim();
+  cgBuild('cgSydney', climateData.sydney.t, climateData.sydney.r);
+  cgBuild('cgMysA', climateData.a.t, climateData.a.r);
+  cgBuild('cgMysB', climateData.b.t, climateData.b.r);
+  cgBuild('cgMysC', climateData.c.t, climateData.c.r);
+  cgBuild('cgMysD', climateData.d.t, climateData.d.r);
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){ return; }
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+  });
+  document.body.dataset.phase = 'learning';
+  window.addEventListener('resize', setHeaderHeight);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Zones Guide &middot; Information Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2f38; --muted:#5c6270; --line:#d9d2c4;
+    --red:#e05252; --amber:#e8a13c; --blue:#4a7fd4; --teal:#199e8c;
+    --green:#3e8e5a; --orange:#e07b39; --purple:#8455b8;
+    --red-soft:#fbe4e4; --amber-soft:#fdf1dc; --blue-soft:#e9f0fb; --teal-soft:#e2f4f1;
+    --green-soft:#e2f0e6; --orange-soft:#fbe9dc; --purple-soft:#f1eaf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{font-family:'Source Sans 3',sans-serif; color:var(--ink); background:#eceae4; line-height:1.45;}
+  .page{
+    background:#fff; width:210mm; min-height:295mm; margin:10mm auto; padding:14mm 16mm;
+    box-shadow:0 4px 18px rgba(0,0,0,.12); position:relative; display:flow-root;
+  }
+  @page{size:A4; margin:0;}
+  @media print{
+    body{background:#fff;}
+    .page{width:auto; min-height:268mm; margin:0; padding:13mm 15mm; box-shadow:none; page-break-after:always;}
+    .page:last-child{page-break-after:auto;}
+    .no-print{display:none !important;}
+  }
+  .print-tip{max-width:210mm;margin:8mm auto 0 auto;background:#fff8e6;border:1px solid #e6d8a8;
+    border-radius:10px;padding:10px 16px;font-size:0.95rem;color:#6b5d2a;}
+  /* header */
+  .ws-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    border-bottom:4px solid var(--ink); padding-bottom:10px; margin-bottom:14px;}
+  .eyebrow{font-family:'Fredoka',sans-serif; font-size:10pt; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600;}
+  h1{font-family:'Fredoka',sans-serif; font-size:21pt; font-weight:600; line-height:1.15;}
+  .subtitle{font-size:11pt; color:var(--muted); margin-top:3px;}
+  .name-line{font-family:'Fredoka',sans-serif; font-size:10.5pt; white-space:nowrap; padding-top:6px;}
+  .name-line span{display:inline-block; border-bottom:1.5px solid var(--ink); width:46mm; margin-left:4px;}
+  /* mission box */
+  .mission{background:var(--teal-soft); border-left:5px solid var(--teal); border-radius:8px;
+    padding:9px 13px; font-size:10.5pt; margin-bottom:12px;}
+  .mission strong{font-family:'Fredoka',sans-serif;}
+  /* sections */
+  .sec{margin:13px 0 7px 0; display:flex; align-items:center; gap:9px;}
+  .sec .badge{font-family:'Fredoka',sans-serif; font-weight:600; color:#fff; font-size:11pt;
+    width:24px; height:24px; border-radius:7px; display:flex; align-items:center; justify-content:center; flex:0 0 24px;}
+  .sec h2{font-family:'Fredoka',sans-serif; font-size:13.5pt; font-weight:600;}
+  .sec .where{font-size:9.5pt; color:var(--muted); font-style:italic; margin-left:auto; text-align:right;}
+  .s-blue .badge{background:var(--blue);} .s-amber .badge{background:var(--amber);}
+  .s-green .badge{background:var(--green);} .s-purple .badge{background:var(--purple);}
+  .s-teal .badge{background:var(--teal);} .s-red .badge{background:var(--red);}
+  /* questions */
+  .q{display:flex; gap:8px; margin:7px 0; break-inside:avoid;}
+  .q .qn{font-family:'Fredoka',sans-serif; font-weight:600; color:var(--muted); flex:0 0 20px; font-size:10.5pt; padding-top:1px;}
+  .q .qb{flex:1; font-size:10.8pt;}
+  .ans{border-bottom:1.5px dotted #9a917e; height:7.2mm;}
+  .ans + .ans{margin-top:0;}
+  .ans-inline{display:inline-block; border-bottom:1.5px dotted #9a917e; min-width:34mm; height:5mm; vertical-align:baseline;}
+  .tf{display:inline-flex; gap:14px; margin-top:3px; font-family:'Fredoka',sans-serif; font-size:10.5pt;}
+  .tf span{border:1.5px solid var(--line); border-radius:999px; padding:1.5px 14px;}
+  /* table */
+  table.lines{border-collapse:collapse; width:100%; margin-top:4px;}
+  table.lines th, table.lines td{border:1.2px solid var(--line); padding:4.5px 9px; font-size:10.5pt; text-align:left;}
+  table.lines th{font-family:'Fredoka',sans-serif; font-weight:600; background:var(--blue-soft);}
+  table.lines td.blank{width:40mm;}
+  /* challenge box */
+  .challenge{background:var(--purple-soft); border:1.6px dashed var(--purple); border-radius:10px;
+    padding:9px 13px; margin-top:12px; break-inside:avoid;}
+  .challenge .ct{font-family:'Fredoka',sans-serif; font-weight:600; color:var(--purple); font-size:11pt; margin-bottom:2px;}
+  .challenge p{font-size:10.8pt;}
+  /* footer */
+  .foot{position:absolute; bottom:7mm; left:16mm; right:16mm; display:flex; justify-content:space-between;
+    font-size:8.5pt; color:#a89f8d; font-family:'Fredoka',sans-serif;}
+  /* answer key */
+  .key-head{background:var(--ink); color:#fff; border-radius:10px; padding:10px 16px; margin-bottom:12px;}
+  .key-head h1{color:#fff; font-size:16pt;}
+  .key-head p{color:#cfcfd8; font-size:10pt;}
+  .key{font-size:10.3pt; column-count:2; column-gap:9mm;}
+  .key .ka{margin:0 0 6.5px 0; break-inside:avoid;}
+  .key .ka strong{font-family:'Fredoka',sans-serif; color:var(--teal);}
+</style>
+</head>
+<body>
+
+<div class="print-tip no-print"><strong>Printing:</strong> use File &rarr; Print &rarr; Save as PDF, with background graphics ON. The answer key is the last page, so print pages 1&ndash;3 only for students.</div>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="ws-head">
+    <div>
+      <div class="eyebrow">Year 5 &middot; How the World Works &middot; Week 1, Lesson 3-4</div>
+      <h1>The Great Climate Zones Information Hunt</h1>
+      <div class="subtitle">Every answer is hiding somewhere in the <strong>Climate Zones Guide</strong>. Happy hunting.</div>
+    </div>
+    <div class="name-line">Name<span></span></div>
+  </div>
+
+  <div class="mission"><strong>Your mission:</strong> open the Climate Zones Guide on your laptop. Read carefully, click the globe, drag the slider and flip the cards to track down every answer below. Some answers cannot be found by reading alone: you will have to <strong>use</strong> the interactives.</div>
+
+  <div class="sec s-blue"><div class="badge">A</div><h2>The equator and the four special lines</h2><div class="where">Hunt in: Special lines</div></div>
+
+  <div class="q"><div class="qn">1</div><div class="qb">Click each line on the globe and complete the table.
+    <table class="lines">
+      <tr><th>Special line</th><th>Latitude</th></tr>
+      <tr><td>Equator</td><td class="blank"></td></tr>
+      <tr><td>Tropic of Cancer</td><td class="blank"></td></tr>
+      <tr><td>Tropic of Capricorn</td><td class="blank"></td></tr>
+      <tr><td>Arctic Circle</td><td class="blank"></td></tr>
+      <tr><td>Antarctic Circle</td><td class="blank"></td></tr>
+    </table>
+  </div></div>
+
+  <div class="q"><div class="qn">2</div><div class="qb">On which day of the year does the midday Sun stand directly above the <strong>Tropic of Capricorn</strong>?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">3</div><div class="qb">And on which day does it stand directly above the <strong>Tropic of Cancer</strong>?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">4</div><div class="qb">Which special line crosses right through the middle of Australia?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">5</div><div class="qb">North of the Arctic Circle, midsummer and midwinter each bring one very strange day. What happens on each of them?
+    <div class="ans"></div><div class="ans"></div></div></div>
+
+  <div class="sec s-amber"><div class="badge">B</div><h2>The sunbeam simulator</h2><div class="where">Hunt in: Why latitude matters (drag the slider!)</div></div>
+
+  <div class="q"><div class="qn">6</div><div class="qb">Set the latitude slider to <strong>55&deg;</strong>. What percentage of the equator&rsquo;s energy is landing on each square metre?
+    <span class="ans-inline"></span></div></div>
+
+  <div class="q"><div class="qn">7</div><div class="qb">Now set it to <strong>60&deg;</strong>. What percentage lands there, and what fraction of the equator&rsquo;s energy is that?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">8</div><div class="qb">Push the slider all the way to <strong>90&deg;</strong>. What does the energy readout say?
+    <div class="ans"></div></div></div>
+
+  <div class="foot"><span>Climate Zones Information Hunt</span><span>Page 1 of 3</span></div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+
+  <div class="q"><div class="qn">9</div><div class="qb"><strong>True or false:</strong> near the poles, &ldquo;the identical beam is spread across far more ground, so every square metre gets a small share, and the climate is cold.&rdquo;
+    <div class="tf"><span>True</span><span>False</span></div></div></div>
+
+  <div class="q"><div class="qn">10</div><div class="qb">Fill the gaps from the key idea box: It is the <span class="ans-inline" style="min-width:24mm;"></span> of the sunlight that changes with latitude, <strong>not</strong> the <span class="ans-inline" style="min-width:24mm;"></span> from the Sun.</div></div>
+
+  <div class="sec s-green"><div class="badge">C</div><h2>The five climate zones</h2><div class="where">Hunt in: Five zones (click the bands, flip the cards)</div></div>
+
+  <div class="q"><div class="qn">11</div><div class="qb">In which <strong>two</strong> climate zones can you find forests and grasslands?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">12</div><div class="qb">Which zone&rsquo;s vegetation is <strong>tundra</strong>: mosses, lichens and tough low shrubs, but no trees at all?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">13</div><div class="qb">Which climate zone do <strong>you</strong> live in, and which month is midwinter there?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">14</div><div class="qb">Fill the gaps: rainforests thrive in the <span class="ans-inline" style="min-width:26mm;"></span> zone, and in its drier parts you find <span class="ans-inline" style="min-width:26mm;"></span> grasslands.</div></div>
+
+  <div class="q"><div class="qn">15</div><div class="qb">Which zone is described as &ldquo;the coldest place on Earth&rdquo;, and which continent fills it?
+    <div class="ans"></div></div></div>
+
+  <div class="sec s-purple"><div class="badge">D</div><h2>Choropleth maps</h2><div class="where">Hunt in: Choropleth maps</div></div>
+
+  <div class="q"><div class="qn">16</div><div class="qb">What does a choropleth map use <strong>colour</strong> to show?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">17</div><div class="qb">Which part of a choropleth map tells you what the colours mean?
+    <span class="ans-inline"></span></div></div>
+
+  <div class="q"><div class="qn">18</div><div class="qb">Look at the imaginary island. Which part of the island gets the most rain, and which part has the most people?
+    <div class="ans"></div></div></div>
+
+  <div class="foot"><span>Climate Zones Information Hunt</span><span>Page 2 of 3</span></div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page">
+
+  <div class="sec s-teal"><div class="badge">E</div><h2>Climate graphs</h2><div class="where">Hunt in: Climate graphs (hover the months!)</div></div>
+
+  <div class="q"><div class="qn">19</div><div class="qb">On a climate graph, the <strong>line</strong> shows <span class="ans-inline" style="min-width:30mm;"></span> and the <strong>bars</strong> show <span class="ans-inline" style="min-width:30mm;"></span>.</div></div>
+
+  <div class="q"><div class="qn">20</div><div class="qb">Step 3 of the reading routine is &ldquo;Name the shape&rdquo;. What question does it tell you to ask?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">21</div><div class="qb">Hover over <strong>January</strong> on Sydney&rsquo;s climate graph. Roughly what temperature and how much rainfall does it show?
+    <div class="ans"></div></div></div>
+
+  <div class="q"><div class="qn">22</div><div class="qb">Why are all the mystery graphs in the Climate Graph Challenge drawn to the <strong>same scales</strong>?
+    <div class="ans"></div></div></div>
+
+  <div class="sec s-red"><div class="badge">F</div><h2>Glossary finishers</h2><div class="where">Hunt in: Glossary</div></div>
+
+  <div class="q"><div class="qn">23</div><div class="qb">Which glossary entry means &ldquo;the hot zone between the Tropic of Cancer and the Tropic of Capricorn, where the Sun can be directly overhead&rdquo;?
+    <span class="ans-inline" style="min-width:44mm;"></span></div></div>
+
+  <div class="q"><div class="qn">24</div><div class="qb">The big one. In one or two sentences, explain <strong>why the equator is hot and the poles are cold</strong>. You must use the word <strong>latitude</strong> or <strong>sunlight</strong>.
+    <div class="ans"></div><div class="ans"></div><div class="ans"></div></div></div>
+
+  <div class="challenge">
+    <div class="ct">Super challenge</div>
+    <p>Around <strong>21 December</strong>, something remarkable is happening south of the <strong>Antarctic Circle</strong>. Use two different clues from the guide to work out what it is, and explain your thinking on the back of this sheet.</p>
+  </div>
+
+  <div class="foot"><span>Climate Zones Information Hunt</span><span>Page 3 of 3</span></div>
+</div>
+
+<!-- ================= PAGE 4 : ANSWER KEY ================= -->
+<div class="page">
+  <div class="key-head">
+    <h1>Answer key</h1>
+    <p>Keep this page back when printing the class set (print pages 1&ndash;3).</p>
+  </div>
+  <div class="key">
+    <p class="ka"><strong>1.</strong> Equator 0&deg;; Tropic of Cancer 23.5&deg; North; Tropic of Capricorn 23.5&deg; South; Arctic Circle 66.5&deg; North; Antarctic Circle 66.5&deg; South.</p>
+    <p class="ka"><strong>2.</strong> Around 21 December.</p>
+    <p class="ka"><strong>3.</strong> Around 21 June.</p>
+    <p class="ka"><strong>4.</strong> The Tropic of Capricorn.</p>
+    <p class="ka"><strong>5.</strong> Midsummer: at least one day when the Sun never sets (the midnight sun). Midwinter: at least one day when the Sun never rises (the polar night).</p>
+    <p class="ka"><strong>6.</strong> 57% of the equator amount.</p>
+    <p class="ka"><strong>7.</strong> 50%: exactly half of what the equator gets.</p>
+    <p class="ka"><strong>8.</strong> &ldquo;Almost nothing: the light just grazes the surface.&rdquo;</p>
+    <p class="ka"><strong>9.</strong> True (it is a direct quote from the guide).</p>
+    <p class="ka"><strong>10.</strong> Angle; distance.</p>
+    <p class="ka"><strong>11.</strong> The northern temperate zone and the southern temperate zone.</p>
+    <p class="ka"><strong>12.</strong> The northern polar zone.</p>
+    <p class="ka"><strong>13.</strong> The southern temperate zone; July is midwinter.</p>
+    <p class="ka"><strong>14.</strong> Tropical; savanna.</p>
+    <p class="ka"><strong>15.</strong> The southern polar zone; Antarctica.</p>
+    <p class="ka"><strong>16.</strong> How something varies from area to area.</p>
+    <p class="ka"><strong>17.</strong> The key.</p>
+    <p class="ka"><strong>18.</strong> The north gets the most rain; the south has the most people.</p>
+    <p class="ka"><strong>19.</strong> Temperature; rainfall.</p>
+    <p class="ka"><strong>20.</strong> Which climate zone behaves like this?</p>
+    <p class="ka"><strong>21.</strong> About 23&deg;C and about 90mm of rain (accept close readings).</p>
+    <p class="ka"><strong>22.</strong> So you can compare their shapes honestly.</p>
+    <p class="ka"><strong>23.</strong> The tropics.</p>
+    <p class="ka"><strong>24.</strong> Open answer. Look for: near the equator (low latitude) sunlight strikes almost straight on, so its energy is concentrated into a small patch; near the poles (high latitude) it arrives at a slant and is spread over far more ground, so each square metre gets less and the climate is cold.</p>
+    <p class="ka"><strong>Super challenge:</strong> Around 21 December the midday Sun is directly above the Tropic of Capricorn, so it is midsummer in the south. The Antarctic Circle card says the midnight sun happens south of the line, with the seasons flipped against the north. Put together: south of the Antarctic Circle the Sun does not set at all around that date.</p>
+  </div>
+</div>
+
+</body>
+</html>
