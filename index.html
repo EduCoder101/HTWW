@@ -11,28 +11,52 @@
   :root{
     --cream:#faf6ef; --ink:#2b2f38; --muted:#6b7280; --charcoal:#26272e; --line:#e5e0d6;
     --amber:#eda427; --blue:#4a7fd4; --teal:#199e8c; --green:#4d9b48; --orange:#e2762d; --purple:#8455b8; --red:#e05252;
+    --space:#141a33; --space2:#1d2547;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--cream);color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif;line-height:1.55;}
   h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
 
   .hero{
-    background:linear-gradient(150deg,#26272e 0%,#31323b 55%,#3a3e52 100%);
+    background:linear-gradient(115deg,#7db3d8 0%,#4a7fa8 30%,#31323b 62%,#141a33 100%);
     color:#fff;padding:64px 24px 56px;text-align:center;position:relative;overflow:hidden;
   }
-  .hero .eyebrow{font-size:0.95rem;letter-spacing:2.5px;text-transform:uppercase;color:#b9c1d2;margin-bottom:12px;}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);}
-  .hero p.central{max-width:720px;margin:18px auto 0;font-size:1.2rem;color:#d7dce8;font-style:italic;}
-  .hero .wx{position:absolute;opacity:0.16;}
+  .hero .eyebrow{font-size:0.95rem;letter-spacing:2.5px;text-transform:uppercase;color:#dce8f2;margin-bottom:12px;text-shadow:0 1px 6px rgba(20,26,51,.5);}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);text-shadow:0 2px 12px rgba(20,26,51,.45);}
+  .hero p.central{max-width:720px;margin:18px auto 0;font-size:1.2rem;color:#eef3fa;font-style:italic;text-shadow:0 1px 8px rgba(20,26,51,.55);}
+  .hero .wx{position:absolute;opacity:0.30;}
+  .hero .star{position:absolute;background:#fff;border-radius:50%;opacity:.8;}
 
-  main{max-width:1060px;margin:0 auto;padding:48px 24px 60px;}
-  .section-title{font-size:1.6rem;margin-bottom:6px;}
-  .section-sub{color:var(--muted);margin-bottom:26px;}
+  main{max-width:1060px;margin:0 auto;padding:44px 24px 60px;}
+  .intro{color:var(--muted);max-width:760px;margin:0 auto 34px;text-align:center;font-size:1.05rem;}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;}
+  .week{margin-bottom:46px;}
+  .week-banner{
+    position:relative;border-radius:20px;overflow:hidden;
+    padding:26px 32px;min-height:130px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 8px 26px rgba(43,47,56,0.12);margin-bottom:22px;
+  }
+  .week-banner svg.scene{position:absolute;inset:0;width:100%;height:100%;}
+  .week-banner.wk-dark::after{
+    content:'';position:absolute;inset:0;z-index:0;
+    background:linear-gradient(90deg,rgba(16,21,42,0.78) 0%,rgba(16,21,42,0.45) 48%,rgba(16,21,42,0) 72%);
+  }
+  .week-banner .wk-num{
+    position:relative;z-index:1;font-family:'Fredoka',sans-serif;font-weight:700;font-size:0.85rem;
+    letter-spacing:2.5px;text-transform:uppercase;
+  }
+  .week-banner h2{position:relative;z-index:1;font-size:clamp(1.5rem,3vw,2rem);}
+  .week-banner p{position:relative;z-index:1;font-size:1.02rem;max-width:640px;}
+  .wk-light .wk-num{color:#7a5a12;}
+  .wk-light h2, .wk-light p{color:var(--ink);}
+  .wk-dark .wk-num{color:#ffd97a;}
+  .wk-dark h2{color:#fff;text-shadow:0 1px 8px rgba(20,26,51,.6);}
+  .wk-dark p{color:#cfd8f2;text-shadow:0 1px 6px rgba(20,26,51,.6);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
   .res-card{
     background:#fff;border-radius:18px;box-shadow:0 8px 26px rgba(43,47,56,0.10);
-    padding:28px 30px;display:flex;flex-direction:column;gap:10px;
+    padding:26px 28px;display:flex;flex-direction:column;gap:10px;
     border-top:6px solid var(--teal);text-decoration:none;color:var(--ink);
     transition:transform .15s ease, box-shadow .15s ease;
   }
@@ -42,12 +66,17 @@
     letter-spacing:1px;text-transform:uppercase;padding:4px 14px;border-radius:999px;
     background:#e2f4f1;color:#0e6e61;
   }
-  .res-card h3{font-size:1.35rem;}
+  .res-card h3{font-size:1.3rem;}
   .res-card p{font-size:1rem;color:var(--muted);flex:1;}
   .res-card .go{font-family:'Fredoka',sans-serif;font-weight:500;color:var(--teal);}
-  .res-card.soon{border-top-color:#cfc8b8;opacity:0.75;}
+  .res-card.extra{border-top-color:var(--purple);}
+  .res-card.extra .tag{background:#f1eaf9;color:#5c3392;}
+  .res-card.extra .go{color:var(--purple);}
+  .res-card.soon{border-top-color:#cfc8b8;opacity:0.78;}
   .res-card.soon .tag{background:#f0ece2;color:#8a8271;}
   .res-card.soon .go{color:#a89f8d;}
+  .sp .res-card.soon{border-top-color:#9aa4d0;}
+  .sp .res-card.soon .tag{background:#e7eaf7;color:#4a5388;}
 
   footer{border-top:1px solid var(--line);padding:22px 24px 34px;text-align:center;color:var(--muted);font-size:0.95rem;}
 </style>
@@ -56,54 +85,273 @@
 
 <header class="hero">
   <svg class="wx" style="top:30px;left:6%;" width="90" height="90" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="58"/><line x1="6" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="58" y2="32"/></g></svg>
-  <svg class="wx" style="bottom:26px;right:7%;" width="100" height="100" viewBox="0 0 64 64"><path d="M18 44 a10 10 0 1 1 2-19 a13 13 0 0 1 25-2 a9 9 0 0 1 1 21 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
-  <svg class="wx" style="top:40px;right:16%;" width="56" height="56" viewBox="0 0 64 64"><path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="wx" style="bottom:26px;left:16%;" width="100" height="100" viewBox="0 0 64 64"><path d="M18 44 a10 10 0 1 1 2-19 a13 13 0 0 1 25-2 a9 9 0 0 1 1 21 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="wx" style="top:36px;right:14%;" width="60" height="60" viewBox="0 0 64 64"><path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <svg class="wx" style="bottom:30px;right:6%;" width="84" height="84" viewBox="0 0 64 64"><circle cx="30" cy="34" r="14" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="30" cy="34" rx="24" ry="8" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(-18 30 34)"/></svg>
+  <span class="star" style="top:22%;right:24%;width:3px;height:3px;"></span>
+  <span class="star" style="top:38%;right:10%;width:2px;height:2px;"></span>
+  <span class="star" style="top:60%;right:20%;width:3px;height:3px;"></span>
+  <span class="star" style="top:18%;right:38%;width:2px;height:2px;"></span>
+  <span class="star" style="top:70%;right:32%;width:2px;height:2px;"></span>
   <div class="eyebrow">Year 5 &middot; Unit of Inquiry</div>
   <h1>How the World Works</h1>
   <p class="central">Understanding the patterns and interactions of systems on Earth and in space helps us to explore and survive.</p>
 </header>
 
 <main>
-  <h2 class="section-title">Weather &amp; Climate</h2>
-  <p class="section-sub">Lessons and tools for exploring Earth&rsquo;s weather systems and climate patterns.</p>
-  <div class="grid">
-    <a class="res-card" href="week1-lesson1-2-weather-vs-climate.html">
-      <span class="tag">Week 1 &middot; Lesson 1-2</span>
-      <h3>Weather vs Climate</h3>
-      <p>See, think and wonder at wild weather, build our word wall, learn the difference between weather and climate, and explore Australia&rsquo;s climate zones on an interactive map.</p>
-      <span class="go">Open the lesson &rarr;</span>
-    </a>
-    <a class="res-card" href="week1-lesson3-4-world-climate-zones.html">
-      <span class="tag">Week 1 &middot; Lesson 3-4</span>
-      <h3>World Climate Zones</h3>
-      <p>Why is it hot at the equator and cold at the poles? Drive the sunbeam simulator, meet the four special lines, and crack the mystery climate graphs.</p>
-      <span class="go">Open the lesson &rarr;</span>
-    </a>
-    <a class="res-card" href="week1-lesson3-4-climate-zones-guide.html">
-      <span class="tag">Guide</span>
-      <h3>The Climate Zones Guide</h3>
-      <p>The scrollable reference for Lesson 3-4: the special lines, the five climate zones, choropleth maps and how to read a climate graph. Come back to it any time.</p>
-      <span class="go">Open the guide &rarr;</span>
-    </a>
-    <a class="res-card" href="week1-lesson3-4-climate-zones-hunt.html">
-      <span class="tag">Worksheet</span>
-      <h3>Climate Zones Information Hunt</h3>
-      <p>The printable hunt through the Climate Zones Guide: 24 questions and a super challenge.</p>
-      <span class="go">Open the worksheet &rarr;</span>
-    </a>
-    <div class="res-card soon">
-      <span class="tag">Coming soon</span>
-      <h3>Weather Watchers</h3>
-      <p>The technologies scientists use to measure and predict the weather.</p>
-      <span class="go">On its way...</span>
+  <p class="intro">Our journey runs from the weather over our heads to the far edge of the Universe. Find your week below; new lessons appear as we reach them.</p>
+
+  <!-- ============ WEEK 1 ============ -->
+  <section class="week">
+    <div class="week-banner wk-light">
+      <svg class="scene" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#cfe8fa"/><stop offset="1" stop-color="#f2f9ff"/></linearGradient></defs>
+        <rect width="1000" height="140" fill="url(#sky1)"/>
+        <circle cx="80" cy="42" r="26" fill="#f7c948"/>
+        <g stroke="#f7c948" stroke-width="5" stroke-linecap="round">
+          <line x1="80" y1="2" x2="80" y2="12"/><line x1="80" y1="72" x2="80" y2="82"/>
+          <line x1="40" y1="42" x2="30" y2="42"/><line x1="120" y1="42" x2="130" y2="42"/>
+          <line x1="52" y1="14" x2="45" y2="7"/><line x1="108" y1="14" x2="115" y2="7"/>
+          <line x1="52" y1="70" x2="45" y2="77"/><line x1="108" y1="70" x2="115" y2="77"/>
+        </g>
+        <g fill="#ffffff" opacity="0.95">
+          <path d="M330 78 a20 20 0 1 1 6-39 a26 26 0 0 1 50-4 a18 18 0 0 1 2 42 Z"/>
+          <path d="M700 96 a16 16 0 1 1 5-31 a21 21 0 0 1 40-3 a14 14 0 0 1 2 34 Z" opacity="0.85"/>
+          <path d="M880 60 a14 14 0 1 1 4-27 a18 18 0 0 1 35-3 a12 12 0 0 1 2 30 Z" opacity="0.9"/>
+        </g>
+        <g stroke="#8fbfe8" stroke-width="4" stroke-linecap="round" opacity="0.8">
+          <line x1="705" y1="106" x2="699" y2="120"/><line x1="725" y1="106" x2="719" y2="120"/><line x1="745" y1="106" x2="739" y2="120"/>
+        </g>
+      </svg>
+      <span class="wk-num">Week 1</span>
+      <h2>Weather &amp; Climate</h2>
+      <p>What is the difference between the weather today and the climate of a place? And why does latitude decide who swelters and who shivers?</p>
     </div>
-    <div class="res-card soon">
-      <span class="tag">Coming soon</span>
-      <h3>Sending a Message to Space</h3>
-      <p>Voyager, the Golden Record and our cosmic address.</p>
-      <span class="go">On its way...</span>
+    <div class="grid">
+      <a class="res-card" href="week1-lesson1-2-weather-vs-climate.html">
+        <span class="tag">Lesson 1-2</span>
+        <h3>Weather vs Climate</h3>
+        <p>See, think and wonder at wild weather, build our word wall, learn the difference between weather and climate, and explore Australia&rsquo;s climate zones on an interactive map.</p>
+        <span class="go">Open the lesson &rarr;</span>
+      </a>
+      <a class="res-card" href="week1-lesson3-4-world-climate-zones.html">
+        <span class="tag">Lesson 3-4</span>
+        <h3>World Climate Zones</h3>
+        <p>Why is it hot at the equator and cold at the poles? Drive the sunbeam simulator, meet the four special lines, and crack the mystery climate graphs.</p>
+        <span class="go">Open the lesson &rarr;</span>
+      </a>
+      <a class="res-card extra" href="week1-lesson3-4-climate-zones-guide.html">
+        <span class="tag">Guide</span>
+        <h3>The Climate Zones Guide</h3>
+        <p>The scrollable reference for Lesson 3-4: the special lines, the five climate zones, choropleth maps and how to read a climate graph. Come back to it any time.</p>
+        <span class="go">Open the guide &rarr;</span>
+      </a>
+      <a class="res-card extra" href="week1-lesson3-4-climate-zones-hunt.html">
+        <span class="tag">Worksheet</span>
+        <h3>Climate Zones Information Hunt</h3>
+        <p>The printable hunt through the Climate Zones Guide: 24 questions and a super challenge.</p>
+        <span class="go">Open the worksheet &rarr;</span>
+      </a>
     </div>
-  </div>
+  </section>
+
+  <!-- ============ WEEK 2 ============ -->
+  <section class="week">
+    <div class="week-banner wk-dark">
+      <svg class="scene" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#3c5a78"/><stop offset="0.55" stop-color="#2b3a5c"/><stop offset="1" stop-color="#141a33"/></linearGradient></defs>
+        <rect width="1000" height="140" fill="url(#sky2)"/>
+        <g fill="#dfe9f5" opacity="0.95">
+          <path d="M600 66 a18 18 0 1 1 5-35 a23 23 0 0 1 45-3 a16 16 0 0 1 2 38 Z"/>
+        </g>
+        <path d="M630 72 L618 94 L630 94 L614 120" fill="none" stroke="#ffd97a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g stroke="#9db8d6" stroke-width="4" stroke-linecap="round" opacity="0.8">
+          <line x1="582" y1="76" x2="576" y2="90"/><line x1="598" y1="78" x2="592" y2="92"/>
+        </g>
+        <g fill="none" stroke="#6fd3c3" stroke-width="2.5" opacity="0.75">
+          <circle cx="790" cy="70" r="16"/><circle cx="790" cy="70" r="34"/><circle cx="790" cy="70" r="52"/>
+        </g>
+        <circle cx="790" cy="70" r="5" fill="#6fd3c3"/>
+        <line x1="790" y1="70" x2="828" y2="42" stroke="#6fd3c3" stroke-width="2.5" opacity="0.9"/>
+        <g fill="#fff">
+          <circle cx="700" cy="20" r="2"/><circle cx="730" cy="116" r="1.6"/><circle cx="870" cy="118" r="1.6"/>
+          <circle cx="895" cy="24" r="1.6"/><circle cx="990" cy="118" r="2"/><circle cx="968" cy="16" r="1.6"/>
+        </g>
+        <g transform="translate(940,58) rotate(14)" stroke="#cfd8f2" stroke-width="3" fill="none" stroke-linejoin="round">
+          <rect x="-10" y="-8" width="20" height="16" rx="2"/>
+          <rect x="-30" y="-6" width="14" height="12"/><rect x="16" y="-6" width="14" height="12"/>
+        </g>
+      </svg>
+      <span class="wk-num">Week 2</span>
+      <h2>Watching the Weather, Turning to the Sky</h2>
+      <p>First we meet the instruments that let scientists see storms coming. Then we lift our eyes past the clouds and send a message into deep space.</p>
+    </div>
+    <div class="grid">
+      <a class="res-card" href="week2-lesson1-2-weather-watchers.html">
+        <span class="tag">Lesson 1-2</span>
+        <h3>Weather Watchers</h3>
+        <p>How do we know a cyclone is coming three days early? Match the twelve weather instruments, learn to read a live radar, and meet the world&rsquo;s oldest sky-watchers.</p>
+        <span class="go">Open the lesson &rarr;</span>
+      </a>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>Sending a Message to Space</h3>
+        <p>Voyager, the Golden Record, and your own cosmic address.</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>Field Guide to the Universe</h3>
+        <p>Stars, galaxies, nebulae, exoplanets and black holes: five wonders, one field guide, and your Star Log object.</p>
+        <span class="go">On its way...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEEK 3 ============ -->
+  <section class="week sp">
+    <div class="week-banner wk-dark">
+      <svg class="scene" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1000" height="140" fill="#141a33"/>
+        <g fill="#fff">
+          <circle cx="60" cy="30" r="2"/><circle cx="150" cy="90" r="1.6"/><circle cx="240" cy="24" r="2.2"/>
+          <circle cx="330" cy="110" r="1.6"/><circle cx="420" cy="50" r="2"/><circle cx="510" cy="16" r="1.6"/>
+          <circle cx="590" cy="96" r="2.2"/><circle cx="680" cy="34" r="1.6"/><circle cx="770" cy="112" r="2"/>
+          <circle cx="850" cy="20" r="1.6"/><circle cx="940" cy="80" r="2.2"/><circle cx="985" cy="30" r="1.6"/>
+        </g>
+        <path d="M905 28 a30 30 0 1 0 12 52 a24 24 0 1 1 -12 -52" fill="#f0e6c8" opacity="0.9"/>
+        <g transform="translate(700,90) rotate(-32)">
+          <path d="M0 -30 C10 -14 10 8 6 22 L-6 22 C-10 8 -10 -14 0 -30 Z" fill="#e8ecf7"/>
+          <circle cx="0" cy="-4" r="5" fill="#4a7fd4"/>
+          <path d="M-6 22 L-14 34 L-4 28 Z" fill="#e05252"/><path d="M6 22 L14 34 L4 28 Z" fill="#e05252"/>
+          <path d="M0 24 L0 40" stroke="#ffd97a" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <path d="M726 96 Q790 40 866 50" fill="none" stroke="#4a5f9e" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <circle cx="620" cy="34" r="10" fill="none" stroke="#8fa3dd" stroke-width="2.5"/>
+        <ellipse cx="620" cy="34" rx="18" ry="6" fill="none" stroke="#8fa3dd" stroke-width="2" transform="rotate(-16 620 34)"/>
+      </svg>
+      <span class="wk-num">Week 3</span>
+      <h2>Into Space: Getting Our Bearings</h2>
+      <p>Spot what the pictures get wrong, pace out the real distances between the planets, and follow the tools that turned guesses into knowledge.</p>
+    </div>
+    <div class="grid">
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>What&rsquo;s Wrong with This Image?</h3>
+        <p>Eleven space pictures, each hiding an error: misconception or fair simplification?</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>How Big Is It All?</h3>
+        <p>Astronomical units, a trundle wheel, and a solar system built across the amphitheatre.</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>How Did We Come to Know All This?</h3>
+        <p>Three eras, one timeline: every leap in knowledge unlocked by a new tool.</p>
+        <span class="go">On its way...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEEK 4 ============ -->
+  <section class="week sp">
+    <div class="week-banner wk-dark">
+      <svg class="scene" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1000" height="140" fill="#141a33"/>
+        <g fill="#fff">
+          <circle cx="90" cy="24" r="2"/><circle cx="200" cy="100" r="1.6"/><circle cx="320" cy="40" r="2.2"/>
+          <circle cx="450" cy="116" r="1.6"/><circle cx="560" cy="20" r="2"/><circle cx="700" cy="104" r="1.6"/>
+          <circle cx="800" cy="30" r="2"/><circle cx="920" cy="90" r="2.2"/><circle cx="970" cy="40" r="1.6"/>
+        </g>
+        <g transform="translate(160,70)" fill="none" stroke="#b9a8e8" stroke-linecap="round">
+          <circle cx="0" cy="0" r="7" fill="#ffd97a" stroke="none"/>
+          <path d="M8 -3 C34 -16 52 -6 58 10" stroke-width="3.5" opacity="0.9"/>
+          <path d="M-8 3 C-34 16 -52 6 -58 -10" stroke-width="3.5" opacity="0.9"/>
+          <path d="M3 8 C10 30 0 44 -16 48" stroke-width="3" opacity="0.7"/>
+          <path d="M-3 -8 C-10 -30 0 -44 16 -48" stroke-width="3" opacity="0.7"/>
+        </g>
+        <g fill="#cfd8f2" opacity="0.9">
+          <circle cx="205" cy="52" r="1.8"/><circle cx="122" cy="92" r="1.8"/><circle cx="188" cy="102" r="1.5"/><circle cx="128" cy="40" r="1.5"/>
+        </g>
+        <circle cx="760" cy="66" r="20" fill="#d8935c"/>
+        <ellipse cx="760" cy="66" rx="36" ry="10" fill="none" stroke="#f0e6c8" stroke-width="3" transform="rotate(-14 760 66)"/>
+        <g stroke="#39406b" stroke-width="2" opacity="0.9">
+          <path d="M470 40 L500 60 L470 84 L520 108" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g fill="#ffd97a"><circle cx="470" cy="40" r="3"/><circle cx="500" cy="60" r="3"/><circle cx="470" cy="84" r="3"/><circle cx="520" cy="108" r="3"/></g>
+      </svg>
+      <span class="wk-num">Week 4</span>
+      <h2>Gravity, Galaxies and the Oldest Astronomers</h2>
+      <p>Roll marbles into a gravity well, build a class galaxy star by star, and read the Emu in the Sky with the world&rsquo;s first astronomers.</p>
+    </div>
+    <div class="grid">
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>What Holds It All Together?</h3>
+        <p>The gravity well experiments, and a spiral galaxy built from the facts you choose.</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>The Emu in the Sky</h3>
+        <p>The sky as calendar, map and weather guide: the world&rsquo;s oldest astronomy, still read today.</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>What Has Space Done for Us?</h3>
+        <p>From GPS to your pillow: how space problems drive inventions that change life on Earth.</p>
+        <span class="go">On its way...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEEK 5 ============ -->
+  <section class="week sp">
+    <div class="week-banner wk-dark">
+      <svg class="scene" viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1000" height="140" fill="#141a33"/>
+        <g fill="#fff">
+          <circle cx="120" cy="30" r="2"/><circle cx="260" cy="104" r="1.6"/><circle cx="400" cy="26" r="2.2"/>
+          <circle cx="540" cy="110" r="1.6"/><circle cx="660" cy="30" r="2"/><circle cx="790" cy="108" r="1.6"/>
+          <circle cx="900" cy="34" r="2"/><circle cx="965" cy="86" r="1.6"/>
+        </g>
+        <path d="M-40 210 a170 170 0 0 1 340 0 Z" fill="#2c5f8a"/>
+        <path d="M-40 210 a170 170 0 0 1 340 0 Z" fill="none" stroke="#7db3d8" stroke-width="3" opacity="0.8"/>
+        <path d="M60 156 q40 -18 90 -6 q50 12 84 2" fill="#4d9b48" opacity="0.7"/>
+        <g transform="translate(600,58) rotate(-8)" stroke="#cfd8f2" stroke-width="3" fill="#1d2547">
+          <rect x="-26" y="-11" width="52" height="22" rx="6"/>
+          <rect x="-72" y="-9" width="34" height="18" fill="#4a7fd4" stroke="#8fa3dd" stroke-width="2"/>
+          <rect x="38" y="-9" width="34" height="18" fill="#4a7fd4" stroke="#8fa3dd" stroke-width="2"/>
+          <line x1="-38" y1="0" x2="-26" y2="0"/><line x1="26" y1="0" x2="38" y2="0"/>
+          <circle cx="0" cy="0" r="5" fill="#ffd97a" stroke="none"/>
+        </g>
+        <path d="M840 96 Q880 60 940 68" fill="none" stroke="#4a5f9e" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+      </svg>
+      <span class="wk-num">Week 5</span>
+      <h2>Surviving Out There</h2>
+      <p>Air, water, food, sleep: how astronauts stay alive, and your mission to design a crew module that could carry people to Mars.</p>
+    </div>
+    <div class="grid">
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>How to Stay Alive in Space</h3>
+        <p>Six survival problems, six expert stations, one class survival guide, built on real NASA evidence.</p>
+        <span class="go">On its way...</span>
+      </div>
+      <div class="res-card soon">
+        <span class="tag">Coming soon</span>
+        <h3>Design a Crew Module</h3>
+        <p>The summative mission: design the ship that keeps a crew alive, and justify every part.</p>
+        <span class="go">On its way...</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>Year 5 &middot; How the World Works &middot; Roseville College</footer>
