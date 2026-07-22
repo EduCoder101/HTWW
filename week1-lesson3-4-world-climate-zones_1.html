@@ -289,6 +289,43 @@
   .spread-line{font-size:1.2rem;margin-bottom:4px;}
   .sun-cap{margin-top:14px;font-size:1.15rem;}
 
+  /* ---------- seasons simulator ---------- */
+  .sea-layout{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;}
+  .sea-orbit{flex:1.15;min-width:360px;}
+  .sea-close{flex:1.05;min-width:330px;}
+  .sea-side{flex:0.9;min-width:270px;}
+  .sea-svg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(180deg,#161c33 0%,#232c4e 100%);}
+  .sea-date{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.5rem;margin:10px 0 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .sea-date small{font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:1rem;color:var(--muted);}
+  .sea-snap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .sea-snap button, .sea-toggle button{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.98rem;
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:7px 12px;cursor:pointer;color:var(--ink);
+  }
+  .sea-snap button:hover, .sea-toggle button:hover{border-color:#c9c2b2;}
+  .sea-snap button.sel, .sea-toggle button.sel{border-color:var(--charcoal);background:var(--charcoal);color:#fff;}
+  .sea-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .sea-cap{font-size:1.02rem;color:var(--muted);margin-top:10px;}
+  .sea-line{font-size:1.18rem;margin-top:10px;}
+  .city-chip{background:#f6f4ef;border-radius:12px;padding:12px 18px 14px;margin-bottom:12px;}
+  .city-chip .cc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+  .city-chip .cc-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;display:inline-flex;align-items:center;gap:10px;}
+  .city-chip .cc-name::before{content:'';width:14px;height:14px;border-radius:50%;}
+  .city-chip.syd .cc-name::before{background:var(--teal);}
+  .city-chip.mad .cc-name::before{background:var(--purple);}
+  .cc-season{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;padding:3px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);}
+  .cc-season.su{background:var(--amber-soft);border-color:var(--amber);color:#a86a0c;}
+  .cc-season.wi{background:var(--blue-soft);border-color:var(--blue);color:#2c5aa8;}
+  .cc-season.sp{background:var(--green-soft);border-color:var(--green);color:#33702f;}
+  .cc-season.au{background:var(--orange-soft);border-color:var(--orange);color:#a8500f;}
+  .cc-season.no{background:#ececec;border-color:#cfcfcf;color:var(--muted);}
+  .cc-row{display:flex;justify-content:space-between;gap:12px;font-size:1.14rem;margin-top:3px;}
+  .cc-row strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .sea-dist{font-size:1.14rem;background:#f6f4ef;border-radius:12px;padding:10px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .sea-dist strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  @media (max-width:900px){.sea-orbit,.sea-close{min-width:280px;}}
+
   /* ---------- climate graphs ---------- */
   .cg-wrap{max-width:720px;}
   .cg-svg{width:100%;height:auto;display:block;}
@@ -503,6 +540,106 @@
         <div class="callout amber sun-cap" style="margin-bottom:0;">
           <div class="co-title">Same sunlight, more ground</div>
           The beam always carries the same energy. Near the poles it lands at a low <strong>angle</strong>, so it spreads across more ground and each square metre gets less. It is the angle of the sunlight that changes, <strong>not</strong> the distance from the Sun.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 14 : SEASONS SIMULATOR (shown after slide 2) ============ -->
+<div class="slide wide" id="slide-14">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>The seasons simulator: why is Christmas in summer?</h2>
+    <p style="font-size:1.22rem;margin-bottom:2px;">Drag Earth around the Sun, or jump to a solstice or an equinox. Watch what happens to daylight in Sydney and in Madrid.</p>
+    <div class="sea-layout">
+      <div class="sea-orbit">
+        <svg class="sea-svg" id="seaOrbit" viewBox="0 0 460 340" role="img" aria-label="Bird's eye view of Earth orbiting the Sun through the year" style="touch-action:none;">
+          <g fill="#ffffff" opacity="0.55">
+            <circle cx="34" cy="28" r="1.1"/><circle cx="112" cy="300" r="0.9"/><circle cx="428" cy="52" r="1.2"/><circle cx="390" cy="310" r="0.8"/><circle cx="24" cy="228" r="0.9"/><circle cx="208" cy="18" r="0.8"/><circle cx="443" cy="200" r="0.9"/><circle cx="60" cy="90" r="0.7"/><circle cx="330" cy="24" r="0.9"/><circle cx="150" cy="326" r="1.0"/>
+          </g>
+          <ellipse cx="230" cy="170" rx="160" ry="78" fill="none" stroke="#42507e" stroke-width="1.6"/>
+          <circle cx="230" cy="170" r="36" fill="#f7c948" opacity="0.16"/>
+          <circle cx="230" cy="170" r="27" fill="#f7c948" opacity="0.22"/>
+          <circle cx="230" cy="170" r="19" fill="#f7c948" stroke="#eda427" stroke-width="2.5"/>
+          <text x="230" y="222" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" fill="#ffd98a">Sun</text>
+          <g font-family="Fredoka, sans-serif" text-anchor="middle">
+            <text x="230" y="52" font-size="13" fill="#dfe6f5">March equinox</text>
+            <text x="230" y="68" font-size="11.5" fill="#9fb0d8">20 March</text>
+            <text x="64" y="120" font-size="13" fill="#dfe6f5">June solstice</text>
+            <text x="64" y="136" font-size="11.5" fill="#9fb0d8">21 June</text>
+            <text x="230" y="284" font-size="13" fill="#dfe6f5">September equinox</text>
+            <text x="230" y="300" font-size="11.5" fill="#9fb0d8">23 September</text>
+            <text x="390" y="120" font-size="13" fill="#dfe6f5">December solstice</text>
+            <text x="390" y="136" font-size="11.5" fill="#9fb0d8">21 December</text>
+          </g>
+          <g id="seaGhosts"></g>
+          <g id="seaEarthG" style="cursor:grab;"></g>
+          <text x="452" y="333" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#7284ab">Not to scale</text>
+        </svg>
+        <div class="sea-date"><span id="seaDate">21 December</span><small>drag Earth or use the slider</small></div>
+        <input type="range" class="lat-slider" id="seaDaySlider" min="1" max="365" value="355" step="1" aria-label="Day of the year">
+        <div class="sea-snap">
+          <button id="seaSnap79" onclick="seaJump(79)">Equinox &middot; 20 Mar</button>
+          <button id="seaSnap172" onclick="seaJump(172)">Solstice &middot; 21 Jun</button>
+          <button id="seaSnap266" onclick="seaJump(266)">Equinox &middot; 23 Sep</button>
+          <button id="seaSnap355" class="sel" onclick="seaJump(355)">Solstice &middot; 21 Dec</button>
+        </div>
+        <p class="sea-cap">A bird&rsquo;s eye view, squashed sideways. Earth&rsquo;s real path is almost a perfect circle, and the axis always leans the same way in space.</p>
+      </div>
+      <div class="sea-close">
+        <svg class="sea-svg" id="seaClose" viewBox="0 0 440 430" role="img" aria-label="Side view of the tilted Earth in sunlight, showing day and night at each latitude" >
+          <g fill="#ffffff" opacity="0.5">
+            <circle cx="420" cy="30" r="1.1"/><circle cx="30" cy="400" r="0.9"/><circle cx="410" cy="404" r="1.0"/><circle cx="22" cy="40" r="0.8"/><circle cx="228" cy="14" r="0.8"/><circle cx="425" cy="220" r="0.9"/>
+          </g>
+          <text x="8" y="104" font-family="Fredoka, sans-serif" font-size="12" fill="#ffd98a">Sunlight</text>
+          <g stroke="#f7c948" stroke-width="3.5" stroke-linecap="round">
+            <line x1="6" y1="125" x2="64" y2="125"/><line x1="6" y1="185" x2="64" y2="185"/><line x1="6" y1="245" x2="64" y2="245"/><line x1="6" y1="305" x2="64" y2="305"/>
+          </g>
+          <g fill="#f7c948">
+            <polygon points="64,118 64,132 82,125"/><polygon points="64,178 64,192 82,185"/><polygon points="64,238 64,252 82,245"/><polygon points="64,298 64,312 82,305"/>
+          </g>
+          <circle cx="250" cy="215" r="150" fill="#dceefb" stroke="#7ba7d4" stroke-width="3"/>
+          <g id="seaGlobeRot">
+            <line x1="100" y1="215" x2="400" y2="215" stroke="#7ba7d4" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <text x="394" y="207" text-anchor="end" font-family="Fredoka, sans-serif" font-size="12" fill="#4a6a94">Equator</text>
+          </g>
+          <path d="M 250 65 A 150 150 0 0 1 250 365 Z" fill="rgba(16,22,42,0.5)"/>
+          <g id="seaGlobeRot2">
+            <line x1="250" y1="45" x2="250" y2="385" stroke="#26324e" stroke-width="3.5"/>
+            <text x="250" y="36" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="600" fill="#eef2fb">N</text>
+            <text x="250" y="404" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="600" fill="#eef2fb">S</text>
+          </g>
+          <g id="seaOverlay"></g>
+          <circle cx="100" cy="215" r="5.5" fill="#f7c948" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <div class="sea-toggle">
+          <button id="seaTilt0" onclick="seaSetTilt(0)">No tilt &middot; 0&#176;</button>
+          <button id="seaTilt23" class="sel" onclick="seaSetTilt(23.5)">Real tilt &middot; 23.5&#176;</button>
+          <button id="seaTilt45" onclick="seaSetTilt(45)">Super tilt &middot; 45&#176;</button>
+        </div>
+        <div class="sea-line">The Sun is directly overhead at <strong id="seaOverhead">23.5&#176; S (Tropic of Capricorn)</strong>.</div>
+      </div>
+      <div class="sea-side">
+        <div class="city-chip syd">
+          <div class="cc-head"><span class="cc-name">Sydney &middot; 34&#176; S</span><span class="cc-season su" id="seaSydSeason">Summer</span></div>
+          <div class="cc-row"><span>Hours of daylight</span><strong id="seaSydDay">14 h 16 min</strong></div>
+          <div class="cc-row"><span>Noon sun height</span><strong id="seaSydNoon">80&#176;</strong></div>
+        </div>
+        <div class="city-chip mad">
+          <div class="cc-head"><span class="cc-name">Madrid &middot; 40&#176; N</span><span class="cc-season wi" id="seaMadSeason">Winter</span></div>
+          <div class="cc-row"><span>Hours of daylight</span><strong id="seaMadDay">9 h 06 min</strong></div>
+          <div class="cc-row"><span>Noon sun height</span><strong id="seaMadNoon">26&#176;</strong></div>
+        </div>
+        <div class="sea-dist"><span>Earth to Sun today</span><strong id="seaDist">147.2 million km</strong></div>
+        <div class="callout amber" style="margin:0;">
+          <div class="co-title">Closest in January</div>
+          Earth is nearest the Sun in early January, in the middle of Madrid&rsquo;s winter. Distance does not make the seasons: the <strong>tilt</strong> does. Try <strong>No tilt</strong> and watch the seasons disappear.
         </div>
       </div>
     </div>
@@ -779,6 +916,7 @@ const slides = [
   {id:'slide-0',  section:'Learning',  label:'Learning Intention'},
   {id:'slide-1',  section:'Hook',      label:'Hot ends, cold ends'},
   {id:'slide-2',  section:'Hook',      label:'Sunbeam simulator'},
+  {id:'slide-14', section:'Hook',      label:'Seasons simulator'},
   {id:'slide-3',  section:'Recall',    label:'Latitude and longitude'},
   {id:'slide-4',  section:'Video',     label:'Climate zones video'},
   {id:'slide-5',  section:'Teaching',  label:'The Climate Zones Guide'},
@@ -924,6 +1062,206 @@ function initSunSim(){
   update();
 }
 
+/* ---------- seasons simulator ---------- */
+const seaState = {day:355, tilt:23.5};
+const SEA_RAD = Math.PI / 180;
+const SEA_OC = {x:230, y:170, rx:160, ry:78};
+const SEA_CC = {x:250, y:215, R:150};
+const SEA_CITIES = [
+  {key:'Syd', lat:-33.9, colour:'#199e8c', label:'Sydney'},
+  {key:'Mad', lat:40.4,  colour:'#8455b8', label:'Madrid'}
+];
+const SEA_KEYS = [[79,0],[172,90],[266,180],[355,270],[444,360]];
+const SEA_MLEN = [31,28,31,30,31,30,31,31,30,31,30,31];
+const SEA_MNAME = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function seaThetaOf(d){
+  const dd = d < 79 ? d + 365 : d;
+  for(let i = 0; i < 4; i++){
+    if(dd <= SEA_KEYS[i+1][0]){
+      return SEA_KEYS[i][1] + (SEA_KEYS[i+1][1] - SEA_KEYS[i][1]) * (dd - SEA_KEYS[i][0]) / (SEA_KEYS[i+1][0] - SEA_KEYS[i][0]);
+    }
+  }
+  return 360;
+}
+function seaDayOf(theta){
+  const t = ((theta % 360) + 360) % 360;
+  for(let i = 0; i < 4; i++){
+    if(t <= SEA_KEYS[i+1][1]){
+      const d = SEA_KEYS[i][0] + (SEA_KEYS[i+1][0] - SEA_KEYS[i][0]) * (t - SEA_KEYS[i][1]) / (SEA_KEYS[i+1][1] - SEA_KEYS[i][1]);
+      return ((Math.round(d) - 1) % 365) + 1;
+    }
+  }
+  return 79;
+}
+function seaDateStr(d){
+  let rem = d;
+  for(let m = 0; m < 12; m++){
+    if(rem <= SEA_MLEN[m]) return rem + ' ' + SEA_MNAME[m];
+    rem -= SEA_MLEN[m];
+  }
+  return '31 December';
+}
+function seaSeason(d, south){
+  let s;
+  if(d >= 355 || d < 79) s = 0; else if(d < 172) s = 1; else if(d < 266) s = 2; else s = 3;
+  if(south) s = (s + 2) % 4;
+  return [['Winter','wi'],['Spring','sp'],['Summer','su'],['Autumn','au']][s];
+}
+function seaDayLen(lat, dec){
+  const x = Math.max(-1, Math.min(1, -Math.tan(lat * SEA_RAD) * Math.tan(dec * SEA_RAD)));
+  return 2 * (Math.acos(x) / SEA_RAD) / 15;
+}
+function seaEl(tag, attrs, parent){
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function seaMini(parent, x, y, r, screenA, tilt, ghost){
+  const g = seaEl('g', {transform:'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'}, parent);
+  seaEl('circle', {r:r, fill:ghost ? '#5f6f9c' : '#bcd7f0', 'fill-opacity':ghost ? 0.35 : 1,
+    stroke:ghost ? '#7284ab' : '#7ba7d4', 'stroke-width':ghost ? 1.5 : 2.5}, g);
+  const ax = seaEl('g', {transform:'rotate(' + tilt + ')'}, g);
+  if(!ghost) seaEl('line', {x1:-r, y1:0, x2:r, y2:0, stroke:'#7ba7d4', 'stroke-width':1.5, 'stroke-dasharray':'4 3'}, ax);
+  seaEl('path', {d:'M 0 ' + (-r) + ' A ' + r + ' ' + r + ' 0 0 1 0 ' + r + ' Z',
+    fill:'rgba(13,18,36,' + (ghost ? 0.45 : 0.55) + ')', transform:'rotate(' + (-screenA).toFixed(1) + ')'}, g);
+  const ax2 = seaEl('g', {transform:'rotate(' + tilt + ')'}, g);
+  seaEl('line', {x1:0, y1:-(r + 7), x2:0, y2:r + 7, stroke:ghost ? '#9fb0d8' : '#eef2fb', 'stroke-width':ghost ? 1.6 : 2.5}, ax2);
+  if(!ghost){
+    const t = seaEl('text', {y:-(r + 11), 'text-anchor':'middle', 'font-family':'Fredoka, sans-serif',
+      'font-size':12, 'font-weight':600, fill:'#eef2fb'}, ax2);
+    t.textContent = 'N';
+  }
+}
+function seaDrawGhosts(){
+  const g = document.getElementById('seaGhosts');
+  g.innerHTML = '';
+  [0, 90, 180, 270].forEach(th => {
+    const a = th + 90;
+    const x = SEA_OC.x + SEA_OC.rx * Math.cos(a * SEA_RAD);
+    const y = SEA_OC.y - SEA_OC.ry * Math.sin(a * SEA_RAD);
+    seaMini(g, x, y, 12, a, seaState.tilt, true);
+  });
+}
+function seaDrawChords(dec){
+  const ov = document.getElementById('seaOverlay');
+  ov.innerHTML = '';
+  const th = -dec * SEA_RAD;
+  const cos = Math.cos(th), sin = Math.sin(th);
+  const C = SEA_CC;
+  const rot = (px, py) => ({x:C.x + (px - C.x) * cos - (py - C.y) * sin, y:C.y + (px - C.x) * sin + (py - C.y) * cos});
+  SEA_CITIES.forEach(c => {
+    const ych = C.y - C.R * Math.sin(c.lat * SEA_RAD);
+    const hw = C.R * Math.cos(c.lat * SEA_RAD);
+    const A = rot(C.x - hw, ych), B = rot(C.x + hw, ych);
+    let s = (C.x - A.x) / (B.x - A.x);
+    s = Math.max(0, Math.min(1, s));
+    const P = {x:A.x + s * (B.x - A.x), y:A.y + s * (B.y - A.y)};
+    seaEl('line', {x1:P.x.toFixed(1), y1:P.y.toFixed(1), x2:B.x.toFixed(1), y2:B.y.toFixed(1),
+      stroke:'#8b95ad', 'stroke-width':5, 'stroke-linecap':'round', opacity:0.6}, ov);
+    if(s > 0.005) seaEl('line', {x1:A.x.toFixed(1), y1:A.y.toFixed(1), x2:P.x.toFixed(1), y2:P.y.toFixed(1),
+      stroke:c.colour, 'stroke-width':7, 'stroke-linecap':'round'}, ov);
+    seaEl('circle', {cx:A.x.toFixed(1), cy:A.y.toFixed(1), r:8, fill:c.colour, stroke:'#fff', 'stroke-width':2.5}, ov);
+    const t = seaEl('text', {x:(A.x + 13).toFixed(1), y:(A.y + 5).toFixed(1), 'font-family':'Fredoka, sans-serif',
+      'font-size':14, 'font-weight':600, fill:'#26324e', stroke:'#ffffff', 'stroke-width':3, 'paint-order':'stroke'}, ov);
+    t.textContent = c.label;
+  });
+}
+function seaFmtHours(h){
+  let hh = Math.floor(h);
+  let mm = Math.round((h - hh) * 60);
+  if(mm === 60){ hh += 1; mm = 0; }
+  return hh + ' h ' + String(mm).padStart(2, '0') + ' min';
+}
+function seaUpdate(){
+  const d = seaState.day, T = seaState.tilt;
+  const th = seaThetaOf(d);
+  const dec = T * Math.sin(th * SEA_RAD);
+  document.getElementById('seaDaySlider').value = d;
+  document.getElementById('seaDate').textContent = seaDateStr(d);
+  [79, 172, 266, 355].forEach(k => {
+    document.getElementById('seaSnap' + k).classList.toggle('sel', d === k);
+  });
+  const eg = document.getElementById('seaEarthG');
+  eg.innerHTML = '';
+  const a = th + 90;
+  const ex = SEA_OC.x + SEA_OC.rx * Math.cos(a * SEA_RAD);
+  const ey = SEA_OC.y - SEA_OC.ry * Math.sin(a * SEA_RAD);
+  seaMini(eg, ex, ey, 20, a, T, false);
+  const rotAttr = 'rotate(' + (-dec).toFixed(2) + ' ' + SEA_CC.x + ' ' + SEA_CC.y + ')';
+  document.getElementById('seaGlobeRot').setAttribute('transform', rotAttr);
+  document.getElementById('seaGlobeRot2').setAttribute('transform', rotAttr);
+  seaDrawChords(dec);
+  SEA_CITIES.forEach(c => {
+    const noon = 90 - Math.abs(c.lat - dec);
+    document.getElementById('sea' + c.key + 'Day').textContent = seaFmtHours(seaDayLen(c.lat, dec));
+    document.getElementById('sea' + c.key + 'Noon').textContent = Math.round(noon) + '°';
+    const pill = document.getElementById('sea' + c.key + 'Season');
+    if(T === 0){
+      pill.textContent = 'No seasons';
+      pill.className = 'cc-season no';
+    } else {
+      const se = seaSeason(d, c.lat < 0);
+      pill.textContent = se[0];
+      pill.className = 'cc-season ' + se[1];
+    }
+  });
+  const r = 149.6 * (1 - 0.0167 * Math.cos(2 * Math.PI * (d - 3) / 365));
+  document.getElementById('seaDist').textContent = r.toFixed(1) + ' million km';
+  let over;
+  if(Math.abs(dec) < 0.25){
+    over = 'the equator (0°)';
+  } else {
+    over = Math.abs(dec).toFixed(1) + '° ' + (dec > 0 ? 'N' : 'S');
+    if(T === 23.5 && Math.abs(dec) >= 23.3){
+      over += dec > 0 ? ' (Tropic of Cancer)' : ' (Tropic of Capricorn)';
+    }
+  }
+  document.getElementById('seaOverhead').textContent = over;
+}
+function seaJump(d){
+  seaState.day = d;
+  seaUpdate();
+}
+function seaSetTilt(t){
+  seaState.tilt = t;
+  document.getElementById('seaTilt0').classList.toggle('sel', t === 0);
+  document.getElementById('seaTilt23').classList.toggle('sel', t === 23.5);
+  document.getElementById('seaTilt45').classList.toggle('sel', t === 45);
+  seaDrawGhosts();
+  seaUpdate();
+}
+function initSeasons(){
+  const svgO = document.getElementById('seaOrbit');
+  if(!svgO) return;
+  const slider = document.getElementById('seaDaySlider');
+  slider.addEventListener('input', () => {
+    seaState.day = Number(slider.value);
+    seaUpdate();
+  });
+  let dragging = false;
+  function setFromPointer(ev){
+    const rect = svgO.getBoundingClientRect();
+    const vx = (ev.clientX - rect.left) * 460 / rect.width;
+    const vy = (ev.clientY - rect.top) * 340 / rect.height;
+    const ang = Math.atan2((SEA_OC.y - vy) / SEA_OC.ry, (vx - SEA_OC.x) / SEA_OC.rx) / SEA_RAD;
+    seaState.day = seaDayOf(ang - 90);
+    seaUpdate();
+  }
+  svgO.addEventListener('pointerdown', ev => {
+    dragging = true;
+    svgO.setPointerCapture(ev.pointerId);
+    setFromPointer(ev);
+    ev.preventDefault();
+  });
+  svgO.addEventListener('pointermove', ev => { if(dragging) setFromPointer(ev); });
+  svgO.addEventListener('pointerup', () => { dragging = false; });
+  svgO.addEventListener('pointercancel', () => { dragging = false; });
+  seaDrawGhosts();
+  seaUpdate();
+}
+
 /* ---------- climate graph component ---------- */
 const CG_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const CG_LETTERS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
@@ -1050,6 +1388,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updatePhaseNav();
   updateNavButtons();
   initSunSim();
+  initSeasons();
   cgBuild('cgSydney', climateData.sydney.t, climateData.sydney.r);
   cgBuild('cgMysA', climateData.a.t, climateData.a.r);
   cgBuild('cgMysB', climateData.b.t, climateData.b.r);
