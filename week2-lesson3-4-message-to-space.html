@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Lesson 3-4 &middot; A Message to Space &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --gold:#d9a441;     --gold-soft:#f7eccf;
+    --space:#0f1424;    --space-2:#182036;
+
+    --header-h: 118px;
+    --sidebar-w: 260px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- compact header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+
+  /* ---------- phase nav ---------- */
+  .phase-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .sidebar-toggle{
+    background:none;border:none;font-size:1.3rem;cursor:pointer;
+    color:var(--ink);padding:4px 12px 4px 4px;line-height:1;
+  }
+  .phase-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);
+    background:none;border:none;cursor:pointer;
+    padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .phase-btn:hover{color:var(--ink);}
+  .phase-btn.active{color:var(--ink);}
+  .phase-btn[data-phase="learning"].active{border-color:var(--red);}
+  .phase-btn[data-phase="hook"].active{border-color:var(--amber);}
+  .phase-btn[data-phase="brainstorm"].active{border-color:var(--blue);}
+  .phase-btn[data-phase="video"].active{border-color:var(--teal);}
+  .phase-btn[data-phase="map"].active{border-color:var(--green);}
+  .phase-btn[data-phase="yourturn"].active{border-color:var(--orange);}
+  .phase-btn[data-phase="plenary"].active{border-color:var(--purple);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--charcoal);color:#cfd3dc;
+    padding:calc(var(--header-h) + 14px) 0 30px 0;
+    overflow-y:auto;z-index:200;
+    transition:width .25s ease;
+  }
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;overflow:hidden;}
+  .sidebar .sec-title{
+    font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#8b93a5;padding:16px 18px 6px 18px;
+  }
+  .sidebar button.side-item{
+    display:block;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;
+    color:#cfd3dc;font-family:'Source Sans 3',sans-serif;font-size:0.95rem;
+    padding:7px 18px;border-left:4px solid transparent;
+  }
+  .sidebar button.side-item:hover{background:var(--charcoal-2);color:#fff;}
+  .sidebar button.side-item.current{
+    background:var(--charcoal-2);color:#fff;border-left-color:var(--teal);
+  }
+
+  /* ---------- main / slides ---------- */
+  main{
+    margin-left:var(--sidebar-w);
+    padding:32px 60px 40px;
+    transition:margin-left .25s ease;
+  }
+  body.sidebar-collapsed main{margin-left:0;}
+  .slide{display:none;max-width:960px;margin:0 auto;}
+  .slide.wide{max-width:1420px;}
+  .slide.mid{max-width:1160px;}
+  .slide.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:36px 44px;position:relative;
+  }
+  .card h2{font-size:2rem;margin-bottom:14px;}
+  .card h3{font-size:1.4rem;margin:18px 0 8px 0;}
+  .card p, .card li{font-size:1.35rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:8px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  /* LISC */
+  .lisc-card{border-top:6px solid var(--red);}
+  .lisc-card h2{margin-bottom:16px;}
+  .lisc-card h3{color:var(--ink);margin-top:18px;}
+  .lisc-card p, .lisc-card li{font-size:1.4rem;}
+  .lisc-card ul{list-style:none;margin-left:0;}
+  .lisc-card ul li{padding-left:34px;position:relative;margin-bottom:8px;}
+  .lisc-card ul li::before{
+    content:'\2713';position:absolute;left:0;top:0;
+    color:var(--teal);font-weight:700;
+  }
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:18px 24px;margin:18px 0;
+    font-size:1.3rem;
+  }
+  .callout .co-title{display:block;font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+  .callout.gold{background:var(--gold-soft);border-left:6px solid var(--gold);}
+
+  /* big idea */
+  .big-idea{
+    background:linear-gradient(135deg,#e9eefb 0%,#f1eaf9 100%);
+    text-align:center;padding:56px 44px;
+  }
+  .big-idea p{font-size:1.6rem;}
+  .big-idea .headline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2.1rem;margin-bottom:14px;}
+
+  /* reveal buttons */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:10px 26px;color:#fff;background:var(--teal);
+    margin:6px 0;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.blue{background:var(--blue);}
+  .reveal-btn.orange{background:var(--orange);}
+  .reveal-content{display:none;margin-top:10px;}
+  .reveal-content.open{display:block;animation:fadeIn .25s ease;}
+
+  /* link buttons */
+  .link-btn{
+    display:inline-block;text-decoration:none;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    padding:12px 26px;border-radius:999px;color:#fff;background:var(--teal);
+    margin:6px 8px 6px 0;
+  }
+  .link-btn:hover{filter:brightness(1.08);}
+  .link-btn.grey{background:#5b6474;}
+  .link-btn.blue{background:var(--blue);}
+  .link-btn.gold{background:var(--gold);color:#3a2c07;}
+
+  /* starter chips + tasks */
+  .starter-chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;}
+  .starter-chip{
+    background:var(--orange-soft);border-radius:999px;padding:10px 22px;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.25rem;color:#a8500f;
+  }
+  .task-list{list-style:none;margin-left:0;}
+  .task-list li{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;}
+  .task-num{
+    flex:0 0 44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.3rem;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+
+  /* sticky notes */
+  .sticky-row{display:flex;gap:26px;flex-wrap:wrap;margin:20px 0 8px;}
+  .sticky{
+    flex:1;min-width:260px;padding:24px 26px;font-size:1.3rem;
+    box-shadow:4px 6px 14px rgba(43,47,56,0.16);
+  }
+  .sticky h3{margin-top:0;font-size:1.5rem;}
+  .sticky.proud{background:#fdf0a8;transform:rotate(-1.6deg);}
+  .sticky.tricky{background:#cfe3fb;transform:rotate(1.4deg);}
+
+  /* speech bubbles */
+  .bubble{
+    position:relative;border-radius:20px;padding:22px 30px;font-size:1.45rem;
+    margin:18px 0;max-width:88%;display:none;
+  }
+  .bubble.show{display:block;animation:fadeIn .3s ease;}
+  .bubble::after{
+    content:'';position:absolute;bottom:-16px;width:0;height:0;
+    border:16px solid transparent;border-bottom:0;
+  }
+  .bubble.left{background:var(--teal-soft);}
+  .bubble.left::after{left:44px;border-top-color:var(--teal-soft);}
+  .bubble.right{background:var(--purple-soft);margin-left:auto;}
+  .bubble.right::after{right:44px;border-top-color:var(--purple-soft);}
+  .bubble .bq{font-family:'Fredoka',sans-serif;font-weight:500;}
+
+  /* ---------- word wall (repurposed: who we are / where we are) ---------- */
+  .ww-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0;}
+  .ww-bar input{
+    flex:1;min-width:240px;font-family:'Fredoka',sans-serif;font-size:1.3rem;
+    padding:12px 20px;border-radius:999px;border:2px solid var(--line);outline:none;background:#fff;
+  }
+  .ww-bar input:focus{border-color:var(--blue);}
+  .ww-clear{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.95rem;text-decoration:underline;}
+  .ww-wall{
+    min-height:210px;background:#f6f4ef;border-radius:14px;padding:20px;
+    display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;
+  }
+  .ww-empty{color:#a89f8d;font-size:1.2rem;font-style:italic;align-self:center;margin:0 auto;}
+  .ww-chip{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.4rem;
+    padding:10px 24px;border-radius:999px;background:#fff;cursor:pointer;
+    border:2.5px solid var(--line);box-shadow:0 3px 8px rgba(43,47,56,0.08);
+    animation:fadeIn .25s ease;user-select:none;
+  }
+  .ww-chip.who{background:var(--blue-soft);border-color:var(--blue);color:#2c5aa8;}
+  .ww-chip.where{background:var(--orange-soft);border-color:var(--orange);color:#a8500f;}
+  .ww-legend{margin-top:14px;font-size:1.2rem;}
+  .ww-key{font-family:'Fredoka',sans-serif;font-weight:600;padding:3px 14px;border-radius:999px;}
+  .ww-key.who{background:var(--blue-soft);color:#2c5aa8;}
+  .ww-key.where{background:var(--orange-soft);color:#a8500f;}
+
+  /* ---------- space panels ---------- */
+  .space-panel{
+    background:radial-gradient(120% 130% at 70% 15%, #223056 0%, var(--space) 60%);
+    border-radius:16px;padding:22px;color:#eef2fb;position:relative;overflow:hidden;
+  }
+  .space-panel h3{color:#fff;}
+  .space-panel p{color:#c9d3ea;}
+
+  /* ---------- Voyager journey ---------- */
+  .journey-wrap{display:flex;gap:26px;align-items:stretch;flex-wrap:wrap;}
+  .journey-left{flex:1.5;min-width:420px;}
+  .journey-right{flex:1;min-width:280px;}
+  .fact-strip{display:flex;flex-direction:column;gap:12px;}
+  .fact{background:#f6f4ef;border-radius:12px;padding:14px 18px;font-size:1.2rem;}
+  .fact .fn{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.5rem;color:var(--blue);display:block;}
+
+  /* ---------- Golden Record hotspots ---------- */
+  .gr-layout{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;}
+  .gr-left{flex:1.1;min-width:360px;}
+  .gr-right{flex:1;min-width:300px;}
+  #grDisc .hot{cursor:pointer;transition:transform .12s ease;}
+  #grDisc .hot circle.pulse{transition:opacity .15s ease;}
+  #grDisc .hot:hover{transform:scale(1.04);transform-origin:center;}
+  #grDisc .hotlabel{font-family:'Fredoka',sans-serif;font-size:11px;fill:#3a2c07;font-weight:600;pointer-events:none;}
+  .gr-info{
+    border-radius:14px;padding:24px 26px;min-height:300px;background:#f6f4ef;
+    border-left:6px solid var(--gold);
+  }
+  .gr-info h3{margin-top:0;font-size:1.55rem;}
+  .gr-info p{font-size:1.22rem;margin-bottom:10px;}
+  .gr-info .zi-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.95rem;
+    letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:12px;}
+  .crit-pill{display:inline-block;font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:1.05rem;padding:5px 16px;border-radius:999px;margin-top:6px;}
+  .crit-pill.who{background:var(--blue-soft);color:#2c5aa8;}
+  .crit-pill.where{background:var(--orange-soft);color:#a8500f;}
+  .crit-pill.how{background:var(--teal-soft);color:#0e6e61;}
+  .gr-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .gr-btns button{
+    display:flex;align-items:center;gap:8px;border:2px solid transparent;background:#fff;
+    border-radius:999px;padding:8px 18px;font-family:'Fredoka',sans-serif;font-size:1rem;
+    cursor:pointer;box-shadow:0 2px 6px rgba(43,47,56,0.08);
+  }
+  .gr-btns button.sel{border-color:var(--gold);}
+  .gr-btns .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+
+  /* ---------- Cosmic Address zoom-by-scale ---------- */
+  .cosmic-layout{display:flex;gap:26px;align-items:stretch;flex-wrap:wrap;}
+  .cosmic-stage{flex:1.5;min-width:460px;display:flex;flex-direction:column;}
+  .cosmic-side{flex:1;min-width:300px;}
+  .cosmic-view{
+    background:radial-gradient(130% 130% at 60% 20%, #223056 0%, var(--space) 62%);
+    border-radius:16px;padding:20px;color:#fff;position:relative;overflow:hidden;
+    min-height:430px;display:flex;flex-direction:column;
+  }
+  .cosmic-view .cv-scale{
+    position:absolute;top:16px;right:18px;font-family:'Fredoka',sans-serif;
+    font-size:1rem;color:#aeb9d6;letter-spacing:0.5px;
+  }
+  .cosmic-view .cv-svg{flex:1;display:flex;align-items:center;justify-content:center;}
+  .cosmic-view svg{width:100%;height:300px;display:block;}
+  .cv-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2rem;color:#fff;margin-top:6px;}
+  .cv-desc{font-size:1.25rem;color:#cdd6ec;margin-top:4px;}
+  .cosmic-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;}
+  .cosmic-controls .z-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.1rem;
+    padding:13px 28px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--green);color:#fff;
+  }
+  .cosmic-controls .z-btn.ghost{background:#e7ece6;color:#33702f;}
+  .cosmic-controls .z-btn:disabled{opacity:0.35;cursor:default;}
+  .cv-level{font-size:1.05rem;color:var(--muted);font-family:'Fredoka',sans-serif;}
+  .addr-panel{background:#f6f4ef;border-radius:16px;padding:22px 24px;height:100%;}
+  .addr-panel h3{margin-top:0;font-size:1.5rem;}
+  .addr-list{list-style:none;margin:12px 0 0 0;padding:0;counter-reset:addr;}
+  .addr-list li{
+    font-size:1.28rem;padding:9px 12px 9px 44px;position:relative;border-radius:10px;
+    margin-bottom:6px;background:#fff;box-shadow:0 2px 6px rgba(43,47,56,0.06);
+    opacity:0.32;transition:opacity .3s ease, background .3s ease;
+  }
+  .addr-list li::before{
+    counter-increment:addr;content:counter(addr);
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:24px;height:24px;border-radius:50%;background:var(--green-soft);color:#33702f;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.9rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .addr-list li.reached{opacity:1;}
+  .addr-list li.here{background:var(--green-soft);}
+
+  /* ---------- zoom-out real-photo stepper ---------- */
+  .zoom-layout{display:flex;gap:26px;align-items:stretch;flex-wrap:wrap;}
+  .zoom-stage{flex:1.7;min-width:460px;display:flex;flex-direction:column;}
+  .zoom-frame{
+    position:relative;border-radius:16px;overflow:hidden;background:#0d1326;
+    min-height:430px;display:flex;align-items:center;justify-content:center;
+  }
+  .zoom-frame img{width:100%;height:100%;max-height:520px;object-fit:cover;display:block;}
+  .zoom-fallback{
+    position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(130% 130% at 60% 20%, #223056 0%, #0d1326 62%);color:#cdd6ec;text-align:center;padding:30px;
+  }
+  .zoom-fallback.show{display:flex;}
+  .zoom-fallback .zf-big{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.6rem;color:#fff;margin-bottom:8px;}
+  .zoom-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(0deg, rgba(8,11,22,0.92) 0%, rgba(8,11,22,0.0) 100%);
+    padding:52px 26px 20px 26px;color:#fff;
+  }
+  .zoom-cap .zc-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.9rem;}
+  .zoom-cap .zc-desc{font-size:1.2rem;color:#e3e9f8;margin-top:2px;}
+  .zoom-cap .zc-credit{font-size:0.9rem;color:#9fb0d4;margin-top:6px;letter-spacing:0.3px;}
+  .zoom-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;}
+  .zoom-controls .z-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.1rem;
+    padding:13px 28px;border-radius:999px;border:none;cursor:pointer;background:var(--teal);color:#fff;
+  }
+  .zoom-controls .z-btn.ghost{background:#e2f0ee;color:#0e6e61;}
+  .zoom-controls .z-btn:disabled{opacity:0.35;cursor:default;}
+  .zoom-dots{display:flex;gap:9px;align-items:center;}
+  .zoom-dots button{width:13px;height:13px;border-radius:50%;border:none;cursor:pointer;background:#c7d0e2;padding:0;}
+  .zoom-dots button.on{background:var(--teal);transform:scale(1.25);}
+  .zoom-side{flex:1;min-width:250px;}
+  .zoom-side .callout{margin-top:0;}
+
+  /* photo/link frame (for video) */
+  .video-cta{
+    background:radial-gradient(120% 130% at 70% 15%, #223056 0%, var(--space) 60%);
+    border-radius:16px;padding:34px;color:#eef2fb;text-align:center;
+  }
+  .video-cta .vc-big{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.7rem;color:#fff;margin-bottom:10px;}
+  .layer-ladder{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;}
+  .layer-step{
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+    border-radius:999px;padding:8px 18px;font-family:'Fredoka',sans-serif;font-size:1.05rem;color:#dfe6f7;
+  }
+
+  /* phase tints and corner icons */
+  body{transition:background-color .35s ease;}
+  body[data-phase="hook"]{background:#fbf4e6;}
+  body[data-phase="brainstorm"]{background:#f3f6fb;}
+  body[data-phase="video"]{background:#eff7f5;}
+  body[data-phase="map"]{background:#f2f7f0;}
+  body[data-phase="yourturn"]{background:#fbf2e9;}
+  body[data-phase="plenary"]{background:#f6f2fa;}
+  body[data-phase="hook"] .card{border-top:6px solid var(--amber);}
+  body[data-phase="brainstorm"] .card{border-top:6px solid var(--blue);}
+  body[data-phase="video"] .card{border-top:6px solid var(--teal);}
+  body[data-phase="map"] .card{border-top:6px solid var(--green);}
+  body[data-phase="yourturn"] .card{border-top:6px solid var(--orange);}
+  body[data-phase="plenary"] .card{border-top:6px solid var(--purple);}
+  .corner-ic{position:absolute;top:24px;right:28px;width:66px;height:66px;pointer-events:none;}
+  @media (max-width:900px){.corner-ic{display:none;}}
+
+  /* slide nav */
+  .slide-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:16px;
+    padding:14px 32px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;
+  }
+  .nav-btn:hover:not(:disabled){background:#3c3d47;}
+  .nav-btn:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{font-size:1rem;color:var(--muted);}
+
+  @media (max-width: 900px){
+    main{padding:20px 18px 30px;}
+    .card{padding:24px 22px;}
+    :root{--sidebar-w:230px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 2, Lesson 3-4</span> &middot; A Message to Space</h1>
+</header>
+
+<nav class="phase-nav" id="phaseNav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  <button class="phase-btn active" data-phase="learning" onclick="goToPhase('Learning')">LISC</button>
+  <button class="phase-btn" data-phase="hook" onclick="goToPhase('Provocation')">Provocation</button>
+  <button class="phase-btn" data-phase="brainstorm" onclick="goToPhase('The Reveal')">The Reveal</button>
+  <button class="phase-btn" data-phase="video" onclick="goToPhase('Zoom Out')">Zoom Out</button>
+  <button class="phase-btn" data-phase="map" onclick="goToPhase('Cosmic Address')">Cosmic Address</button>
+  <button class="phase-btn" data-phase="yourturn" onclick="goToPhase('Your Turn')">Your Turn</button>
+  <button class="phase-btn" data-phase="plenary" onclick="goToPhase('Plenary')">Plenary</button>
+</nav>
+
+<div class="sidebar" id="sidebar"></div>
+
+<main id="main">
+
+<!-- ============ SLIDE 0 : LISC ============ -->
+<div class="slide" id="slide-0">
+  <div class="card lisc-card">
+    <span class="tag red">Learning Intention &amp; Success Criteria</span>
+    <h2>A Message to Space</h2>
+    <h3>Learning Intention</h3>
+    <p>We are learning to design a message that could tell life elsewhere who we are and where we live, and to describe our place in space from our classroom all the way out to the whole Universe.</p>
+    <h3>Success Criteria</h3>
+    <ul>
+      <li>I can suggest what to put in a message to represent Earth, and explain my choices.</li>
+      <li>I can explain why showing <em>where</em> we are is the hardest part of the message.</li>
+      <li>I can describe what is on the Voyager Golden Record and why it was chosen.</li>
+      <li>I can write my own cosmic address, working from the small and familiar out to the largest scale.</li>
+    </ul>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter">Card 1</span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 1 : PROVOCATION - THE BIG QUESTION ============ -->
+<div class="slide" id="slide-1">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M12 40 L52 40 L46 54 L18 54 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 8 L38 26 L26 26 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3.5" stroke-linejoin="round"/><line x1="32" y1="26" x2="32" y2="40" stroke="#eda427" stroke-width="3.5"/></svg>
+    <span class="tag amber">Provocation &middot; Think, pair, share</span>
+    <h2>A message to the stars</h2>
+    <p>Imagine you could send one message out into space, and that one day, far in the future, life somewhere else might find it.</p>
+    <div class="callout amber"><span class="co-title">Your question</span>What would you put in your message? Talk with a partner, then let us gather ideas here.</div>
+    <div class="ww-bar">
+      <input id="wwInput" type="text" placeholder="Type an idea and press Enter..." autocomplete="off">
+      <button class="reveal-btn" onclick="wwAdd()">Add</button>
+      <button class="ww-clear" onclick="wwClear()">Clear all</button>
+    </div>
+    <div class="ww-wall" id="wwWall"><span class="ww-empty">Our ideas will appear here...</span></div>
+    <p class="ww-legend">Once we have plenty of ideas, click a word to sort it:
+      once for <span class="ww-key who">who or what we are</span>,
+      again for <span class="ww-key where">where we are</span>,
+      again to clear.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 2 : PROVOCATION - SHARPEN THE CRITERIA ============ -->
+<div class="slide" id="slide-2">
+  <div class="card" id="critCard">
+    <span class="tag amber">Provocation &middot; Make it harder</span>
+    <h2>Now the tricky part</h2>
+    <p>A good idea is a start. But a real message has to survive being read by someone who has never met us. Reveal each challenge and test your ideas against it.</p>
+    <div class="bubble left"><span class="bq">How would they even know how to find us? Where in all of space are we?</span></div>
+    <div class="bubble right"><span class="bq">How would you describe what, or who, we are?</span></div>
+    <div class="bubble left"><span class="bq">We would not share a language. So how else could we get a message across? Could pictures, music or maths help?</span></div>
+    <div class="bubble right"><span class="bq">What do you value most? What would you most want them to know about us?</span></div>
+    <button class="reveal-btn orange" id="critBtn" onclick="revealNextBubble(this,'critCard')">Reveal a challenge</button>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 3 : PROVOCATION - SHARE BACK ============ -->
+<div class="slide" id="slide-3">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="5" fill="#fdf0a8" stroke="#eda427" stroke-width="3.5"/><line x1="20" y1="26" x2="44" y2="26" stroke="#eda427" stroke-width="3.5" stroke-linecap="round"/><line x1="20" y1="34" x2="44" y2="34" stroke="#eda427" stroke-width="3.5" stroke-linecap="round"/><line x1="20" y1="42" x2="36" y2="42" stroke="#eda427" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <span class="tag amber">Provocation &middot; Share back</span>
+    <h2>Share your message</h2>
+    <p>As a group, choose two things to share with the class:</p>
+    <div class="sticky-row">
+      <div class="sticky proud"><h3>Proud of</h3>One idea in our message we think is really strong.</div>
+      <div class="sticky tricky"><h3>Found hard</h3>One thing that turned out to be surprisingly difficult to include.</div>
+    </div>
+    <div class="callout amber"><span class="co-title">Keep this in mind</span>Which of the four challenges felt the hardest? Hold onto that thought. It is the key to everything that comes next.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4 : REVEAL - WE HAVE DONE THIS ============ -->
+<div class="slide" id="slide-4">
+  <div class="card big-idea" style="background:linear-gradient(135deg,#e9eefb 0%,#e2f4f1 100%);">
+    <span class="tag blue">The Reveal</span>
+    <p class="headline">This is not just a thought experiment.</p>
+    <p>Humans have already done exactly this. Nearly fifty years ago, we launched a real message into space, and it is still travelling right now, further from home than anything else we have ever made.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5 : REVEAL - VOYAGER'S JOURNEY ============ -->
+<div class="slide wide" id="slide-5">
+  <div class="card">
+    <span class="tag blue">The Reveal &middot; Meet Voyager 1</span>
+    <h2>The most distant traveller</h2>
+    <div class="journey-wrap">
+      <div class="journey-left">
+        <div class="space-panel">
+          <svg viewBox="0 0 640 260" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram of Voyager 1 travelling far beyond the planets">
+            <defs>
+              <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff3c4"/><stop offset="100%" stop-color="#f0a824"/>
+              </radialGradient>
+            </defs>
+            <circle cx="70" cy="230" r="60" fill="url(#sunG)"/>
+            <text x="70" y="252" text-anchor="middle" font-family="Fredoka" font-size="15" fill="#f4d58d">Sun</text>
+            <g stroke="#5b6a92" stroke-width="1.4" fill="none" opacity="0.7">
+              <path d="M40 230 A 90 90 0 0 1 160 230"/>
+              <path d="M40 230 A 150 150 0 0 1 220 230"/>
+              <path d="M40 230 A 230 230 0 0 1 300 230"/>
+              <path d="M40 230 A 330 330 0 0 1 400 230"/>
+            </g>
+            <circle cx="150" cy="205" r="6" fill="#7fb2ff"/>
+            <text x="150" y="188" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#bcd0f2">Earth</text>
+            <circle cx="215" cy="180" r="9" fill="#d98a4a"/>
+            <circle cx="298" cy="150" r="7" fill="#cbb892"/>
+            <circle cx="392" cy="120" r="6" fill="#9fd7e0"/>
+            <line x1="120" y1="120" x2="600" y2="40" stroke="#3d4a6b" stroke-width="1" stroke-dasharray="4 6"/>
+            <g transform="translate(560,52) rotate(-9)">
+              <circle r="12" fill="none" stroke="#e7ecfa" stroke-width="2.4"/>
+              <line x1="0" y1="0" x2="26" y2="-4" stroke="#e7ecfa" stroke-width="2.4"/>
+              <line x1="0" y1="0" x2="-6" y2="16" stroke="#e7ecfa" stroke-width="2.4"/>
+            </g>
+            <text x="560" y="92" text-anchor="middle" font-family="Fredoka" font-size="15" fill="#fff">Voyager 1</text>
+            <text x="560" y="112" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#aeb9d6">in interstellar space</text>
+          </svg>
+        </div>
+      </div>
+      <div class="journey-right">
+        <div class="fact-strip">
+          <div class="fact"><span class="fn">1977</span>Launched by NASA, before your parents were born.</div>
+          <div class="fact"><span class="fn">25 billion km</span>How far from home it is now, more than 160 times further from the Sun than we are.</div>
+          <div class="fact"><span class="fn">Almost 1 day</span>How long its radio signal, at the speed of light, now takes to reach us. In November 2026 it becomes the first object a full light-day away.</div>
+          <div class="fact"><span class="fn">The record</span>On board is a golden disc, a message for whoever might find it.</div>
+        </div>
+      </div>
+    </div>
+    <a class="link-btn blue" href="https://www.clickview.net/primary/videos/86501734/voyager-signal" target="_blank" rel="noopener">Play the Voyager clip (ClickView)</a>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6 : REVEAL - THE GOLDEN RECORD (HOTSPOTS) ============ -->
+<div class="slide wide" id="slide-6">
+  <div class="card">
+    <span class="tag blue">The Reveal &middot; The Golden Record</span>
+    <h2>What did we actually send?</h2>
+    <p>Click each part of the disc. For each one, ask: which of our challenges does it answer?</p>
+    <div class="gr-layout">
+      <div class="gr-left">
+        <svg id="grDisc" viewBox="0 0 340 340" role="img" aria-label="The Voyager Golden Record with clickable parts">
+          <defs>
+            <radialGradient id="goldG" cx="42%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#fbe7a6"/><stop offset="55%" stop-color="#e0b24e"/><stop offset="100%" stop-color="#b7862c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="170" cy="170" r="158" fill="url(#goldG)" stroke="#8a6320" stroke-width="3"/>
+          <g fill="none" stroke="#a97e2c" stroke-width="1" opacity="0.6">
+            <circle cx="170" cy="170" r="140"/><circle cx="170" cy="170" r="120"/><circle cx="170" cy="170" r="100"/><circle cx="170" cy="170" r="80"/>
+          </g>
+          <circle cx="170" cy="170" r="12" fill="#8a6320"/>
+
+          <!-- HOW TO PLAY: top-left record + stylus diagram -->
+          <g class="hot" data-key="play" onclick="grSelect('play')">
+            <circle class="pulse" cx="86" cy="86" r="40" fill="#fff6df" opacity="0.0"/>
+            <circle cx="86" cy="86" r="26" fill="none" stroke="#5a4213" stroke-width="3"/>
+            <circle cx="86" cy="86" r="4" fill="#5a4213"/>
+            <line x1="86" y1="86" x2="118" y2="70" stroke="#5a4213" stroke-width="3"/>
+            <circle cx="118" cy="70" r="4" fill="#5a4213"/>
+            <text class="hotlabel" x="86" y="140" text-anchor="middle">How to play it</text>
+          </g>
+
+          <!-- PULSAR MAP: bottom-left starburst -->
+          <g class="hot" data-key="map" onclick="grSelect('map')">
+            <circle class="pulse" cx="96" cy="250" r="46" fill="#fff6df" opacity="0.0"/>
+            <g stroke="#5a4213" stroke-width="2.4" stroke-linecap="round">
+              <line x1="96" y1="250" x2="130" y2="238"/>
+              <line x1="96" y1="250" x2="126" y2="262"/>
+              <line x1="96" y1="250" x2="112" y2="278"/>
+              <line x1="96" y1="250" x2="78" y2="284"/>
+              <line x1="96" y1="250" x2="66" y2="266"/>
+              <line x1="96" y1="250" x2="60" y2="242"/>
+              <line x1="96" y1="250" x2="74" y2="224"/>
+              <line x1="96" y1="250" x2="98" y2="216"/>
+            </g>
+            <circle cx="96" cy="250" r="5" fill="#5a4213"/>
+            <text class="hotlabel" x="96" y="300" text-anchor="middle">A map to find us</text>
+          </g>
+
+          <!-- SOUNDS: right waveform -->
+          <g class="hot" data-key="sounds" onclick="grSelect('sounds')">
+            <circle class="pulse" cx="256" cy="150" r="44" fill="#fff6df" opacity="0.0"/>
+            <g stroke="#5a4213" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M228 150 q 6 -26 12 0 q 6 26 12 0 q 6 -30 12 0 q 6 30 12 0"/>
+            </g>
+            <text class="hotlabel" x="256" y="196" text-anchor="middle">Sounds &amp; greetings</text>
+          </g>
+
+          <!-- IMAGES: lower-right picture icon -->
+          <g class="hot" data-key="images" onclick="grSelect('images')">
+            <circle class="pulse" cx="238" cy="258" r="40" fill="#fff6df" opacity="0.0"/>
+            <rect x="214" y="238" width="48" height="38" rx="4" fill="none" stroke="#5a4213" stroke-width="3"/>
+            <circle cx="226" cy="250" r="4" fill="#5a4213"/>
+            <path d="M216 272 L232 256 L244 266 L252 258 L260 268" fill="none" stroke="#5a4213" stroke-width="3" stroke-linejoin="round"/>
+            <text class="hotlabel" x="238" y="296" text-anchor="middle">Pictures of Earth</text>
+          </g>
+        </svg>
+      </div>
+      <div class="gr-right">
+        <div class="gr-info" id="grInfo">
+          <h3>Start clicking</h3>
+          <p>The Golden Record is a gold-plated disc. On it, and on its cover, the makers packed a message for the far future. Click a part of the disc to find out what, and why.</p>
+          <p class="zi-label">Tip</p>
+          <p>Watch for the one part that answers our hardest challenge.</p>
+        </div>
+        <div class="gr-btns" id="grBtns">
+          <button data-key="sounds" onclick="grSelect('sounds')"><span class="dot" style="background:#4a7fd4"></span>Sounds</button>
+          <button data-key="images" onclick="grSelect('images')"><span class="dot" style="background:#4a7fd4"></span>Pictures</button>
+          <button data-key="play" onclick="grSelect('play')"><span class="dot" style="background:#199e8c"></span>How to play</button>
+          <button data-key="map" onclick="grSelect('map')"><span class="dot" style="background:#e2762d"></span>The map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7 : REVEAL - WHERE ARE WE? THE HINGE ============ -->
+<div class="slide" id="slide-7">
+  <div class="card">
+    <span class="tag blue">The Reveal &middot; The hardest challenge</span>
+    <h2>You cannot just write &ldquo;Earth&rdquo;</h2>
+    <p>The word <em>Earth</em> means nothing to someone who has never heard our languages. So how do you write down <strong>where</strong> we are?</p>
+    <div class="callout blue"><span class="co-title">The clever answer: a map made of lighthouses</span>The cover shows the position of fourteen pulsars: rare, spinning stars that flash like lighthouses, each at its own steady beat. The lines point from those pulsars to our Sun. Anyone who can find the flashing stars can trace the lines back and find us.</div>
+    <p>This is exactly the challenge you found hardest: not <em>who</em> we are, but <em>where</em> we are. So that is where we are going next. We are going to answer it for ourselves.</p>
+    <a class="link-btn gold" href="https://science.nasa.gov/mission/voyager/golden-record-contents/" target="_blank" rel="noopener">See everything on the record (NASA)</a>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8 : ZOOM OUT - REAL PHOTO JOURNEY ============ -->
+<div class="slide wide" id="slide-8">
+  <div class="card">
+    <span class="tag teal">Zoom Out &middot; Watch together</span>
+    <h2>Where is &ldquo;here&rdquo;, really?</h2>
+    <p>To answer <em>where we are</em>, we have to zoom out, and keep zooming. Step through these real photographs. Each time we pull back, the thing that filled the whole screen becomes a single dot.</p>
+    <div class="zoom-layout">
+      <div class="zoom-stage">
+        <div class="zoom-frame">
+          <img id="zoomImg" alt="" referrerpolicy="no-referrer">
+          <div class="zoom-fallback" id="zoomFallback">
+            <div class="zf-big" id="zfName"></div>
+            <div id="zfDesc"></div>
+          </div>
+          <div class="zoom-cap">
+            <div class="zc-name" id="zcName"></div>
+            <div class="zc-desc" id="zcDesc"></div>
+            <div class="zc-credit" id="zcCredit"></div>
+          </div>
+        </div>
+        <div class="zoom-controls">
+          <button class="z-btn ghost" id="zoomPrev" onclick="zoomStep(-1)">Zoom in</button>
+          <div class="zoom-dots" id="zoomDots"></div>
+          <button class="z-btn" id="zoomNext" onclick="zoomStep(1)">Zoom out</button>
+        </div>
+      </div>
+      <div class="zoom-side">
+        <div class="callout teal"><span class="co-title">As you watch</span>Name each layer out loud. Which one is our cosmic address heading towards?</div>
+        <a class="link-btn" href="https://www.ted.com/talks/carter_emmart_a_3d_atlas_of_the_universe" target="_blank" rel="noopener">Or watch it fly: the 3D atlas of the Universe</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9 : COSMIC ADDRESS - ZOOM BY SCALE ============ -->
+<div class="slide wide" id="slide-9">
+  <div class="card">
+    <span class="tag green">Cosmic Address &middot; Step out one level at a time</span>
+    <h2>Our cosmic address</h2>
+    <p>Just like the pulsar map, we can pin down where we are, starting somewhere we know well and zooming out. Press <strong>Zoom out</strong> to build the address one line at a time.</p>
+    <div class="cosmic-layout">
+      <div class="cosmic-stage">
+        <div class="cosmic-view">
+          <div class="cv-scale" id="cvScale"></div>
+          <div class="cv-svg" id="cvSvg"></div>
+          <div class="cv-name" id="cvName"></div>
+          <div class="cv-desc" id="cvDesc"></div>
+        </div>
+        <div class="cosmic-controls">
+          <button class="z-btn ghost" id="zoomInBtn" onclick="cosmicStep(-1)">Zoom in</button>
+          <span class="cv-level" id="cvLevel"></span>
+          <button class="z-btn" id="zoomOutBtn" onclick="cosmicStep(1)">Zoom out</button>
+        </div>
+      </div>
+      <div class="cosmic-side">
+        <div class="addr-panel">
+          <h3>Address so far</h3>
+          <ol class="addr-list" id="addrList"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10 : YOUR TURN - WRITE YOUR COSMIC ADDRESS ============ -->
+<div class="slide" id="slide-10">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M14 44 L40 18 L46 24 L20 50 Z" fill="#fcefe3" stroke="#e2762d" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 18 L44 14 L50 20 L46 24 Z" fill="#fcefe3" stroke="#e2762d" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 44 L12 52 L20 50 Z" fill="#e2762d"/></svg>
+    <span class="tag orange">Your Turn &middot; Task 1</span>
+    <h2>Write your own cosmic address</h2>
+    <p>In your book, write your address in the Universe. Start with the small and familiar, then step outwards, one line at a time, all the way to the largest scale.</p>
+    <div class="callout orange"><span class="co-title">An example to get you started</span>Our classroom &middot; Roseville College &middot; Roseville &middot; Sydney &middot; New South Wales &middot; Australia &middot; Southern Hemisphere &middot; Earth &middot; the Solar System &middot; the Milky Way &middot; the Local Group &middot; the Universe</div>
+    <p>Your address can be different from the example. What matters is that every line is bigger than the one before.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 11 : YOUR TURN - FIVE THINGS ============ -->
+<div class="slide" id="slide-11">
+  <div class="card">
+    <span class="tag orange">Your Turn &middot; Task 2</span>
+    <h2>Five things to represent Earth</h2>
+    <p>Voyager's makers had room for only a few things. Now it is your decision.</p>
+    <ol class="task-list">
+      <li><span class="task-num">1</span><span>Choose <strong>five things</strong> you would send to represent Earth. They could be sounds, pictures, objects, ideas, anything at all.</span></li>
+      <li><span class="task-num">2</span><span>For each one, write <strong>a single sentence</strong> explaining why it earns a place on the record.</span></li>
+    </ol>
+    <div class="callout green"><span class="co-title">Keep this piece of writing</span>Both your cosmic address and your five things are yours to keep. We will come back to them, and to the whole idea of a message to space, in the very last lesson of this unit.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 12 : PLENARY ============ -->
+<div class="slide" id="slide-12">
+  <div class="card big-idea">
+    <span class="tag purple">Plenary</span>
+    <p class="headline">You have just written your address in the Universe.</p>
+    <p>Share one line of your cosmic address, and one thing you chose to send. Then remember this: everything we explore for the rest of this unit, every planet, star and galaxy, lives somewhere on the address you just wrote.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------- slide model ---------- */
+const slides = [
+  {id:'slide-0',  section:'Learning',       label:'Learning Intention'},
+  {id:'slide-1',  section:'Provocation',    label:'A message to the stars'},
+  {id:'slide-2',  section:'Provocation',    label:'The tricky part'},
+  {id:'slide-3',  section:'Provocation',    label:'Share your message'},
+  {id:'slide-4',  section:'The Reveal',     label:'Already done'},
+  {id:'slide-5',  section:'The Reveal',     label:'Meet the traveller'},
+  {id:'slide-6',  section:'The Reveal',     label:'The golden disc'},
+  {id:'slide-7',  section:'The Reveal',     label:'The hardest question'},
+  {id:'slide-8',  section:'Zoom Out',       label:'A journey outwards'},
+  {id:'slide-9',  section:'Cosmic Address', label:'Our cosmic address'},
+  {id:'slide-10', section:'Your Turn',      label:'Write your address'},
+  {id:'slide-11', section:'Your Turn',      label:'Five things'},
+  {id:'slide-12', section:'Plenary',        label:'Where we go next'}
+];
+const sectionToPhase = {
+  'Learning':'learning',
+  'Provocation':'hook',
+  'The Reveal':'brainstorm',
+  'Zoom Out':'video',
+  'Cosmic Address':'map',
+  'Your Turn':'yourturn',
+  'Plenary':'plenary'
+};
+let current = 0;
+
+/* ---------- navigation ---------- */
+function goToSlide(i){
+  if(i < 0 || i >= slides.length) return;
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = i;
+  document.getElementById(slides[current].id).classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.body.dataset.phase = sectionToPhase[slides[current].section];
+  window.scrollTo({top:0});
+}
+function goToPhase(section){
+  const idx = slides.findIndex(s => s.section === section);
+  if(idx >= 0) goToSlide(idx);
+}
+function nextSlide(){ goToSlide(current + 1); }
+function prevSlide(){ goToSlide(current - 1); }
+function updateNavButtons(){
+  document.querySelectorAll('.slide').forEach((slideEl) => {
+    const btns = slideEl.querySelectorAll('.nav-btn');
+    if(btns.length === 2){
+      btns[0].disabled = (current === 0);
+      btns[1].disabled = (current === slides.length - 1);
+    }
+    const counter = slideEl.querySelector('.slide-counter');
+    if(counter) counter.textContent = 'Card ' + (current + 1) + ' of ' + slides.length;
+  });
+}
+function updatePhaseNav(){
+  const phase = sectionToPhase[slides[current].section];
+  document.querySelectorAll('.phase-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.phase === phase);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  let html = '', lastSection = null;
+  slides.forEach((s, i) => {
+    if(s.section !== lastSection){
+      html += '<div class="sec-title">' + s.section + '</div>';
+      lastSection = s.section;
+    }
+    html += '<button class="side-item" data-i="' + i + '" onclick="goToSlide(' + i + ')">' + s.label + '</button>';
+  });
+  sb.innerHTML = html;
+}
+function updateSidebar(){
+  document.querySelectorAll('.side-item').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.i) === current);
+  });
+}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function setHeaderHeight(){
+  const h = document.querySelector('header').offsetHeight +
+            document.getElementById('phaseNav').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+
+/* ---------- speech bubbles ---------- */
+function revealNextBubble(btn, id){
+  const hidden = document.querySelectorAll('#' + id + ' .bubble:not(.show)');
+  if(hidden.length){ hidden[0].classList.add('show'); }
+  if(hidden.length <= 1){ btn.style.display = 'none'; }
+}
+
+/* ---------- word wall (who we are / where we are) ---------- */
+function wwAdd(){
+  const inp = document.getElementById('wwInput');
+  const word = inp.value.trim();
+  if(!word) return;
+  const wall = document.getElementById('wwWall');
+  const empty = wall.querySelector('.ww-empty');
+  if(empty) empty.remove();
+  const chip = document.createElement('span');
+  chip.className = 'ww-chip';
+  chip.textContent = word;
+  const tilt = ((wall.children.length * 7) % 5) - 2;
+  chip.style.transform = 'rotate(' + tilt + 'deg)';
+  chip.addEventListener('click', () => {
+    if(chip.classList.contains('who')){ chip.classList.remove('who'); chip.classList.add('where'); }
+    else if(chip.classList.contains('where')){ chip.classList.remove('where'); }
+    else { chip.classList.add('who'); }
+  });
+  wall.appendChild(chip);
+  inp.value = '';
+  inp.focus();
+}
+function wwClear(){
+  const wall = document.getElementById('wwWall');
+  wall.innerHTML = '<span class="ww-empty">Our ideas will appear here...</span>';
+}
+
+/* ---------- Golden Record hotspots ---------- */
+const grData = {
+  sounds:{title:'Sounds and greetings',
+    body:'Spoken greetings in 55 languages, music from many cultures, and the sounds of Earth: wind, thunder, birdsong, a whale call, even a human heartbeat.',
+    crit:'This says <strong>who we are</strong>.', critClass:'who'},
+  images:{title:'Pictures of Earth',
+    body:'115 pictures were turned into code and stored on the disc: people, animals, plants, landscapes and diagrams of our world. A picture can cross a language barrier.',
+    crit:'This shows <strong>who and what we are</strong>.', critClass:'who'},
+  play:{title:'How to play it',
+    body:'On the cover are diagrams showing how to spin the record, how fast, and how to turn its code back into pictures. Instructions, given without a single shared word.',
+    crit:'This shows them <strong>how to use it</strong>.', critClass:'how'},
+  map:{title:'A map to find us',
+    body:'The cover shows fourteen pulsars: rare spinning stars that flash at their own steady beat, with lines pointing to our Sun. It is a set of directions to Earth, drawn in the language of the stars.',
+    crit:'This is the hard one. It says <strong>where we are</strong>.', critClass:'where'}
+};
+function grSelect(key){
+  const d = grData[key];
+  if(!d) return;
+  document.querySelectorAll('#grDisc .hot .pulse').forEach(c => c.setAttribute('opacity','0'));
+  const sel = document.querySelector('#grDisc .hot[data-key="' + key + '"] .pulse');
+  if(sel) sel.setAttribute('opacity','0.22');
+  document.querySelectorAll('#grBtns button').forEach(b => {
+    b.classList.toggle('sel', b.dataset.key === key);
+  });
+  document.getElementById('grInfo').innerHTML =
+    '<h3>' + d.title + '</h3>' +
+    '<p>' + d.body + '</p>' +
+    '<p class="zi-label">Which challenge does it answer?</p>' +
+    '<span class="crit-pill ' + d.critClass + '">' + d.crit + '</span>';
+}
+
+/* ---------- Cosmic Address zoom-by-scale ---------- */
+const cosmicLevels = [
+  {name:'Our classroom', scale:'about 8 metres across', desc:'Where we are sitting, right now.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="115" y="55" width="170" height="180" rx="12" fill="#1c2744" stroke="#8fa2cf" stroke-width="2.5"/><rect x="150" y="63" width="100" height="13" rx="3" fill="#33456f"/><g fill="#2c3a5f"><rect x="138" y="108" width="34" height="20" rx="3"/><rect x="186" y="108" width="34" height="20" rx="3"/><rect x="234" y="108" width="26" height="20" rx="3"/><rect x="138" y="152" width="34" height="20" rx="3"/><rect x="234" y="152" width="26" height="20" rx="3"/><rect x="138" y="196" width="34" height="20" rx="3"/><rect x="186" y="196" width="34" height="20" rx="3"/><rect x="234" y="196" width="26" height="20" rx="3"/></g><rect x="186" y="152" width="34" height="20" rx="3" fill="#3f5488"/><circle cx="203" cy="162" r="7" fill="#ffcf6b"/><circle cx="203" cy="162" r="12" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/></svg>'},
+  {name:'Roseville College', scale:'a few hundred metres', desc:'Our whole school, buildings and grounds.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="66" y="66" width="268" height="168" rx="14" fill="#16203a" stroke="#6c7ea8" stroke-width="2" stroke-dasharray="7 6"/><ellipse cx="205" cy="196" rx="96" ry="26" fill="#245c3a" opacity="0.55"/><g fill="#2c3a5f" stroke="#8fa2cf" stroke-width="1.5"><rect x="118" y="108" width="58" height="44" rx="4"/><rect x="205" y="94" width="72" height="60" rx="4"/><rect x="150" y="162" width="86" height="34" rx="4"/></g><circle cx="147" cy="130" r="7" fill="#ffcf6b"/><circle cx="147" cy="130" r="12" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/></svg>'},
+  {name:'Roseville', scale:'a few kilometres', desc:'Our suburb, on the north side of Sydney.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="58" y="52" width="284" height="196" rx="10" fill="#16203a"/><g stroke="#3c4a6d" stroke-width="8" stroke-linecap="round"><line x1="88" y1="92" x2="322" y2="92"/><line x1="88" y1="150" x2="322" y2="150"/><line x1="88" y1="208" x2="322" y2="208"/><line x1="128" y1="70" x2="128" y2="230"/><line x1="210" y1="70" x2="210" y2="230"/><line x1="286" y1="70" x2="286" y2="230"/></g><g fill="#26405f"><rect x="144" y="102" width="24" height="16"/><rect x="230" y="160" width="24" height="16"/><rect x="144" y="214" width="24" height="12"/></g><text x="168" y="138" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">our school</text><circle cx="168" cy="150" r="8" fill="#ffcf6b"/><circle cx="168" cy="150" r="13" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/></svg>'},
+  {name:'Sydney', scale:'about 70 km across', desc:'Our city, wrapped around its harbour.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#16203a"/><path d="M400 90 C 320 100 300 120 262 122 C 235 124 226 150 208 156 C 236 166 244 196 250 210 L400 210 Z" fill="#1f4670" opacity="0.6"/><path d="M208 156 q 34 6 26 44 q -22 12 -44 -6" fill="#16203a" stroke="#5b83c0" stroke-width="2"/><text x="330" y="150" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#8fb0dd">the sea</text><circle cx="150" cy="150" r="8" fill="#ffcf6b"/><circle cx="150" cy="150" r="13" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/><text x="150" y="132" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#ffe6ad">Sydney</text></svg>'},
+  {name:'New South Wales', scale:'about 1,000 km across', desc:'Our state.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#16203a"/><path d="M92 92 L300 84 L318 150 L286 214 L172 218 L120 178 L94 132 Z" fill="#22345a" stroke="#7f93bf" stroke-width="2.5" stroke-linejoin="round"/><circle cx="284" cy="180" r="7" fill="#ffcf6b"/><circle cx="284" cy="180" r="12" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/><text x="284" y="164" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">Sydney</text></svg>'},
+  {name:'Australia', scale:'about 4,000 km across', desc:'Our country, and our continent.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#16203a"/><path d="M120 122 C 132 96 176 92 206 102 C 226 94 250 98 262 110 C 300 106 324 130 316 152 C 332 168 322 192 300 198 C 286 222 250 224 236 206 C 214 222 180 220 166 202 C 136 206 110 190 114 166 C 96 150 100 128 120 122 Z" fill="#22345a" stroke="#7f93bf" stroke-width="2.5" stroke-linejoin="round"/><circle cx="300" cy="182" r="7" fill="#ffcf6b"/><circle cx="300" cy="182" r="12" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.45"/><text x="298" y="166" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">Sydney</text></svg>'},
+  {name:'The Southern Hemisphere', scale:'half of the planet', desc:'The bottom half of the world, below the equator.',
+   svg:'<svg viewBox="0 0 400 300"><defs><clipPath id="cvClipSH"><circle cx="200" cy="150" r="112"/></clipPath></defs><circle cx="200" cy="150" r="112" fill="#123156" stroke="#7f93bf" stroke-width="2.5"/><g clip-path="url(#cvClipSH)"><rect x="80" y="150" width="240" height="130" fill="#1f6f52" opacity="0.4"/><path d="M232 176 c 8 -3 20 0 22 10 c 8 4 6 18 -6 20 c -6 12 -24 10 -28 0 c -12 -2 -12 -18 0 -22 c 2 -10 8 -12 12 -8 Z" fill="#2e6f9a"/></g><line x1="86" y1="150" x2="314" y2="150" stroke="#ffcf6b" stroke-width="2.5" stroke-dasharray="7 5"/><text x="316" y="145" text-anchor="end" font-family="Fredoka" font-size="12" fill="#ffe6ad">equator</text><text x="200" y="290" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#bcd0f2">our half of the world</text></svg>'},
+  {name:'Earth', scale:'12,742 km across', desc:'Our whole planet: the only home we have ever known.',
+   svg:'<svg viewBox="0 0 400 300"><g fill="#dfe6f7"><circle cx="46" cy="52" r="1.6"/><circle cx="350" cy="70" r="1.8"/><circle cx="320" cy="220" r="1.5"/><circle cx="70" cy="240" r="1.7"/><circle cx="378" cy="150" r="1.4"/><circle cx="30" cy="150" r="1.5"/></g><circle cx="200" cy="150" r="96" fill="#1c68b3" stroke="#bcd0f2" stroke-width="2"/><path d="M150 108 c 24 -8 40 6 34 20 c 16 4 10 26 -8 26 c -14 12 -34 2 -30 -14 c -14 -8 -8 -24 4 -32 Z" fill="#3f9d63"/><path d="M232 150 c 18 -4 30 8 24 22 c 10 10 -4 26 -18 20 c -14 6 -24 -10 -16 -22 c -2 -12 12 -18 26 -14 Z" fill="#3f9d63" opacity="0.9"/><path d="M186 196 c 14 -2 22 8 16 18 c -8 10 -26 6 -26 -6 c -2 -8 4 -12 10 -12 Z" fill="#3f9d63" opacity="0.85"/><circle cx="214" cy="188" r="6" fill="#ffcf6b"/><circle cx="214" cy="188" r="11" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.5"/></svg>'},
+  {name:'The Solar System', scale:'billions of km across', desc:'The Sun and everything that orbits it, including us.',
+   svg:'<svg viewBox="0 0 400 300"><g fill="#dfe6f7"><circle cx="360" cy="60" r="1.6"/><circle cx="330" cy="240" r="1.5"/><circle cx="60" cy="40" r="1.5"/></g><circle cx="60" cy="150" r="30" fill="#f0a824"/><circle cx="60" cy="150" r="30" fill="none" stroke="#ffe0a0" stroke-width="2" opacity="0.5"/><g fill="none" stroke="#5b6a92" stroke-width="1.3"><ellipse cx="60" cy="150" rx="70" ry="52"/><ellipse cx="60" cy="150" rx="110" ry="80"/><ellipse cx="60" cy="150" rx="150" ry="108"/><ellipse cx="60" cy="150" rx="200" ry="140"/><ellipse cx="60" cy="150" rx="260" ry="175"/></g><circle cx="128" cy="126" r="4" fill="#d98a4a"/><circle cx="163" cy="94" r="9" fill="#7fb2ff"/><circle cx="205" cy="70" r="6" fill="#d98a4a"/><circle cx="255" cy="52" r="12" fill="#cbb892"/><circle cx="163" cy="94" r="15" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.6"/><text x="163" y="72" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">Earth</text></svg>'},
+  {name:'The Milky Way galaxy', scale:'100,000 light years across', desc:'Hundreds of billions of stars. Our Sun is just one of them.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#0d1326"/><g fill="#cdd6ec" opacity="0.8"><circle cx="60" cy="60" r="1.4"/><circle cx="350" cy="80" r="1.5"/><circle cx="320" cy="240" r="1.4"/><circle cx="80" cy="250" r="1.3"/></g><g fill="none" stroke="#8ea4d6" stroke-width="7" stroke-linecap="round" opacity="0.55"><path d="M200 150 C 250 120 290 150 286 196 C 282 236 236 250 196 236"/><path d="M200 150 C 150 180 110 150 114 104 C 118 64 164 50 204 64"/></g><g fill="none" stroke="#b9c8ee" stroke-width="3" stroke-linecap="round" opacity="0.7"><path d="M200 150 C 244 126 278 152 272 190"/><path d="M200 150 C 156 174 122 148 128 110"/></g><circle cx="200" cy="150" r="20" fill="#ffe6ad"/><circle cx="200" cy="150" r="30" fill="#ffe6ad" opacity="0.3"/><circle cx="270" cy="176" r="5" fill="#ffcf6b"/><circle cx="270" cy="176" r="11" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.6"/><text x="270" y="200" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">our Sun is here</text></svg>'},
+  {name:'The Local Group', scale:'10 million light years across', desc:'Our galaxy and its neighbours, held together and travelling as one.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#0b1020"/><g fill="#cdd6ec" opacity="0.8"><circle cx="50" cy="60" r="1.3"/><circle cx="360" cy="70" r="1.4"/><circle cx="120" cy="250" r="1.3"/><circle cx="330" cy="240" r="1.3"/><circle cx="210" cy="40" r="1.2"/></g><g transform="translate(150,170)"><ellipse rx="34" ry="14" fill="none" stroke="#9fb2dd" stroke-width="3" opacity="0.7" transform="rotate(-25)"/><circle r="9" fill="#ffe6ad"/></g><circle cx="150" cy="170" r="20" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.6"/><text x="150" y="212" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">Milky Way</text><g transform="translate(268,110)"><ellipse rx="44" ry="18" fill="none" stroke="#9fb2dd" stroke-width="3" opacity="0.7" transform="rotate(18)"/><circle r="10" fill="#ffe6ad"/></g><text x="268" y="150" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#bcd0f2">Andromeda</text><circle cx="118" cy="96" r="6" fill="#d7e0f4" opacity="0.8"/><circle cx="316" cy="212" r="5" fill="#d7e0f4" opacity="0.8"/><circle cx="210" cy="238" r="4" fill="#d7e0f4" opacity="0.7"/></svg>'},
+  {name:'The observable Universe', scale:'about 93 billion light years across', desc:'Everything we could ever see. This is as far out as the address goes.',
+   svg:'<svg viewBox="0 0 400 300"><rect x="0" y="0" width="400" height="300" fill="#080b16"/><g stroke="#33406b" stroke-width="1" opacity="0.7"><path d="M60 80 L150 120 L120 200 L210 230 L300 190 L340 100 L250 70 L150 120" fill="none"/><path d="M300 190 L330 250 M210 230 L180 270 M60 80 L40 150 L120 200"/></g><g fill="#aab8e0"><circle cx="60" cy="80" r="3"/><circle cx="150" cy="120" r="3.4"/><circle cx="120" cy="200" r="3"/><circle cx="210" cy="230" r="3.6"/><circle cx="300" cy="190" r="3.2"/><circle cx="340" cy="100" r="3"/><circle cx="250" cy="70" r="3.2"/><circle cx="40" cy="150" r="2.6"/><circle cx="180" cy="270" r="2.6"/><circle cx="330" cy="250" r="2.6"/></g><g fill="#7f8dbb" opacity="0.75"><circle cx="95" cy="150" r="2"/><circle cx="255" cy="150" r="2"/><circle cx="200" cy="95" r="2"/><circle cx="285" cy="120" r="2"/><circle cx="130" cy="255" r="2"/></g><circle cx="150" cy="120" r="12" fill="none" stroke="#ffcf6b" stroke-width="2" opacity="0.75"/><circle cx="150" cy="120" r="3.4" fill="#ffcf6b"/><text x="150" y="100" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#ffe6ad">our galaxy</text></svg>'}
+];
+let cosmicIndex = 0;
+function buildAddrList(){
+  document.getElementById('addrList').innerHTML =
+    cosmicLevels.map(l => '<li>' + l.name + '</li>').join('');
+}
+function renderCosmic(){
+  const l = cosmicLevels[cosmicIndex];
+  document.getElementById('cvSvg').innerHTML = l.svg;
+  document.getElementById('cvName').textContent = l.name;
+  document.getElementById('cvDesc').textContent = l.desc;
+  document.getElementById('cvScale').textContent = l.scale;
+  document.getElementById('cvLevel').textContent = 'Step ' + (cosmicIndex + 1) + ' of ' + cosmicLevels.length;
+  document.getElementById('zoomInBtn').disabled = (cosmicIndex === 0);
+  document.getElementById('zoomOutBtn').disabled = (cosmicIndex === cosmicLevels.length - 1);
+  document.querySelectorAll('#addrList li').forEach((li, i) => {
+    li.classList.toggle('reached', i <= cosmicIndex);
+    li.classList.toggle('here', i === cosmicIndex);
+  });
+}
+function cosmicStep(dir){
+  const next = cosmicIndex + dir;
+  if(next < 0 || next >= cosmicLevels.length) return;
+  cosmicIndex = next;
+  renderCosmic();
+}
+
+/* ---------- Zoom-out real-photo stepper ---------- */
+const FP = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const zoomImages = [
+  {name:'Earth', desc:'Our planet, photographed by the crew of Apollo 17.',
+   credit:'Image: NASA', file:'The Earth seen from Apollo 17.jpg'},
+  {name:'The Solar System', desc:'Earth as a tiny dot, seen by Voyager 1 from about 6 billion km away.',
+   credit:'Image: NASA / JPL-Caltech', file:'PaleBlueDot.jpg'},
+  {name:'The Milky Way', desc:'Our whole galaxy, seen edge-on from inside it.',
+   credit:'Image: ESO / A. Fitzsimmons', file:'Milky Way Arch.jpg'},
+  {name:'The Local Group', desc:'Andromeda, the nearest large galaxy to our own.',
+   credit:'Image: Adam Evans (CC BY 2.0)', file:'Andromeda Galaxy (with h-alpha).jpg'},
+  {name:'The observable Universe', desc:'Thousands of galaxies in a speck of sky, seen by the James Webb Space Telescope.',
+   credit:'Image: NASA / ESA / CSA / STScI', file:"Webb's First Deep Field.jpg"}
+];
+let zoomIndex = 0;
+function buildZoomDots(){
+  document.getElementById('zoomDots').innerHTML = zoomImages.map((z, i) =>
+    '<button aria-label="' + z.name + '" onclick="zoomGo(' + i + ')"></button>').join('');
+}
+function renderZoom(){
+  const z = zoomImages[zoomIndex];
+  const img = document.getElementById('zoomImg');
+  const fb = document.getElementById('zoomFallback');
+  fb.classList.remove('show');
+  img.style.display = 'block';
+  img.onerror = () => {
+    img.style.display = 'none';
+    document.getElementById('zfName').textContent = z.name;
+    document.getElementById('zfDesc').textContent = z.desc;
+    fb.classList.add('show');
+  };
+  img.src = FP + encodeURIComponent(z.file) + '?width=2048';
+  document.getElementById('zcName').textContent = z.name;
+  document.getElementById('zcDesc').textContent = z.desc;
+  document.getElementById('zcCredit').textContent = z.credit;
+  document.getElementById('zoomPrev').disabled = (zoomIndex === 0);
+  document.getElementById('zoomNext').disabled = (zoomIndex === zoomImages.length - 1);
+  document.querySelectorAll('#zoomDots button').forEach((b, i) => b.classList.toggle('on', i === zoomIndex));
+}
+function zoomStep(dir){
+  const next = zoomIndex + dir;
+  if(next < 0 || next >= zoomImages.length) return;
+  zoomIndex = next;
+  renderZoom();
+}
+function zoomGo(i){ if(i >= 0 && i < zoomImages.length){ zoomIndex = i; renderZoom(); } }
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildAddrList();
+  renderCosmic();
+  buildZoomDots();
+  renderZoom();
+  setHeaderHeight();
+  document.getElementById('slide-0').classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){
+      if(e.key === 'Enter' && e.target.id === 'wwInput') wwAdd();
+      return;
+    }
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+  });
+  document.body.dataset.phase = 'learning';
+  window.addEventListener('resize', setHeaderHeight);
+});
+</script>
+
+</body>
+</html>

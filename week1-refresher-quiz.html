@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Refresher &middot; Weather, Climate and Climate Zones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+/* Fallback tile for any image that fails to load. Defined in <head> on purpose:
+   early image failures fire onerror before a bottom script block has parsed. */
+function imgFail(img){
+  if (img.dataset.altSrc && !img.dataset.triedAlt){
+    img.dataset.triedAlt = '1';
+    img.src = img.dataset.altSrc;
+    return;
+  }
+  var tile = document.createElement('div');
+  tile.className = 'img-fallback';
+  tile.innerHTML = '<span class="if-icon">&#9634;</span><span class="if-cap">' +
+                   (img.getAttribute('alt') || 'Photograph') + '</span>';
+  if (img.parentNode) img.parentNode.replaceChild(tile, img);
+}
+</script>
+<style>
+  :root{
+    --cream:#faf6ef;
+    --ink:#2c2a27;
+    --muted:#6b6560;
+    --line:#e6ded1;
+    --charcoal:#33312e;
+
+    --red:#c8483c;      --red-soft:#f8e3e0;
+    --amber:#d9922b;    --amber-soft:#fbeed5;
+    --blue:#3a6fbf;     --blue-soft:#e2ecfa;
+    --teal:#2f8f86;     --teal-soft:#ddf0ed;
+    --green:#5a8f3d;    --green-soft:#e6f2dc;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#7a5aa8;   --purple-soft:#ece4f7;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Source Sans 3',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  body[data-tint="blue"]{background:linear-gradient(var(--cream),#f2f5fb);}
+  body[data-tint="green"]{background:linear-gradient(var(--cream),#f2f7ee);}
+  body[data-tint="orange"]{background:linear-gradient(var(--cream),#fbf3ec);}
+  body[data-tint="purple"]{background:linear-gradient(var(--cream),#f5f1fb);}
+
+  /* ---------- header ---------- */
+  header{
+    background:var(--charcoal);color:#fff;
+    padding:14px 34px 15px 34px;
+    display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    letter-spacing:.09em;text-transform:uppercase;
+    font-size:.92rem;color:#cbbfa9;
+  }
+  header h1{
+    font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:1.55rem;margin:0;letter-spacing:.01em;
+  }
+  .hdr-right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .counter{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    color:#cbbfa9;white-space:nowrap;
+  }
+  .mini-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:.95rem;
+    background:transparent;color:#cbbfa9;border:1.5px solid #57534d;
+    border-radius:999px;padding:6px 18px;cursor:pointer;
+  }
+  .mini-btn:hover{color:#fff;border-color:#8b8378;}
+
+  /* ---------- progress dots ---------- */
+  .dots{
+    display:flex;justify-content:center;align-items:center;gap:9px;
+    padding:13px 20px 4px 20px;flex-wrap:wrap;
+  }
+  .dot{
+    width:30px;height:30px;border-radius:50%;
+    border:2px solid var(--line);background:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:.9rem;
+    color:var(--muted);cursor:pointer;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .12s ease;
+  }
+  .dot:hover{transform:scale(1.12);}
+  .dot.done{background:var(--teal-soft);border-color:var(--teal);color:#20655e;}
+  .dot.here{background:var(--charcoal);border-color:var(--charcoal);color:#fff;}
+
+  /* ---------- deck ---------- */
+  main{
+    padding:10px 26px 6px 26px;
+    min-height:calc(100vh - 210px);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .hero .img-fallback{position:absolute;inset:0;}
+  .card-wrap{display:none;}
+  .card-wrap.on{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    max-width:1520px;margin:0 auto;
+    background:#fff;border-radius:20px;
+    box-shadow:0 10px 30px rgba(60,50,35,.10);
+    border-top:7px solid var(--blue);
+    padding:30px 40px 34px 40px;
+    position:relative;overflow:hidden;
+  }
+  .card.t-blue{border-top-color:var(--blue);}
+  .card.t-teal{border-top-color:var(--teal);}
+  .card.t-green{border-top-color:var(--green);}
+  .card.t-orange{border-top-color:var(--orange);}
+  .card.t-purple{border-top-color:var(--purple);}
+  .card.t-amber{border-top-color:var(--amber);}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:1rem;padding:6px 20px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#20655e;}
+  .tag.green{background:var(--green-soft);color:#426b2c;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5c4184;}
+  .tag.amber{background:var(--amber-soft);color:#8e5f10;}
+
+  .qnum{
+    font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:1.05rem;color:var(--muted);letter-spacing:.05em;
+    text-transform:uppercase;margin-bottom:6px;
+  }
+  h2.q{
+    font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:2.5rem;line-height:1.18;margin:0 0 14px 0;
+  }
+  .prompt{font-size:1.4rem;color:var(--muted);margin:0 0 16px 0;}
+  .quoted{
+    background:var(--amber-soft);border-left:7px solid var(--amber);
+    border-radius:0 14px 14px 0;padding:18px 26px;
+    font-size:1.75rem;font-style:italic;margin:4px 0 18px 0;line-height:1.3;
+  }
+
+  /* two column with picture */
+  .split{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:34px;align-items:center;}
+  .shot{
+    width:100%;height:440px;border-radius:16px;overflow:hidden;
+    background:var(--line);position:relative;
+  }
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .shot .credit{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(transparent,rgba(0,0,0,.62));
+    color:#f3ece0;font-size:.88rem;padding:26px 14px 8px 14px;text-align:right;
+  }
+  .img-fallback{
+    width:100%;height:100%;min-height:200px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:var(--blue-soft);color:#2c5aa8;text-align:center;padding:20px;
+  }
+  .if-icon{font-size:2.4rem;line-height:1;}
+  .if-cap{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;max-width:80%;}
+
+  /* answer */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.15rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:13px 34px;color:#fff;background:var(--teal);
+    box-shadow:0 4px 12px rgba(47,143,134,.28);
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.gone{display:none;}
+  .answer{display:none;}
+  .answer.open{display:block;animation:fade .22s ease;}
+  .ans-box{
+    background:var(--green-soft);border-left:7px solid var(--green);
+    border-radius:0 14px 14px 0;padding:18px 26px;margin-top:6px;
+  }
+  .ans-label{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1rem;
+    text-transform:uppercase;letter-spacing:.07em;color:#426b2c;margin-bottom:5px;
+  }
+  .ans-text{font-size:1.9rem;font-family:'Fredoka',sans-serif;font-weight:500;line-height:1.22;}
+  .because{font-size:1.3rem;color:var(--muted);margin-top:12px;line-height:1.4;}
+  .because strong{color:var(--ink);}
+
+  /* chips row */
+  .chips{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px 0;}
+  .chip{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.25rem;
+    background:var(--blue-soft);color:#2c5aa8;
+    border-radius:999px;padding:10px 26px;
+  }
+  .chip.warm{background:var(--orange-soft);color:#a8500f;}
+
+  /* title + end cards */
+  .hero{
+    max-width:1520px;margin:0 auto;border-radius:20px;overflow:hidden;
+    position:relative;min-height:640px;display:flex;align-items:flex-end;
+    box-shadow:0 10px 30px rgba(60,50,35,.14);background:var(--charcoal);
+  }
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .hero .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(105deg,rgba(24,22,20,.88) 0%,rgba(24,22,20,.62) 46%,rgba(24,22,20,.18) 100%);
+  }
+  .hero-inner{position:relative;padding:52px 60px;max-width:900px;color:#fff;}
+  .hero-inner h2{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:3.4rem;
+    margin:0 0 14px 0;line-height:1.1;
+  }
+  .hero-inner p{font-size:1.5rem;margin:0 0 10px 0;color:#efe6d8;}
+  .hero-cred{position:absolute;right:16px;bottom:10px;color:#cfc6b8;font-size:.85rem;}
+
+  /* teacher layer */
+  .t-note{
+    display:none;background:#efe1bd;color:#5b4726;
+    border-radius:14px;padding:15px 20px 15px 60px;position:relative;
+    font-size:1.12rem;margin-top:16px;line-height:1.38;
+  }
+  .t-note::before{
+    content:"T";position:absolute;left:18px;top:14px;
+    width:28px;height:28px;border-radius:50%;background:#8a6c33;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  body.teacher .t-note{display:block;}
+
+  /* nav */
+  .nav{
+    max-width:1520px;margin:16px auto 0 auto;
+    display:flex;align-items:center;justify-content:center;gap:22px;
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    background:#fff;border:2px solid var(--line);border-radius:999px;
+    padding:11px 32px;cursor:pointer;color:var(--ink);
+  }
+  .nav-btn:hover{border-color:var(--charcoal);}
+  .nav-btn[disabled]{opacity:.35;cursor:default;border-color:var(--line);}
+
+  /* svg diagram wrappers */
+  .diagram{background:#fbf8f2;border:2px solid var(--line);border-radius:16px;padding:12px;}
+  .diagram svg{display:block;width:100%;height:auto;}
+
+  @media (max-width:1200px){
+    .split{grid-template-columns:1fr;}
+    .shot{height:300px;}
+    h2.q{font-size:2rem;}
+  }
+</style>
+</head>
+<body data-tint="blue">
+
+<header>
+  <span class="eyebrow">Year 5 &middot; How the World Works</span>
+  <h1>Week 1 Refresher &middot; Weather, Climate and Climate Zones</h1>
+  <span class="hdr-right">
+    <span class="counter" id="counter"></span>
+    <button class="mini-btn" onclick="resetAll()">Start again</button>
+  </span>
+</header>
+
+<div class="dots" id="dots"></div>
+
+<main id="deck">
+
+<!-- ================= TITLE ================= -->
+<div class="card-wrap" data-tint="blue">
+  <div class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Large%20lightning%20bolt.jpg?width=2048"
+         referrerpolicy="no-referrer" onerror="imgFail(this)"
+         data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Lightning%20NOAA.jpg?width=2048"
+         alt="A huge lightning bolt striking at night">
+    <div class="veil"></div>
+    <div class="hero-inner">
+      <h2>Fifteen quick questions</h2>
+      <p>Everything we learned in Week 1: weather, climate, the special lines, and the five climate zones.</p>
+      <p>Answer out loud together. No books, no writing. Say it, then we reveal it.</p>
+    </div>
+    <span class="hero-cred">Photo: Wikimedia Commons</span>
+  </div>
+  <div class="t-note">Rapid fire. Take answers from the whole class, not one hand. Where an answer is half right, name the right half before you reveal. Press T again to hide these notes.</div>
+</div>
+
+<!-- ================= Q1 ================= -->
+<div class="card-wrap" data-tint="blue">
+  <div class="card t-blue">
+    <span class="tag blue">Weather or climate?</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thunderstorm%20over%20Addis%20Ababa%20Ethiopia.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Lightning%20NOAA.jpg?width=1600"
+             alt="A thunderstorm breaking over a city">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 1</div>
+        <h2 class="q">Weather, or climate?</h2>
+        <div class="quoted">&ldquo;It is 19 degrees and pouring with rain in Sydney this afternoon.&rdquo;</div>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">Weather</div>
+          </div>
+          <p class="because">It tells us about <strong>one afternoon</strong>. Weather is the day to day state of the air in one place.</p>
+        </div>
+        <div class="t-note">Listen for the giveaway words: today, this afternoon, right now. Time words are the clue, not the type of weather.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q2 ================= -->
+<div class="card-wrap" data-tint="blue">
+  <div class="card t-blue">
+    <span class="tag blue">Weather or climate?</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Daintree%20National%20Park.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Daintree%20Rainforest.JPG?width=1600"
+             alt="Dense tropical rainforest in far north Queensland">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 2</div>
+        <h2 class="q">And this one?</h2>
+        <div class="quoted">&ldquo;Cairns is hot and humid for most of the year, every year.&rdquo;</div>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">Climate</div>
+          </div>
+          <p class="because">It describes the <strong>usual pattern</strong>, year after year. Climate is a trend, weather is an event.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q3 ================= -->
+<div class="card-wrap" data-tint="teal">
+  <div class="card t-teal">
+    <span class="tag teal">Finish the saying</span>
+    <div class="qnum">Question 3</div>
+    <h2 class="q">Climate is what you ______. Weather is what you ______.</h2>
+    <div class="chips"><span class="chip">Climate is what you...</span><span class="chip warm">Weather is what you...</span></div>
+    <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+    <div class="answer">
+      <div class="ans-box">
+        <div class="ans-label">Answer</div>
+        <div class="ans-text">Climate is what you <em>expect</em>. Weather is what you <em>get</em>.</div>
+      </div>
+      <p class="because">You <strong>expect</strong> a warm Sydney January. You might still <strong>get</strong> a cold, wet week in it.</p>
+    </div>
+    <div class="t-note">Push for an example: something they expected this term and something they actually got.</div>
+  </div>
+</div>
+
+<!-- ================= Q4 ================= -->
+<div class="card-wrap" data-tint="teal">
+  <div class="card t-teal">
+    <span class="tag teal">Definitions</span>
+    <div class="qnum">Question 4</div>
+    <h2 class="q">How many years of weather do scientists need before they can talk about a place&rsquo;s climate?</h2>
+    <p class="prompt">Have a guess. Nearest year wins.</p>
+    <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+    <div class="answer">
+      <div class="ans-box">
+        <div class="ans-label">Answer</div>
+        <div class="ans-text">About 30 years or more</div>
+      </div>
+      <p class="because">A single hot summer proves nothing. Climate is the pattern you only see once you have <strong>decades</strong> of weather stacked up.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q5 ================= -->
+<div class="card-wrap" data-tint="green">
+  <div class="card t-green">
+    <span class="tag green">The special lines</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cayambe%20Equator%20monument%2001.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Equator%20Line%20Monument,%20Macap%C3%A1%20city,%20Brazil.jpg?width=1600"
+             alt="A monument marking the line of the equator">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 5</div>
+        <h2 class="q">What is the latitude of the equator, and what does latitude actually measure?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">0 degrees. Latitude measures how far north or south of the equator you are.</div>
+          </div>
+          <p class="because">Sydney sits at about <strong>34 degrees south</strong>. The poles are at 90 degrees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q6 ================= -->
+<div class="card-wrap" data-tint="green">
+  <div class="card t-green">
+    <span class="tag green">The special lines</span>
+    <div class="qnum">Question 6</div>
+    <h2 class="q">Name the two tropics, and give me the latitude of each.</h2>
+    <p class="prompt">Two names and two numbers. Directions count.</p>
+    <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+    <div class="answer">
+      <div class="ans-box">
+        <div class="ans-label">Answer</div>
+        <div class="ans-text">Tropic of Cancer, 23.5 degrees north. Tropic of Capricorn, 23.5 degrees south.</div>
+      </div>
+      <p class="because">These are the furthest north and south the midday Sun can ever be <strong>directly overhead</strong>: about 21 June for Cancer, about 21 December for Capricorn.</p>
+    </div>
+    <div class="t-note">Common slip: swapping the two. Cancer is up north, Capricorn is down our end.</div>
+  </div>
+</div>
+
+<!-- ================= Q7 ================= -->
+<div class="card-wrap" data-tint="green">
+  <div class="card t-green">
+    <span class="tag green">The special lines</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red%20earth%20at%20Uluru,%20Uluru-Kata%20Tjuta%20National%20Park,%20Northern%20Territory,%20Australia.jpeg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Uluru-%20the%20Heart%20of%20Australia.jpg?width=1600"
+             alt="Red desert earth in central Australia">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 7</div>
+        <h2 class="q">Which of the four special lines runs straight through the middle of Australia?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">The Tropic of Capricorn</div>
+          </div>
+          <p class="because">It crosses near <strong>Alice Springs and Rockhampton</strong>. North of it, Australia is tropical. South of it, where we are, is temperate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q8 ================= -->
+<div class="card-wrap" data-tint="green">
+  <div class="card t-green">
+    <span class="tag green">The special lines</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iceberg%20Antarctica.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Emperor%20penguins.jpg?width=1600"
+             alt="An iceberg in Antarctic waters">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 8</div>
+        <h2 class="q">The Arctic and Antarctic Circles sit at what latitude, and what strange thing happens beyond them?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">66.5 degrees north and 66.5 degrees south. Beyond them you get the midnight sun and the polar night.</div>
+          </div>
+          <p class="because">In midsummer there is at least one day the Sun <strong>never sets</strong>. In midwinter, at least one day it <strong>never rises</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q9 ================= -->
+<div class="card-wrap" data-tint="orange">
+  <div class="card t-orange">
+    <span class="tag orange">The big idea</span>
+    <div class="split">
+      <div class="diagram">
+        <svg viewBox="0 0 640 420" role="img" aria-label="Diagram showing one beam of sunlight hitting straight on at the equator, covering a small patch, and the same beam hitting at a slant near the poles, spread across a much larger patch">
+          <defs>
+            <linearGradient id="beamA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe08a" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#f5c542" stop-opacity=".95"/>
+            </linearGradient>
+            <linearGradient id="beamB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe08a" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#f5c542" stop-opacity=".95"/>
+            </linearGradient>
+          </defs>
+          <text x="105" y="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" fill="#6b6560">At the equator</text>
+          <text x="470" y="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" fill="#6b6560">Near the poles</text>
+          <!-- straight beam: 70 wide, lands on 70 of ground -->
+          <polygon points="70,40 140,40 140,300 70,300" fill="url(#beamA)"/>
+          <!-- same beam at a slant: still 70 wide across, but lands on 140 of ground -->
+          <polygon points="193,140 333,140 610,300 470,300" fill="url(#beamB)"/>
+          <!-- ground -->
+          <rect x="20" y="300" width="600" height="26" rx="6" fill="#8a6c33"/>
+          <rect x="20" y="300" width="600" height="9" rx="4" fill="#5a8f3d"/>
+          <!-- footprints -->
+          <rect x="70" y="296" width="70" height="16" fill="#e2762d" opacity=".95"/>
+          <rect x="470" y="296" width="140" height="16" fill="#e2762d" opacity=".95"/>
+          <line x1="70" y1="352" x2="140" y2="352" stroke="#c8483c" stroke-width="4"/>
+          <line x1="470" y1="352" x2="610" y2="352" stroke="#c8483c" stroke-width="4"/>
+          <text x="105" y="382" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#c8483c">small patch</text>
+          <text x="540" y="382" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#c8483c">large patch</text>
+          <text x="105" y="406" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="17" fill="#6b6560">energy packed in</text>
+          <text x="540" y="406" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="17" fill="#6b6560">energy spread thin</text>
+        </svg>
+      </div>
+      <div>
+        <div class="qnum">Question 9</div>
+        <h2 class="q">Why is it hot at the equator and cold at the poles?</h2>
+        <p class="prompt">Use the word <em>angle</em> or the word <em>sunlight</em>.</p>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">Because of the angle the sunlight arrives at.</div>
+          </div>
+          <p class="because">At the equator the rays hit <strong>almost straight on</strong>, so the same beam is squeezed into a small patch of ground. Near the poles the rays arrive at a <strong>slant</strong>, so the identical beam is smeared over far more ground and every square metre gets a small share.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q10 ================= -->
+<div class="card-wrap" data-tint="orange">
+  <div class="card t-orange">
+    <span class="tag orange">True or false</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Earth%20seen%20from%20Apollo%2017.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             alt="The whole Earth photographed from Apollo 17">
+        <span class="credit">Photo: NASA, Apollo 17</span>
+      </div>
+      <div>
+        <div class="qnum">Question 10</div>
+        <h2 class="q">True or false: the poles are cold because they are further away from the Sun.</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">False</div>
+          </div>
+          <p class="because">The Sun is about 150 million kilometres away. The few thousand kilometres between the equator and the pole make <strong>no useful difference</strong> at all. It is the <strong>angle</strong> of the sunlight that changes, not the distance.</p>
+        </div>
+        <div class="t-note">This is the misconception worth killing. If anyone says distance, ask them how much of 150 million kilometres the width of Earth really is.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q11 ================= -->
+<div class="card-wrap" data-tint="purple">
+  <div class="card t-purple">
+    <span class="tag purple">The five zones</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%B6ppen-Geiger%20Climate%20Classification%20Map.png?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/World%20K%C3%B6ppen%20Map.png?width=1600"
+             alt="A world map with climate types shown in different colours">
+        <span class="credit">Map: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 11</div>
+        <h2 class="q">Name the five climate zones, from the top of the globe to the bottom.</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">Northern polar, northern temperate, tropical, southern temperate, southern polar.</div>
+          </div>
+          <p class="because">The bands are <strong>mirrored</strong> either side of the equator, and the four special lines are exactly where one band stops and the next begins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q12 ================= -->
+<div class="card-wrap" data-tint="purple">
+  <div class="card t-purple">
+    <span class="tag purple">The five zones</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Autumnal%20deciduous%20forest%20-%20Laubwand%20im%20Herbst.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Early%20autumn%20in%20the%20forest%20(30256057910).jpg?width=1600"
+             alt="A forest of broadleaf trees turning colour in autumn">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 12</div>
+        <h2 class="q">Which climate zone do we live in, and which month is midwinter here?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">The southern temperate zone. Midwinter is July.</div>
+          </div>
+          <p class="because">Temperate means <strong>mild</strong>: not too hot, not too cold, with four seasons. Forests and grasslands are its usual vegetation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q13 ================= -->
+<div class="card-wrap" data-tint="purple">
+  <div class="card t-purple">
+    <span class="tag purple">Zones and vegetation</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acacia%20tree%20on%20a%20sunrise%20safari%20at%20the%20Serengeti%20National%20Park,%20Tanzania.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Savanna%20Grasslands%20(199168845).jpeg?width=1600"
+             alt="An acacia tree standing alone on open grassland at sunrise">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 13</div>
+        <h2 class="q">Rainforest belongs to which zone? And what do we call the grasslands in that zone&rsquo;s drier parts?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">The tropical zone. Its drier parts hold savanna grasslands.</div>
+          </div>
+          <p class="because">Same zone, very different rainfall. Heat is not the only thing that decides what grows: <strong>water is the other half of the story</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q14 ================= -->
+<div class="card-wrap" data-tint="purple">
+  <div class="card t-purple">
+    <span class="tag purple">Zones and vegetation</span>
+    <div class="split">
+      <div class="shot">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Arctic%20tundra%20in%20July.jpg?width=1600"
+             referrerpolicy="no-referrer" onerror="imgFail(this)"
+             data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Greenland,%20tundra%20(js)1.jpg?width=1600"
+             alt="Low, treeless tundra vegetation in the far north">
+        <span class="credit">Photo: Wikimedia Commons</span>
+      </div>
+      <div>
+        <div class="qnum">Question 14</div>
+        <h2 class="q">Tundra belongs to which zone, and what actually grows there?</h2>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">The northern polar zone. Mosses, lichens and tough low shrubs, and no trees at all.</div>
+          </div>
+          <p class="because">The southern polar zone has almost no vegetation: it is filled by <strong>Antarctica</strong>, the coldest place on Earth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Q15 ================= -->
+<div class="card-wrap" data-tint="amber">
+  <div class="card t-amber">
+    <span class="tag amber">Reading the data</span>
+    <div class="split">
+      <div class="diagram">
+        <svg viewBox="0 0 560 380" role="img" aria-label="A climate graph with rainfall bars and a temperature line for Sydney">
+          <text x="280" y="24" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="21" fill="#2c2a27">Sydney</text>
+          <!-- axes -->
+          <line x1="62" y1="40" x2="62" y2="300" stroke="#c9c0b2" stroke-width="2"/>
+          <line x1="510" y1="40" x2="510" y2="300" stroke="#c9c0b2" stroke-width="2"/>
+          <line x1="62" y1="300" x2="510" y2="300" stroke="#8a8378" stroke-width="2.5"/>
+          <!-- gridlines -->
+          <line x1="62" y1="235" x2="510" y2="235" stroke="#eee7db" stroke-width="1.5"/>
+          <line x1="62" y1="170" x2="510" y2="170" stroke="#eee7db" stroke-width="1.5"/>
+          <line x1="62" y1="105" x2="510" y2="105" stroke="#eee7db" stroke-width="1.5"/>
+          <!-- rainfall bars: 90,120,130,125,115,130,95,80,70,75,85,80 mm ; 0-150mm over 260px -->
+          <g fill="#3a6fbf" opacity=".8">
+            <rect x="70"  y="144" width="24" height="156"/>
+            <rect x="107" y="92"  width="24" height="208"/>
+            <rect x="144" y="75"  width="24" height="225"/>
+            <rect x="181" y="83"  width="24" height="217"/>
+            <rect x="218" y="101" width="24" height="199"/>
+            <rect x="255" y="75"  width="24" height="225"/>
+            <rect x="292" y="135" width="24" height="165"/>
+            <rect x="329" y="161" width="24" height="139"/>
+            <rect x="366" y="179" width="24" height="121"/>
+            <rect x="403" y="170" width="24" height="130"/>
+            <rect x="440" y="153" width="24" height="147"/>
+            <rect x="477" y="161" width="24" height="139"/>
+          </g>
+          <!-- temperature line: 23,23,22,19,16,14,13,14,17,19,21,22 C ; 0-30C over 260px -->
+          <polyline fill="none" stroke="#c8483c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"
+            points="82,101 119,101 156,109 193,135 230,161 267,179 304,187 341,179 378,153 415,135 452,118 489,109"/>
+          <g fill="#c8483c">
+            <circle cx="82" cy="101" r="5"/><circle cx="119" cy="101" r="5"/><circle cx="156" cy="109" r="5"/>
+            <circle cx="193" cy="135" r="5"/><circle cx="230" cy="161" r="5"/><circle cx="267" cy="179" r="5"/>
+            <circle cx="304" cy="187" r="5"/><circle cx="341" cy="179" r="5"/><circle cx="378" cy="153" r="5"/>
+            <circle cx="415" cy="135" r="5"/><circle cx="452" cy="118" r="5"/><circle cx="489" cy="109" r="5"/>
+          </g>
+          <!-- month labels -->
+          <g font-family="Source Sans 3, sans-serif" font-size="15" fill="#6b6560" text-anchor="middle">
+            <text x="82" y="322">J</text><text x="119" y="322">F</text><text x="156" y="322">M</text>
+            <text x="193" y="322">A</text><text x="230" y="322">M</text><text x="267" y="322">J</text>
+            <text x="304" y="322">J</text><text x="341" y="322">A</text><text x="378" y="322">S</text>
+            <text x="415" y="322">O</text><text x="452" y="322">N</text><text x="489" y="322">D</text>
+          </g>
+          <text x="30" y="175" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" fill="#c8483c" transform="rotate(-90 30 175)">the line</text>
+          <text x="542" y="175" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" fill="#3a6fbf" transform="rotate(90 542 175)">the bars</text>
+          <text x="280" y="356" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="15" fill="#8a8378">Approximate long term averages</text>
+        </svg>
+      </div>
+      <div>
+        <div class="qnum">Question 15</div>
+        <h2 class="q">On a climate graph, what does the line show, and what do the bars show?</h2>
+        <p class="prompt">And a bonus: this graph belongs to which zone?</p>
+        <button class="reveal-btn" onclick="reveal(this)">Everyone answered? Reveal</button>
+        <div class="answer">
+          <div class="ans-box">
+            <div class="ans-label">Answer</div>
+            <div class="ans-text">The line shows temperature. The bars show rainfall.</div>
+          </div>
+          <p class="because">Bonus: the line dips in the middle of the year and rain falls all year round, so this is a <strong>southern temperate</strong> place. It is Sydney.</p>
+        </div>
+        <div class="t-note">If they say the line is rain, point at the shape: rain does not slide smoothly from summer to winter and back, temperature does.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= END ================= -->
+<div class="card-wrap" data-tint="purple">
+  <div class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tropical%20Cyclone%20Darien%20in%20the%20Indian%20Ocean%20(MODIS).jpg?width=2048"
+         referrerpolicy="no-referrer" onerror="imgFail(this)"
+         data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Earth%20seen%20from%20Apollo%2017.jpg?width=2048"
+         alt="A tropical cyclone seen from a satellite">
+    <div class="veil"></div>
+    <div class="hero-inner">
+      <h2>That is Week 1</h2>
+      <p>Weather is the day. Climate is the pattern. The angle of the sunlight builds the five zones, and the four special lines mark where each one begins.</p>
+      <p>Which question would you like to go back to?</p>
+    </div>
+    <span class="hero-cred">Photo: NASA MODIS, via Wikimedia Commons</span>
+  </div>
+</div>
+
+</main>
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="go(cur-1)">Previous</button>
+  <button class="nav-btn" id="nextBtn" onclick="go(cur+1)">Next</button>
+</div>
+
+<script>
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card-wrap'));
+  var cur = 0;
+
+  /* progress dots, one per question (cards 1..15) */
+  var dotWrap = document.getElementById('dots');
+  for (var i = 1; i <= 15; i++){
+    (function(n){
+      var d = document.createElement('button');
+      d.className = 'dot';
+      d.textContent = n;
+      d.onclick = function(){ go(n); };
+      dotWrap.appendChild(d);
+    })(i);
+  }
+  var dots = Array.prototype.slice.call(dotWrap.children);
+
+  function go(n){
+    if (n < 0 || n >= cards.length) return;
+    cards[cur].classList.remove('on');
+    cur = n;
+    cards[cur].classList.add('on');
+    document.body.dataset.tint = cards[cur].dataset.tint || 'blue';
+    paint();
+    window.scrollTo(0,0);
+  }
+
+  function paint(){
+    dots.forEach(function(d, idx){
+      var qn = idx + 1;
+      d.className = 'dot' + (qn === cur ? ' here' : (qn < cur ? ' done' : ''));
+    });
+    var c = document.getElementById('counter');
+    if (cur === 0) c.textContent = 'Ready';
+    else if (cur === cards.length - 1) c.textContent = 'Finished';
+    else c.textContent = 'Question ' + cur + ' of 15';
+    document.getElementById('prevBtn').disabled = (cur === 0);
+    document.getElementById('nextBtn').disabled = (cur === cards.length - 1);
+  }
+
+  function reveal(btn){
+    btn.classList.add('gone');
+    var a = btn.parentNode.querySelector('.answer');
+    if (a) a.classList.add('open');
+  }
+
+  function resetAll(){
+    document.querySelectorAll('.answer').forEach(function(a){ a.classList.remove('open'); });
+    document.querySelectorAll('.reveal-btn').forEach(function(b){ b.classList.remove('gone'); });
+    go(0);
+  }
+
+  document.addEventListener('keydown', function(e){
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight') { go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { go(cur - 1); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      var b = cards[cur].querySelector('.reveal-btn:not(.gone)');
+      if (b) { e.preventDefault(); reveal(b); }
+    }
+    else if (e.key === 't' || e.key === 'T') { document.body.classList.toggle('teacher'); }
+  });
+
+  go(0);
+</script>
+</body>
+</html>

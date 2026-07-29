@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Lesson 5-6 &middot; What Lies Beyond Our Solar System? &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --header-h: 118px;
+    --sidebar-w: 260px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- compact header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+
+  /* ---------- phase nav ---------- */
+  .phase-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .sidebar-toggle{
+    background:none;border:none;font-size:1.3rem;cursor:pointer;
+    color:var(--ink);padding:4px 12px 4px 4px;line-height:1;
+  }
+  .phase-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);
+    background:none;border:none;cursor:pointer;
+    padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .phase-btn:hover{color:var(--ink);}
+  .phase-btn.active{color:var(--ink);}
+  .phase-btn[data-phase="learning"].active{border-color:var(--red);}
+  .phase-btn[data-phase="hook"].active{border-color:var(--amber);}
+  .phase-btn[data-phase="meet"].active{border-color:var(--blue);}
+  .phase-btn[data-phase="task"].active{border-color:var(--teal);}
+  .phase-btn[data-phase="stations"].active{border-color:var(--green);}
+  .phase-btn[data-phase="mystery"].active{border-color:var(--orange);}
+  .phase-btn[data-phase="plenary"].active{border-color:var(--purple);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--charcoal);color:#cfd3dc;
+    padding:calc(var(--header-h) + 14px) 0 30px 0;
+    overflow-y:auto;z-index:200;
+    transition:width .25s ease;
+  }
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;overflow:hidden;}
+  .sidebar .sec-title{
+    font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#8b93a5;padding:16px 18px 6px 18px;
+  }
+  .sidebar button.side-item{
+    display:block;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;
+    color:#cfd3dc;font-family:'Source Sans 3',sans-serif;font-size:0.95rem;
+    padding:7px 18px;border-left:4px solid transparent;
+  }
+  .sidebar button.side-item:hover{background:var(--charcoal-2);color:#fff;}
+  .sidebar button.side-item.current{
+    background:var(--charcoal-2);color:#fff;border-left-color:var(--teal);
+  }
+
+  /* ---------- main / slides ---------- */
+  main{
+    margin-left:var(--sidebar-w);
+    padding:32px 60px 40px;
+    transition:margin-left .25s ease;
+  }
+  body.sidebar-collapsed main{margin-left:0;}
+  .slide{display:none;max-width:960px;margin:0 auto;}
+  .slide.mid{max-width:1160px;}
+  .slide.wide{max-width:1420px;}
+  .moon-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+  @media (max-width:1100px){.moon-cols{grid-template-columns:1fr;}}
+  .slide.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:36px 44px;
+  }
+  .card h2{font-size:2rem;margin-bottom:14px;}
+  .card h3{font-size:1.4rem;margin:18px 0 8px 0;}
+  .card p, .card li{font-size:1.35rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:8px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  /* LISC */
+  .lisc-card{border-top:6px solid var(--red);}
+  .lisc-card h2{margin-bottom:16px;}
+  .lisc-card h3{color:var(--ink);margin-top:18px;}
+  .lisc-card p, .lisc-card li{font-size:1.4rem;}
+  .lisc-card ul{list-style:none;margin-left:0;}
+  .lisc-card ul li{padding-left:34px;position:relative;margin-bottom:8px;}
+  .lisc-card ul li::before{
+    content:'\2713';position:absolute;left:0;top:0;
+    color:var(--teal);font-weight:700;
+  }
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:18px 24px;margin:18px 0;
+    font-size:1.3rem;
+  }
+  .callout .co-title{font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+
+  /* big idea */
+  .big-idea{
+    background:linear-gradient(135deg,#fdf3e0 0%,#fbe9d9 100%);
+    text-align:center;padding:40px 44px;border-radius:14px;margin-top:18px;
+  }
+  .big-idea p{font-size:1.6rem;}
+  .big-idea .headline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2.1rem;margin-bottom:14px;}
+
+  /* photo frames */
+  .photo-frame{
+    border-radius:14px;overflow:hidden;background:#1e1f24;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .photo-frame img{width:100%;max-height:470px;object-fit:contain;display:block;transition:filter .6s ease;}
+  .photo-frame.short img{max-height:380px;}
+  .photo-frame.tiny img{max-height:300px;}
+  .photo-credit{font-size:0.95rem;color:var(--muted);margin-top:6px;}
+  .wonder-fact{font-size:1.35rem;margin-top:14px;}
+  .img-fallback{
+    width:100%;min-height:300px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;
+    background:radial-gradient(circle at 30% 30%, #2e3140 0%, #1e1f24 70%);
+    color:#e8e4d8;text-align:center;padding:30px;
+  }
+  .img-fallback .fb-big{font-family:'Fredoka',sans-serif;font-size:1.6rem;font-weight:600;}
+  .img-fallback .fb-sub{font-size:1.05rem;color:#a9adbb;}
+
+  /* reveal buttons */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:10px 26px;color:#fff;background:var(--teal);
+    margin:6px 8px 6px 0;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.blue{background:var(--blue);}
+  .reveal-btn.orange{background:var(--orange);}
+  .reveal-btn.purple{background:var(--purple);}
+  .reveal-content{display:none;margin-top:10px;}
+  .reveal-content.open{display:block;animation:fadeIn .25s ease;}
+  .reset-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.95rem;
+    border:2px solid var(--line);border-radius:999px;cursor:pointer;
+    padding:8px 20px;color:var(--muted);background:#fff;margin:6px 0;
+  }
+  .reset-btn:hover{border-color:var(--muted);color:var(--ink);}
+
+  /* vote chips (blur reveal + mystery) */
+  .vote-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px 0;}
+  .vote-chip{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.15rem;
+    padding:9px 22px;border-radius:999px;cursor:pointer;
+    background:#fff;border:2.5px solid var(--line);color:var(--ink);
+    box-shadow:0 2px 6px rgba(43,47,56,0.08);
+  }
+  .vote-chip:hover:not(:disabled){border-color:var(--blue);}
+  .vote-chip.chosen{border-color:var(--ink);background:#f1efe8;}
+  .vote-chip.correct{border-color:var(--green);background:var(--green-soft);color:#33702f;}
+  .vote-chip.wrong{border-color:var(--amber);background:var(--amber-soft);color:#a86a0c;}
+  .vote-chip:disabled{cursor:default;opacity:0.85;}
+  .vote-status{font-size:1.15rem;color:var(--muted);margin:6px 0 10px 0;min-height:1.6em;}
+  .outcome{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.3rem;
+    padding:8px 18px;border-radius:12px;display:inline-block;margin-bottom:8px;}
+  .outcome.right{background:var(--green-soft);color:#33702f;}
+  .outcome.missed{background:var(--amber-soft);color:#a86a0c;}
+  .stranger-fact{font-size:1.3rem;}
+  .stranger-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.6rem;margin-bottom:4px;}
+
+  /* estimate slider */
+  .est-box{background:var(--blue-soft);border-radius:14px;padding:18px 24px;margin-top:14px;}
+  .est-box p{font-size:1.25rem;}
+  .est-box input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 4px 0;cursor:pointer;}
+  .est-val{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.7rem;color:#2c5aa8;}
+
+  /* class poll */
+  .poll-row{display:flex;align-items:center;gap:16px;margin-bottom:14px;}
+  .poll-btn{
+    flex:0 0 170px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.2rem;
+    padding:10px 16px;border-radius:12px;border:none;cursor:pointer;color:#fff;
+  }
+  .poll-btn:hover{filter:brightness(1.08);}
+  .poll-track{flex:1;background:#f1efe8;border-radius:999px;height:34px;overflow:hidden;}
+  .poll-fill{height:100%;border-radius:999px;width:0%;transition:width .35s ease;}
+  .poll-count{flex:0 0 44px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.35rem;text-align:right;}
+
+  /* field guide entry skeleton */
+  .fg-entry{border:2px solid var(--line);border-radius:14px;padding:22px 28px;margin-top:14px;background:#fffdf8;}
+  .fg-row{display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1.5px dashed var(--line);}
+  .fg-row:last-child{border-bottom:none;}
+  .fg-label{flex:0 0 150px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.2rem;color:#0e6e61;}
+  .fg-val{flex:1;font-size:1.3rem;}
+  .fg-val.hint{color:var(--muted);font-style:italic;font-size:1.15rem;}
+
+  /* sticky notes */
+  .sticky-row{display:flex;gap:26px;flex-wrap:wrap;margin:20px 0 8px;}
+  .sticky{
+    flex:1;min-width:260px;padding:24px 26px;font-size:1.3rem;
+    box-shadow:4px 6px 14px rgba(43,47,56,0.16);
+  }
+  .sticky h3{margin-top:0;font-size:1.5rem;}
+  .sticky.know{background:#fdf0a8;transform:rotate(-1.6deg);}
+  .sticky.wonder{background:#fbd7e4;transform:rotate(1.4deg);}
+
+  /* puzzles grid */
+  .puzzle-grid{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;}
+  .puzzle-card{
+    flex:1 1 380px;min-width:340px;border-radius:14px;padding:20px 24px;background:#fffdf8;
+    border:2px solid var(--line);
+  }
+  .puzzle-card .pz-obj{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;
+    display:inline-block;padding:3px 16px;border-radius:999px;margin-bottom:10px;color:#fff;}
+  .puzzle-card p{font-size:1.25rem;}
+  .pz-obj.star{background:var(--amber);}
+  .pz-obj.nebula{background:#c964a8;}
+  .pz-obj.galaxy{background:var(--blue);}
+  .pz-obj.blackhole{background:var(--charcoal-2);}
+  .pz-obj.exoplanet{background:var(--green);}
+
+  /* mystery layout */
+  .m-layout{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;}
+  .m-left{flex:1.1;min-width:420px;}
+  .m-right{flex:1;min-width:380px;}
+  .m-desc{background:var(--orange-soft);border-radius:14px;padding:20px 26px;font-size:1.35rem;}
+  .m-desc .md-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;
+    letter-spacing:1px;text-transform:uppercase;color:#a8500f;margin-bottom:6px;}
+  .m-hint{display:none;background:#f6f4ef;border-left:5px solid var(--amber);border-radius:10px;
+    padding:10px 18px;margin-top:10px;font-size:1.2rem;}
+  .m-hint.open{display:block;animation:fadeIn .25s ease;}
+  .m-placeholder{
+    border:3px dashed #d8d2c2;border-radius:14px;min-height:220px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#a89f8d;font-size:1.2rem;font-style:italic;padding:26px;
+  }
+  .m-typeans{background:var(--green-soft);border-radius:14px;padding:16px 22px;margin-bottom:12px;}
+  .m-typeans p{font-size:1.25rem;}
+
+  /* true or false */
+  .tf-item{border:2px solid var(--line);border-radius:12px;padding:14px 20px;margin-bottom:12px;}
+  .tf-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .tf-top p{flex:1;min-width:300px;font-size:1.3rem;margin:0;}
+  .tf-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:2.5px solid var(--line);background:#fff;border-radius:999px;
+    padding:7px 22px;cursor:pointer;
+  }
+  .tf-btn:hover:not(:disabled){border-color:var(--purple);}
+  .tf-btn.chosen{border-color:var(--ink);background:#f1efe8;}
+  .tf-btn:disabled{cursor:default;opacity:0.85;}
+  .tf-exp{display:none;margin-top:10px;border-radius:10px;padding:10px 18px;font-size:1.15rem;}
+  .tf-exp.open{display:block;animation:fadeIn .25s ease;}
+  .tf-exp.right{background:var(--green-soft);}
+  .tf-exp.missed{background:var(--amber-soft);}
+  .tf-exp .tf-verdict{font-family:'Fredoka',sans-serif;font-weight:600;}
+
+  /* word wall */
+  .ww-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0;}
+  .ww-bar input{
+    flex:1;min-width:240px;font-family:'Fredoka',sans-serif;font-size:1.3rem;
+    padding:12px 20px;border-radius:999px;border:2px solid var(--line);outline:none;background:#fff;
+  }
+  .ww-bar input:focus{border-color:var(--blue);}
+  .ww-clear{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.95rem;text-decoration:underline;}
+  .ww-wall{
+    min-height:190px;background:#f6f4ef;border-radius:14px;padding:20px;
+    display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start;
+  }
+  .ww-empty{color:#a89f8d;font-size:1.2rem;font-style:italic;align-self:center;margin:0 auto;}
+  .ww-chip{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.35rem;
+    padding:10px 24px;border-radius:999px;background:var(--purple-soft);
+    border:2.5px solid var(--purple);color:#5f3690;
+    box-shadow:0 3px 8px rgba(43,47,56,0.08);
+    animation:fadeIn .25s ease;user-select:none;
+  }
+
+  /* hidden teacher layer */
+  .t-note{
+    display:none;position:relative;margin-top:18px;
+    background:#f6e8c8;border:1.5px solid #dcc48a;border-radius:12px;
+    padding:14px 20px 14px 54px;font-size:1.05rem;color:#5b4a22;line-height:1.5;
+  }
+  .t-note::before{
+    content:'T';position:absolute;left:14px;top:13px;
+    width:27px;height:27px;border-radius:50%;
+    background:#b98a2e;color:#fff;text-align:center;line-height:27px;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1rem;
+  }
+  body.teacher .t-note{display:block;}
+
+  /* phase tints and corner icons */
+  body{transition:background-color .35s ease;}
+  body[data-phase="hook"]{background:#fbf4e6;}
+  body[data-phase="meet"]{background:#f3f6fb;}
+  body[data-phase="task"]{background:#eff7f5;}
+  body[data-phase="stations"]{background:#f2f7f0;}
+  body[data-phase="mystery"]{background:#fbf2e9;}
+  body[data-phase="plenary"]{background:#f6f2fa;}
+  .card{position:relative;}
+  body[data-phase="hook"] .card{border-top:6px solid var(--amber);}
+  body[data-phase="meet"] .card{border-top:6px solid var(--blue);}
+  body[data-phase="task"] .card{border-top:6px solid var(--teal);}
+  body[data-phase="stations"] .card{border-top:6px solid var(--green);}
+  body[data-phase="mystery"] .card{border-top:6px solid var(--orange);}
+  body[data-phase="plenary"] .card{border-top:6px solid var(--purple);}
+  .corner-ic{position:absolute;top:24px;right:28px;width:66px;height:66px;pointer-events:none;}
+  @media (max-width:900px){.corner-ic{display:none;}}
+
+  /* slide nav */
+  .slide-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:16px;
+    padding:14px 32px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;
+  }
+  .nav-btn:hover:not(:disabled){background:#3c3d47;}
+  .nav-btn:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{font-size:1rem;color:var(--muted);}
+
+  @media (max-width: 900px){
+    main{padding:20px 18px 30px;}
+    .card{padding:24px 22px;}
+    :root{--sidebar-w:230px;}
+    .m-left,.m-right{min-width:280px;}
+  }
+</style>
+<script>
+/* ---------- image fallback (defined in head so it exists before any img can fail) ---------- */
+function imgFallback(img){
+  if(img.dataset.altSrc){ img.src = img.dataset.altSrc; img.dataset.altSrc = ''; return; }
+  const name = img.dataset.fb || 'Image';
+  const frame = img.closest('.photo-frame');
+  if(!frame){ img.style.display = 'none'; return; }
+  frame.innerHTML = '<div class="img-fallback"><div class="fb-big">' + name + '</div>' +
+    '<div class="fb-sub">The photograph could not load. The description still tells you everything you need.</div></div>';
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 2, Lesson 5-6</span> &middot; What Lies Beyond Our Solar System?</h1>
+</header>
+
+<nav class="phase-nav" id="phaseNav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  <button class="phase-btn active" data-phase="learning" onclick="goToPhase('Learning')">LISC</button>
+  <button class="phase-btn" data-phase="hook" onclick="goToPhase('Hook')">Hook</button>
+  <button class="phase-btn" data-phase="meet" onclick="goToPhase('Meet the Five')">Meet the Five</button>
+  <button class="phase-btn" data-phase="task" onclick="goToPhase('Your Task')">Your Task</button>
+  <button class="phase-btn" data-phase="stations" onclick="goToPhase('Stations')">Stations</button>
+  <button class="phase-btn" data-phase="mystery" onclick="goToPhase('Mystery Objects')">Mystery Objects</button>
+  <button class="phase-btn" data-phase="plenary" onclick="goToPhase('Plenary')">Plenary</button>
+</nav>
+
+<div class="sidebar" id="sidebar"></div>
+
+<main id="main">
+
+<!-- ============ SLIDE 0 : LISC ============ -->
+<div class="slide" id="slide-0">
+  <div class="card lisc-card">
+    <span class="tag red">Learning Intention &amp; Success Criteria</span>
+    <h2>What Lies Beyond Our Solar System?</h2>
+    <h3>Learning Intention</h3>
+    <p>We are learning to explore what lies beyond our solar system.</p>
+    <h3>Success Criteria</h3>
+    <ul>
+      <li>I can name the five kinds of objects we find beyond our solar system.</li>
+      <li>I can describe each one with a fact I chose myself.</li>
+      <li>I can take clear field guide notes I can actually use.</li>
+      <li>I can identify a mystery object from its description alone.</li>
+    </ul>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter">Card 1</span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 1 : HOOK ============ -->
+<div class="slide" id="slide-1">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><path d="M32 8 L37.5 24.5 L55 25 L41 35.5 L46 52 L32 42 L18 52 L23 35.5 L9 25 L26.5 24.5 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3" stroke-linejoin="round"/></svg>
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>You have already left the solar system</h2>
+    <p>Last lesson we zoomed out from this classroom, past the Moon, past the planets, out of the Milky Way, all the way to the edge of the observable Universe, and each of you wrote your own cosmic address.</p>
+    <p style="margin-top:10px;">Here is the thing nobody mentioned: between the lines of that address, space is not empty.</p>
+    <div class="big-idea">
+      <div class="headline">Today you meet five strangers.</div>
+      <p>Five kinds of objects live beyond our solar system. By the end of today, you will be able to identify every one of them from a description alone.</p>
+    </div>
+    <div class="t-note">Link back to the Voyager probes and the pulsar map from A Message to Space: Voyager 1 has already crossed into interstellar space, so "you have already left" is nearly literal for something human-made. Ask who can recite her cosmic address from memory. Fish for the misconception that space between the planets and stars is completely empty: it is nearly empty, but scattered through it are the five kinds of objects in today's lesson.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDES 2-6 : MEET THE FIVE (blur reveal) ============ -->
+<div class="slide mid" id="slide-2">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Stranger 2</h2>
+    <div class="photo-frame"><img id="b1-img" style="filter:blur(14px)" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Sun%20by%20the%20Atmospheric%20Imaging%20Assembly%20of%20NASA%27s%20Solar%20Dynamics%20Observatory%20-%2020100819.jpg?width=2048" referrerpolicy="no-referrer" alt="Mystery photograph" data-fb="Mystery photograph" onerror="imgFallback(this)"></div>
+    <div class="vote-row" data-key="b1" data-fn="blur"></div>
+    <p class="vote-status" id="b1-status">Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.</p>
+    <button class="reveal-btn blue" id="b1-reveal" onclick="blurReveal('b1')">Reveal the stranger</button>
+    <button class="reset-btn" onclick="blurReset('b1')">Reset</button>
+    <div class="reveal-content" id="b1-answer">
+      <span class="outcome" id="b1-outcome"></span>
+      <div class="stranger-name">The Sun, a star</div>
+      <p class="stranger-fact">This is our own star, photographed in ultraviolet light. Every star you have ever seen in the night sky is a sun, and many are far bigger than ours.</p>
+      <p class="photo-credit">Image: NASA/SDO (AIA), public domain, via Wikimedia Commons.</p>
+    </div>
+    <div class="t-note">Run the vote: pairs discuss, one representative clicks. The first click sharpens the blur once, a second click (changed minds welcome) sharpens it again, then the reveal needs a locked vote. Misconception to fish for: many students do not think of the Sun as a star at all. If votes scatter, ask what colour they expect a star to be and why this one fills the frame.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-3">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Stranger 1</h2>
+    <div class="photo-frame"><img id="b2-img" style="filter:blur(14px)" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars%20of%20Creation%20%28NIRCam%20Image%29.jpg?width=2048" referrerpolicy="no-referrer" alt="Mystery photograph" data-fb="Mystery photograph" onerror="imgFallback(this)"></div>
+    <div class="vote-row" data-key="b2" data-fn="blur"></div>
+    <p class="vote-status" id="b2-status">Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.</p>
+    <button class="reveal-btn blue" id="b2-reveal" onclick="blurReveal('b2')">Reveal the stranger</button>
+    <button class="reset-btn" onclick="blurReset('b2')">Reset</button>
+    <div class="reveal-content" id="b2-answer">
+      <span class="outcome" id="b2-outcome"></span>
+      <div class="stranger-name">The Pillars of Creation, a nebula</div>
+      <p class="stranger-fact">Clouds of gas and dust light-years tall, where new stars are being born right now. A nebula is both a nursery and a graveyard for stars.</p>
+      <p class="photo-credit">Image: NASA, ESA, CSA, STScI (James Webb Space Telescope), public domain, via Wikimedia Commons.</p>
+    </div>
+    <div class="t-note">Same routine: discuss, vote, sharpen, final vote, reveal. Misconception to fish for: students often call any colourful space picture a galaxy. Push on the difference: a galaxy is billions of stars, a nebula is the cloud stars are made from. The word nursery-and-graveyard comes back at the stations, so land it here.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-4">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Stranger 4</h2>
+    <div class="photo-frame"><img id="b3-img" style="filter:blur(14px)" src="https://commons.wikimedia.org/wiki/Special:FilePath/Messier51%20sRGB.jpg?width=2048" referrerpolicy="no-referrer" alt="Mystery photograph" data-fb="Mystery photograph" onerror="imgFallback(this)"></div>
+    <div class="vote-row" data-key="b3" data-fn="blur"></div>
+    <p class="vote-status" id="b3-status">Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.</p>
+    <button class="reveal-btn blue" id="b3-reveal" onclick="blurReveal('b3')">Reveal the stranger</button>
+    <button class="reset-btn" onclick="blurReset('b3')">Reset</button>
+    <div class="reveal-content" id="b3-answer">
+      <span class="outcome" id="b3-outcome"></span>
+      <div class="stranger-name">The Whirlpool Galaxy</div>
+      <p class="stranger-fact">Hundreds of billions of stars, held together by gravity, seen face-on. Our own Milky Way is a spiral like this one.</p>
+      <p class="photo-credit">Image: NASA/ESA Hubble Space Telescope, public domain, via Wikimedia Commons.</p>
+    </div>
+    <div class="t-note">Misconception to fish for: "it looks like one glowing object". Ask: if every dot of light in this picture were a sun like ours, how many would there be? The answer (hundreds of billions) sets up the galaxies station puzzle about billions of stars looking like a smudge.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-5">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Stranger 5</h2>
+    <div class="photo-frame short"><img id="b4-img" style="filter:blur(14px)" src="https://commons.wikimedia.org/wiki/Special:FilePath/Artist%20impression%20of%20the%20exoplanet%2051%20Pegasi%20b.jpg?width=2048" referrerpolicy="no-referrer" alt="Mystery photograph" data-fb="Mystery photograph" onerror="imgFallback(this)"></div>
+    <div class="vote-row" data-key="b4" data-fn="blur"></div>
+    <p class="vote-status" id="b4-status">Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.</p>
+    <button class="reveal-btn blue" id="b4-reveal" onclick="blurReveal('b4')">Reveal the stranger</button>
+    <button class="reset-btn" onclick="blurReset('b4')">Reset</button>
+    <div class="reveal-content" id="b4-answer">
+      <span class="outcome" id="b4-outcome"></span>
+      <div class="stranger-name">51 Pegasi b, an exoplanet</div>
+      <p class="stranger-fact">This one is a painting, not a photograph, and that is a clue about how hard exoplanets are to see. It shows the first planet ever found orbiting another Sun-like star.</p>
+      <p class="photo-credit">Artist's impression (artwork, not a photograph): ESO/M. Kornmesser, CC BY 4.0, via Wikimedia Commons.</p>
+    </div>
+    <div class="est-box" id="b4-extra" style="display:none;">
+      <p><strong>If we cannot photograph them, how many planets beyond our solar system do you think astronomers have found?</strong></p>
+      <input type="range" id="exoRange" min="0" max="10000" step="50" value="0" oninput="exoUpdate()">
+      <div class="est-val"><span id="exoVal">0</span> planets</div>
+      <p class="vote-status" id="exoStatus">Slide to your class estimate, then lock it in.</p>
+      <button class="reveal-btn" id="exoLockBtn" onclick="exoLock()">Lock in our estimate</button>
+      <button class="reveal-btn blue" id="exoRevealBtn" onclick="exoReveal()">Reveal the answer</button>
+      <div class="reveal-content" id="exoAnswer">
+        <p style="font-size:1.25rem;"><strong>More than 6,000 confirmed so far</strong>, according to NASA's count, and most were found without a single photograph: astronomers watch a star's light dim a tiny bit as a planet crosses in front of it.</p>
+      </div>
+    </div>
+    <div class="t-note">The blur makes the painted look hard to spot, which is the point. On reveal, make a show of the caption: this is the only stranger with no photograph. Then run the estimate slider: everyone commits to a number by hands or calling out before the representative locks one in. Most classes guess low hundreds; the real figure (6,000 plus) lands well after a low guess.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-6">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Stranger 3</h2>
+    <div class="photo-frame short"><img id="b5-img" style="filter:blur(14px)" src="https://commons.wikimedia.org/wiki/Special:FilePath/Black%20hole%20-%20Messier%2087%20crop%20max%20res.jpg?width=2048" referrerpolicy="no-referrer" alt="Mystery photograph" data-fb="Mystery photograph" onerror="imgFallback(this)"></div>
+    <div class="vote-row" data-key="b5" data-fn="blur"></div>
+    <p class="vote-status" id="b5-status">Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.</p>
+    <button class="reveal-btn blue" id="b5-reveal" onclick="blurReveal('b5')">Reveal the stranger</button>
+    <button class="reset-btn" onclick="blurReset('b5')">Reset</button>
+    <div class="reveal-content" id="b5-answer">
+      <span class="outcome" id="b5-outcome"></span>
+      <div class="stranger-name">M87*, a black hole</div>
+      <p class="stranger-fact">This is a real photograph of a black hole's shadow, 55 million light-years away. It took a telescope effectively the size of Earth to capture it.</p>
+      <p class="photo-credit">Image: EHT Collaboration, CC BY 4.0, via Wikimedia Commons.</p>
+    </div>
+    <div class="t-note">Misconception to fish for: "you cannot photograph a black hole". Half true, and worth unpicking: the glowing ring is hot gas around it, and the dark centre is the shadow of the hole itself. If a student says the blurred version looks like a doughnut or an eye, hold that thought for the black holes station.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7 : CLASS POLL ============ -->
+<div class="slide" id="slide-7">
+  <div class="card">
+    <span class="tag blue">Meet the Five &middot; Whole class</span>
+    <h2>Which would you visit?</h2>
+    <p>You can visit exactly one of the five. Which, and why? Be ready to defend your choice.</p>
+    <div style="margin-top:18px;">
+      <div class="poll-row">
+        <button class="poll-btn" style="background:var(--amber);" onclick="pollVote('star')">A star</button>
+        <div class="poll-track"><div class="poll-fill" id="pf-star" style="background:var(--amber);"></div></div>
+        <span class="poll-count" id="pc-star">0</span>
+      </div>
+      <div class="poll-row">
+        <button class="poll-btn" style="background:#c964a8;" onclick="pollVote('nebula')">A nebula</button>
+        <div class="poll-track"><div class="poll-fill" id="pf-nebula" style="background:#c964a8;"></div></div>
+        <span class="poll-count" id="pc-nebula">0</span>
+      </div>
+      <div class="poll-row">
+        <button class="poll-btn" style="background:var(--blue);" onclick="pollVote('galaxy')">A galaxy</button>
+        <div class="poll-track"><div class="poll-fill" id="pf-galaxy" style="background:var(--blue);"></div></div>
+        <span class="poll-count" id="pc-galaxy">0</span>
+      </div>
+      <div class="poll-row">
+        <button class="poll-btn" style="background:var(--green);" onclick="pollVote('exoplanet')">An exoplanet</button>
+        <div class="poll-track"><div class="poll-fill" id="pf-exoplanet" style="background:var(--green);"></div></div>
+        <span class="poll-count" id="pc-exoplanet">0</span>
+      </div>
+      <div class="poll-row">
+        <button class="poll-btn" style="background:var(--charcoal-2);" onclick="pollVote('blackhole')">A black hole</button>
+        <div class="poll-track"><div class="poll-fill" id="pf-blackhole" style="background:var(--charcoal-2);"></div></div>
+        <span class="poll-count" id="pc-blackhole">0</span>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="pollReset()">Reset the poll</button>
+    <div class="t-note">Hands up per object while a representative clicks the tally. The bars matter less than the reasons: listen for "because we could live there", "because it would be beautiful", "because nobody has been". These reasons seed the later lesson on living in space, so jot the best ones down.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8 : YOUR TASK ============ -->
+<div class="slide" id="slide-8">
+  <div class="card">
+    <svg class="corner-ic" viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="46" rx="4" fill="#e2f4f1" stroke="#199e8c" stroke-width="3"/><line x1="20" y1="22" x2="44" y2="22" stroke="#199e8c" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="31" x2="44" y2="31" stroke="#199e8c" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="40" x2="36" y2="40" stroke="#199e8c" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="tag teal">Your Task &middot; In your books</span>
+    <h2>A Field Guide to the Universe</h2>
+    <p>Explorers keep field guides: notes so clear that a stranger could identify a creature from them alone. Yours will cover the five objects beyond our solar system. One entry per object, set out like this:</p>
+    <div class="fg-entry">
+      <div class="fg-row"><div class="fg-label">Name</div><div class="fg-val hint">what the object is called</div></div>
+      <div class="fg-row"><div class="fg-label">Type</div><div class="fg-val hint">which of the five kinds it is</div></div>
+      <div class="fg-row"><div class="fg-label">What it is</div><div class="fg-val hint">2-3 sentences in your own words</div></div>
+      <div class="fg-row"><div class="fg-label">Best fact</div><div class="fg-val hint">one fact you chose because it amazed you</div></div>
+      <div class="fg-row"><div class="fg-label">Sketch</div><div class="fg-val hint">a quick drawing with labels</div></div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9 : MODEL ENTRY ============ -->
+<div class="slide wide" id="slide-9">
+  <div class="card">
+    <span class="tag teal">Your Task &middot; Model entry</span>
+    <h2>A model entry: the Moon</h2>
+    <p>Here is an entry for an object you already know well. Three rows are done; the best fact is still hidden.</p>
+    <div class="moon-cols">
+    <div class="fg-entry">
+      <div class="fg-row"><div class="fg-label">Name</div><div class="fg-val">The Moon</div></div>
+      <div class="fg-row"><div class="fg-label">Type</div><div class="fg-val">Moon (a natural satellite of Earth)</div></div>
+      <div class="fg-row"><div class="fg-label">What it is</div><div class="fg-val">A ball of grey rock about a quarter as wide as Earth. It orbits us about once a month, and it is the only other world people have ever stood on.</div></div>
+      <div class="fg-row"><div class="fg-label">Best fact</div><div class="fg-val hint">hidden until you have chosen yours</div></div>
+    </div>
+    <div>
+    <div class="callout teal" style="margin-top:14px;">
+      <div class="co-title">Before the reveal</div>
+      What fact would YOU pick for the Moon? Say it to your partner, then type one fact the class rates highly and lock it in.
+    </div>
+    <div class="ww-bar">
+      <input id="moonInput" type="text" placeholder="Our best Moon fact..." aria-label="Your best Moon fact">
+      <button class="reveal-btn" id="moonLockBtn" onclick="moonLock()">Lock it in</button>
+    </div>
+    <p class="vote-status" id="moonStatus"></p>
+    <button class="reveal-btn blue" id="moonRevealBtn" onclick="moonReveal()">Reveal the model's best fact</button>
+    <button class="reset-btn" onclick="moonReset()">Reset</button>
+    <div class="reveal-content" id="moonAnswer">
+      <div class="callout amber">
+        <div class="co-title">The model's choice</div>
+        The Moon is slowly drifting away from Earth, about 4 centimetres every year, roughly the speed your fingernails grow.
+      </div>
+      <p style="font-size:1.25rem;">Yours might be better. The test of a best fact: did it make your partner say <em>really?</em></p>
+    </div>
+    </div>
+    </div>
+    <div class="t-note">The point of this card is the "really?" test, not the Moon. A best fact is not the first fact you read; it is the one that made someone react. When their typed fact appears next to the model's, ask which would win the reaction test and why. That standard carries into every station entry they write today.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10 : FINISH LINE ============ -->
+<div class="slide" id="slide-10">
+  <div class="card">
+    <span class="tag teal">Your Task &middot; The finish line</span>
+    <h2>Why your notes matter</h2>
+    <p>At the end of this double lesson, the mystery objects arrive. I will describe real objects, but I will never say their names. Your field guide is the only thing that can save you.</p>
+    <div class="sticky-row">
+      <div class="sticky know">
+        <h3>The deal</h3>
+        Notes clear enough to identify a mystery object are notes worth keeping. Write every entry as if you will need it, because you will.
+      </div>
+      <div class="sticky wonder">
+        <h3>Fast finishers</h3>
+        Finished a station early? Try the big questions in your field guide: What would this look like up close? How do we even know it exists?
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 11 : STATIONS BRIEFING ============ -->
+<div class="slide" id="slide-11">
+  <div class="card">
+    <span class="tag green">Stations &middot; In groups</span>
+    <h2>Five stations, five strangers</h2>
+    <p>Around the room are five stations, one per object. Each station has a picture and a short text, and every text answers a puzzle.</p>
+    <ul>
+      <li>Read the puzzle first, then read to find the answer.</li>
+      <li>Add a field guide entry for the station's object before you move.</li>
+      <li>Rotate on the signal. Bring your field guide with you.</li>
+    </ul>
+    <div class="callout green">
+      <div class="co-title">Remember</div>
+      A best fact is one that would make your partner say <em>really?</em> Copying the first sentence you see does not count.
+    </div>
+    <div class="t-note">Rotation logistics: five groups, clockwise on the signal; roughly eight minutes per station works well, with a two-minute warning to finish the entry. Keep the puzzles slide (next card) projected during the rotation. Station cards are the separate printable file. Circulate and spot-check the Best fact rows against the "really?" test.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 12 : THE FIVE PUZZLES ============ -->
+<div class="slide wide" id="slide-12">
+  <div class="card">
+    <span class="tag green">Stations &middot; Keep this up while you work</span>
+    <h2>The five puzzles</h2>
+    <div class="puzzle-grid">
+      <div class="puzzle-card">
+        <span class="pz-obj star">Stars</span>
+        <p>Our Sun is a star, so why won't it last forever, and what happens when a star dies?</p>
+      </div>
+      <div class="puzzle-card">
+        <span class="pz-obj nebula">Nebulae</span>
+        <p>Why is a nebula called both a nursery and a graveyard for stars?</p>
+      </div>
+      <div class="puzzle-card">
+        <span class="pz-obj galaxy">Galaxies</span>
+        <p>How can billions of stars look like a faint smudge of light?</p>
+      </div>
+      <div class="puzzle-card">
+        <span class="pz-obj blackhole">Black holes</span>
+        <p>If not even light can escape one, how do we know they are there at all?</p>
+      </div>
+      <div class="puzzle-card">
+        <span class="pz-obj exoplanet">Exoplanets</span>
+        <p>They are far too distant to photograph, so how have we found more than 6,000 of them?</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 13 : MYSTERY INTRO ============ -->
+<div class="slide" id="slide-13">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Field guides out</h2>
+    <p>I describe. You identify. Five real objects are coming, and I will never say their names.</p>
+    <ul>
+      <li>First, work out which <strong>type</strong> of object it is: star, nebula, galaxy, exoplanet or black hole.</li>
+      <li>Then, if your notes are sharp enough, name the <strong>actual object</strong>.</li>
+      <li>Stuck? There are hints, but a detective uses them one at a time.</li>
+    </ul>
+    <div class="callout orange">
+      <div class="co-title">The rule</div>
+      No reveal until the class has locked in a vote. Guessing is free; not committing costs you the game.
+    </div>
+    <div class="t-note">Read each description aloud with full drama before anyone reads the screen, then let them re-read it. Make the class commit every time: hands up per type, then the representative locks the chip. Books open is the point, this is the payoff for good notes, so praise anyone visibly using her field guide.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDES 14-18 : MYSTERIES ============ -->
+<div class="slide wide" id="slide-14">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Mystery 1</h2>
+    <div class="m-layout">
+      <div class="m-left">
+        <div class="m-desc">
+          <div class="md-title">The description</div>
+          I am a glowing cloud of gas and dust about 1,344 light-years away. Inside me, brand-new stars are switching on. From your garden, I look like a faint smudge in the sword of a famous constellation.
+        </div>
+        <button class="reveal-btn orange" id="m1-hintbtn" onclick="mystHint('m1',this)">Hint</button>
+        <div class="m-hint" id="m1-hint1">I am not made of stars. I make stars.</div>
+        <div class="m-hint" id="m1-hint2">Look below Orion's belt.</div>
+        <div class="vote-row" data-key="m1" data-fn="myst"></div>
+        <p class="vote-status" id="m1-status">Vote for the type, then reveal.</p>
+        <button class="reveal-btn blue" onclick="mystType('m1')">Reveal the type</button>
+        <button class="reset-btn" onclick="mystReset('m1')">Reset</button>
+      </div>
+      <div class="m-right">
+        <div class="m-placeholder" id="m1-ph">The answers appear here, but only after the class commits.</div>
+        <div class="reveal-content" id="m1-typeans">
+          <div class="m-typeans">
+            <span class="outcome" id="m1-typeout"></span>
+            <p>Now the harder question: WHICH nebula? Check your field guide, then reveal.</p>
+          </div>
+          <button class="reveal-btn orange" id="m1-objbtn" onclick="mystObj('m1')">Reveal the object</button>
+        </div>
+        <div class="reveal-content" id="m1-objans">
+          <div class="stranger-name">The Orion Nebula</div>
+          <div class="photo-frame tiny"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion%20Nebula%20-%20Hubble%202006%20mosaic%2018000.jpg?width=2048" referrerpolicy="no-referrer" alt="The Orion Nebula photographed by the Hubble Space Telescope" data-fb="The Orion Nebula" onerror="imgFallback(this)"></div>
+          <p style="font-size:1.2rem;">The nearest massive star-making region to Earth, and you can spot it tonight with your bare eyes.</p>
+          <p class="photo-credit">Image: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, public domain, via Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">Read it aloud first, dramatically. Commit before reveal: hands up for each of the five types, then lock the chip. If they need hint two, that is fine, that is what a hint ladder is for. After the object reveal, ask who wrote something in her nebula entry that clinched it.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide wide" id="slide-15">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Mystery 2</h2>
+    <div class="m-layout">
+      <div class="m-left">
+        <div class="m-desc">
+          <div class="md-title">The description</div>
+          I am the most distant thing your bare eyes can see, about 2.5 million light-years away. I am a spiral of perhaps a trillion stars, and I am heading slowly your way.
+        </div>
+        <button class="reveal-btn orange" id="m2-hintbtn" onclick="mystHint('m2',this)">Hint</button>
+        <div class="m-hint" id="m2-hint1">You would need thousands of years just to count my stars.</div>
+        <div class="m-hint" id="m2-hint2">I am the Milky Way's big neighbour.</div>
+        <div class="vote-row" data-key="m2" data-fn="myst"></div>
+        <p class="vote-status" id="m2-status">Vote for the type, then reveal.</p>
+        <button class="reveal-btn blue" onclick="mystType('m2')">Reveal the type</button>
+        <button class="reset-btn" onclick="mystReset('m2')">Reset</button>
+      </div>
+      <div class="m-right">
+        <div class="m-placeholder" id="m2-ph">The answers appear here, but only after the class commits.</div>
+        <div class="reveal-content" id="m2-typeans">
+          <div class="m-typeans">
+            <span class="outcome" id="m2-typeout"></span>
+            <p>Now the harder question: WHICH galaxy? Check your field guide, then reveal.</p>
+          </div>
+          <button class="reveal-btn orange" id="m2-objbtn" onclick="mystObj('m2')">Reveal the object</button>
+        </div>
+        <div class="reveal-content" id="m2-objans">
+          <div class="stranger-name">The Andromeda Galaxy</div>
+          <div class="photo-frame tiny"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andromeda%20Galaxy%20%28with%20h-alpha%29.jpg?width=2048" referrerpolicy="no-referrer" alt="The Andromeda Galaxy" data-fb="The Andromeda Galaxy" onerror="imgFallback(this)"></div>
+          <p style="font-size:1.2rem;">In about 4.5 billion years, Andromeda and the Milky Way will begin to merge into one giant galaxy.</p>
+          <p class="photo-credit">Image: Adam Evans, CC BY 2.0, via Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">"Heading slowly our way" usually triggers a gasp or a worry; reassure with scale: the merge is billions of years off, and even then stars almost never collide because the gaps are so vast. Commit before reveal, as always.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide wide" id="slide-16">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Mystery 3</h2>
+    <div class="m-layout">
+      <div class="m-left">
+        <div class="m-desc">
+          <div class="md-title">The description</div>
+          I sit at the very centre of your own galaxy. I weigh about as much as 4 million Suns, and I swallow light itself. In 2022, astronomers finally photographed me as a glowing ring.
+        </div>
+        <button class="reveal-btn orange" id="m3-hintbtn" onclick="mystHint('m3',this)">Hint</button>
+        <div class="m-hint" id="m3-hint1">You cannot see me, only my edge.</div>
+        <div class="m-hint" id="m3-hint2">Every star in the Milky Way orbits around me.</div>
+        <div class="vote-row" data-key="m3" data-fn="myst"></div>
+        <p class="vote-status" id="m3-status">Vote for the type, then reveal.</p>
+        <button class="reveal-btn blue" onclick="mystType('m3')">Reveal the type</button>
+        <button class="reset-btn" onclick="mystReset('m3')">Reset</button>
+      </div>
+      <div class="m-right">
+        <div class="m-placeholder" id="m3-ph">The answers appear here, but only after the class commits.</div>
+        <div class="reveal-content" id="m3-typeans">
+          <div class="m-typeans">
+            <span class="outcome" id="m3-typeout"></span>
+            <p>Now the harder question: WHICH black hole? Check your field guide, then reveal.</p>
+          </div>
+          <button class="reveal-btn orange" id="m3-objbtn" onclick="mystObj('m3')">Reveal the object</button>
+        </div>
+        <div class="reveal-content" id="m3-objans">
+          <div class="stranger-name">Sagittarius A*</div>
+          <div class="photo-frame tiny"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/EHT%20Saggitarius%20A%20black%20hole.tif?width=2048" referrerpolicy="no-referrer" alt="The black hole Sagittarius A star photographed as a glowing ring" data-fb="Sagittarius A*" onerror="imgFallback(this)"></div>
+          <p style="font-size:1.2rem;">The glowing ring is white-hot gas; the dark centre is the shadow of the black hole itself, at the heart of our Milky Way.</p>
+          <p class="photo-credit">Image: EHT Collaboration, CC BY 4.0, via Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">Watch for the trap: students who remember M87* from the blur game may shout its name. Same type, wrong object; this one is OUR black hole, at the Milky Way's centre. If the vote splits between star and black hole, ask which of the five swallows light.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide wide" id="slide-17">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Mystery 4</h2>
+    <div class="m-layout">
+      <div class="m-left">
+        <div class="m-desc">
+          <div class="md-title">The description</div>
+          We are seven rocky worlds, all close in size to Earth, circling one small, cool red star about 40 light-years away. Astronomers announced our discovery in 2017.
+        </div>
+        <button class="reveal-btn orange" id="m4-hintbtn" onclick="mystHint('m4',this)">Hint</button>
+        <div class="m-hint" id="m4-hint1">We are not one object but a family.</div>
+        <div class="m-hint" id="m4-hint2">None of us has ever been photographed.</div>
+        <div class="vote-row" data-key="m4" data-fn="myst"></div>
+        <p class="vote-status" id="m4-status">Vote for the type, then reveal.</p>
+        <button class="reveal-btn blue" onclick="mystType('m4')">Reveal the type</button>
+        <button class="reset-btn" onclick="mystReset('m4')">Reset</button>
+      </div>
+      <div class="m-right">
+        <div class="m-placeholder" id="m4-ph">The answers appear here, but only after the class commits.</div>
+        <div class="reveal-content" id="m4-typeans">
+          <div class="m-typeans">
+            <span class="outcome" id="m4-typeout"></span>
+            <p>Now the harder question: WHICH exoplanets? Check your field guide, then reveal.</p>
+          </div>
+          <button class="reveal-btn orange" id="m4-objbtn" onclick="mystObj('m4')">Reveal the object</button>
+        </div>
+        <div class="reveal-content" id="m4-objans">
+          <div class="stranger-name">The TRAPPIST-1 planets</div>
+          <div class="photo-frame tiny"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/PIA21422%20-%20TRAPPIST-1%20Planet%20Lineup%2C%20Figure%201.jpg?width=2048" data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/TRAPPIST-1e%20Artist%27s%20Impression.png?width=2048" referrerpolicy="no-referrer" alt="Artist's impression of the seven TRAPPIST-1 planets lined up beside their star" data-fb="The TRAPPIST-1 planets" onerror="imgFallback(this)"></div>
+          <p style="font-size:1.2rem;">Three of the seven sit in the zone where liquid water could exist. This picture is an artist's impression: no photograph of these worlds exists.</p>
+          <p class="photo-credit">Artist's impression (artwork, not a photograph): NASA/JPL-Caltech, public domain, via Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">The "we" in the description is the giveaway students often miss on the first listen; read it again with heavy emphasis if the room stalls. On reveal, connect to the estimate slider from earlier: these seven are among the 6,000 plus, all found from dips in one small star's light.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide wide" id="slide-18">
+  <div class="card">
+    <span class="tag orange">Mystery Objects &middot; Whole class</span>
+    <h2>Mystery 5</h2>
+    <div class="m-layout">
+      <div class="m-left">
+        <div class="m-desc">
+          <div class="md-title">The description</div>
+          I am a red supergiant in the shoulder of a famous constellation, hundreds of light-years away. I am so swollen that, dropped into your solar system, I would reach past Mars. Sometime in the next 100,000 years, I am expected to explode as a supernova.
+        </div>
+        <button class="reveal-btn orange" id="m5-hintbtn" onclick="mystHint('m5',this)">Hint</button>
+        <div class="m-hint" id="m5-hint1">I am dying, spectacularly slowly.</div>
+        <div class="m-hint" id="m5-hint2">When I go, I may briefly outshine the Moon.</div>
+        <div class="vote-row" data-key="m5" data-fn="myst"></div>
+        <p class="vote-status" id="m5-status">Vote for the type, then reveal.</p>
+        <button class="reveal-btn blue" onclick="mystType('m5')">Reveal the type</button>
+        <button class="reset-btn" onclick="mystReset('m5')">Reset</button>
+      </div>
+      <div class="m-right">
+        <div class="m-placeholder" id="m5-ph">The answers appear here, but only after the class commits.</div>
+        <div class="reveal-content" id="m5-typeans">
+          <div class="m-typeans">
+            <span class="outcome" id="m5-typeout"></span>
+            <p>Now the harder question: WHICH star? Check your field guide, then reveal.</p>
+          </div>
+          <button class="reveal-btn orange" id="m5-objbtn" onclick="mystObj('m5')">Reveal the object</button>
+        </div>
+        <div class="reveal-content" id="m5-objans">
+          <div class="stranger-name">Betelgeuse</div>
+          <div class="photo-frame tiny"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Betelgeuse%20captured%20by%20ALMA.jpg?width=2048" referrerpolicy="no-referrer" alt="The red supergiant star Betelgeuse imaged by the ALMA telescope" data-fb="Betelgeuse" onerror="imgFallback(this)"></div>
+          <p style="font-size:1.2rem;">One of the very few stars close and huge enough to image as a disc rather than a single point of light.</p>
+          <p class="photo-credit">Image: ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella, CC BY 4.0, via Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">The sting in the set: after two exotic answers, the last mystery is "just" a star, which catches classes who stopped listening for the simple option. If someone connects the supernova to the nebula station (a dying star seeds new clouds), celebrate that loudly; it is the whole systems idea of the unit in one sentence.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 19 : TRUE OR FALSE ============ -->
+<div class="slide mid" id="slide-19">
+  <div class="card">
+    <span class="tag purple">Plenary &middot; Whole class</span>
+    <h2>True or false?</h2>
+    <p style="margin-bottom:14px;">Vote first. The explanation appears only after you commit.</p>
+    <div class="tf-item" id="tf1">
+      <div class="tf-top">
+        <p>Black holes wander around space sucking things in like vacuum cleaners.</p>
+        <button class="tf-btn" onclick="tfAnswer(1,true,this)">True</button>
+        <button class="tf-btn" onclick="tfAnswer(1,false,this)">False</button>
+      </div>
+      <div class="tf-exp" id="tf1-exp"></div>
+    </div>
+    <div class="tf-item" id="tf2">
+      <div class="tf-top">
+        <p>Our Sun will shine forever.</p>
+        <button class="tf-btn" onclick="tfAnswer(2,true,this)">True</button>
+        <button class="tf-btn" onclick="tfAnswer(2,false,this)">False</button>
+      </div>
+      <div class="tf-exp" id="tf2-exp"></div>
+    </div>
+    <div class="tf-item" id="tf3">
+      <div class="tf-top">
+        <p>We have real photographs of the surfaces of exoplanets.</p>
+        <button class="tf-btn" onclick="tfAnswer(3,true,this)">True</button>
+        <button class="tf-btn" onclick="tfAnswer(3,false,this)">False</button>
+      </div>
+      <div class="tf-exp" id="tf3-exp"></div>
+    </div>
+    <div class="tf-item" id="tf4">
+      <div class="tf-top">
+        <p>A nebula can be both where stars are born and what a dying star leaves behind.</p>
+        <button class="tf-btn" onclick="tfAnswer(4,true,this)">True</button>
+        <button class="tf-btn" onclick="tfAnswer(4,false,this)">False</button>
+      </div>
+      <div class="tf-exp" id="tf4-exp"></div>
+    </div>
+    <div class="tf-item" id="tf5">
+      <div class="tf-top">
+        <p>There are more stars in the Milky Way than people on Earth.</p>
+        <button class="tf-btn" onclick="tfAnswer(5,true,this)">True</button>
+        <button class="tf-btn" onclick="tfAnswer(5,false,this)">False</button>
+      </div>
+      <div class="tf-exp" id="tf5-exp"></div>
+    </div>
+    <button class="reset-btn" onclick="tfResetAll()">Reset all</button>
+    <div class="t-note">Misconception background: the vacuum-cleaner myth comes from films; gravity depends on mass and distance, so swapping the Sun for an equal-mass black hole would leave Earth's orbit unchanged (though the lights would go out). The Sun is roughly halfway through a 10-billion-year life and is too small ever to become a black hole. Exoplanets are inferred from starlight dips and wobbles. Take a hands-up vote on each statement before anyone clicks.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 20 : STAR LOG + I WONDER ============ -->
+<div class="slide" id="slide-20">
+  <div class="card">
+    <span class="tag purple">Plenary &middot; Before you leave</span>
+    <h2>Your Star Log, and your wonders</h2>
+    <div class="callout purple">
+      <div class="co-title">Part 1: choose your objects</div>
+      Pick the TWO objects you most want to hunt for in your Star Log, and note them in your book before you leave.
+    </div>
+    <h3>Part 2: I wonder...</h3>
+    <p>Today you met five strangers. What are you still wondering? Your best questions go on the class inquiry chart.</p>
+    <div class="ww-bar">
+      <input id="wwInput" type="text" placeholder="I wonder..." aria-label="Type an I wonder question">
+      <button class="reveal-btn purple" onclick="wwAdd()">Add it</button>
+      <button class="ww-clear" onclick="wwClear()">Clear the wall</button>
+    </div>
+    <div class="ww-wall" id="wwWall">
+      <span class="ww-empty">Your questions will appear here...</span>
+    </div>
+    <div class="t-note">Pick two or three of the strongest wonders for the class inquiry chart; they return at the end of the unit. Strong usually means testable or researchable ("I wonder how astronomers weigh a black hole") rather than unanswerable. The Star Log choices tell you which station cards to leave out on display this week.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ Wonder breaks: no task, just look up ============ -->
+
+<div class="slide mid" id="slide-21">
+  <div class="card">
+    <span class="tag blue">Wonder break &middot; Just look</span>
+    <h2>The Cosmic Cliffs</h2>
+    <div class="photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NASA%E2%80%99s%20Webb%20Reveals%20Cosmic%20Cliffs%2C%20Glittering%20Landscape%20of%20Star%20Birth.jpg?width=2048" referrerpolicy="no-referrer" alt="The Cosmic Cliffs of the Carina Nebula photographed by the James Webb Space Telescope" data-fb="The Cosmic Cliffs" onerror="imgFallback(this)"></div>
+    <p class="wonder-fact">Mountains of glowing gas and dust at the edge of a nebula 7,600 light-years away. The tallest of these cliffs are several light-years high, and new stars are switching on inside them right now.</p>
+    <p class="photo-credit">Image: NASA, ESA, CSA, STScI (James Webb Space Telescope), public domain, via Wikimedia Commons.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-22">
+  <div class="card">
+    <span class="tag teal">Wonder break &middot; Just look</span>
+    <h2>You are in this photograph</h2>
+    <div class="photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Day%20the%20Earth%20Smiled%20-%20PIA17172.jpg?width=2048" referrerpolicy="no-referrer" alt="Saturn backlit by the Sun, photographed by the Cassini spacecraft" data-fb="Saturn, from behind" onerror="imgFallback(this)"></div>
+    <p class="wonder-fact">The Cassini spacecraft took this while the Sun was hidden behind Saturn. Look closely beneath the rings on the lower right: that tiny pale blue dot is Earth, about 1.4 billion kilometres away, carrying everyone you have ever met.</p>
+    <p class="photo-credit">Image: NASA/JPL-Caltech/Space Science Institute (Cassini), public domain, via Wikimedia Commons.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-23">
+  <div class="card">
+    <span class="tag green">Wonder break &middot; Just look</span>
+    <h2>Ten thousand galaxies</h2>
+    <div class="photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hubble%20ultra%20deep%20field%20high%20rez%20edit1.jpg?width=2048" referrerpolicy="no-referrer" alt="The Hubble Ultra Deep Field, thousands of galaxies in one tiny patch of sky" data-fb="The Hubble Ultra Deep Field" onerror="imgFallback(this)"></div>
+    <p class="wonder-fact">Hubble stared for days at one tiny patch of sky that looked completely empty, about a tenth the width of the full Moon. Nearly every light in this photograph is not a star but an entire galaxy: around ten thousand of them.</p>
+    <p class="photo-credit">Image: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, public domain, via Wikimedia Commons.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<div class="slide mid" id="slide-24">
+  <div class="card">
+    <span class="tag orange">Wonder break &middot; Just look</span>
+    <h2>The human satellite</h2>
+    <div class="photo-frame"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bruce%20McCandless%20II%20during%20EVA%20in%201984.jpg?width=2048" referrerpolicy="no-referrer" alt="Astronaut Bruce McCandless flying untethered above Earth in 1984" data-fb="The first untethered spacewalk" onerror="imgFallback(this)"></div>
+    <p class="wonder-fact">In 1984, astronaut Bruce McCandless drifted away from the space shuttle with no rope, no cable, nothing: the first untethered spacewalk. He flew about 100 metres out, alone above the Earth, with only a jet backpack to bring him home.</p>
+    <p class="photo-credit">Image: NASA, public domain, via Wikimedia Commons.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------- slide model ---------- */
+const slides = [
+  {id:'slide-0',  section:'Learning',        label:'Learning Intention'},
+  {id:'slide-1',  section:'Hook',            label:'Where we left off'},
+  {id:'slide-3',  section:'Meet the Five',   label:'Stranger 1'},
+  {id:'slide-2',  section:'Meet the Five',   label:'Stranger 2'},
+  {id:'slide-6',  section:'Meet the Five',   label:'Stranger 3'},
+  {id:'slide-4',  section:'Meet the Five',   label:'Stranger 4'},
+  {id:'slide-5',  section:'Meet the Five',   label:'Stranger 5'},
+  {id:'slide-7',  section:'Meet the Five',   label:'Which would you visit?'},
+  {id:'slide-21', section:'Meet the Five',   label:'Wonder break'},
+  {id:'slide-8',  section:'Your Task',       label:'Field Guide to the Universe'},
+  {id:'slide-9',  section:'Your Task',       label:'Model entry: the Moon'},
+  {id:'slide-10', section:'Your Task',       label:'The finish line'},
+  {id:'slide-22', section:'Your Task',       label:'Wonder break'},
+  {id:'slide-11', section:'Stations',        label:'Stations briefing'},
+  {id:'slide-12', section:'Stations',        label:'The five puzzles'},
+  {id:'slide-23', section:'Stations',        label:'Wonder break'},
+  {id:'slide-13', section:'Mystery Objects', label:'How this works'},
+  {id:'slide-14', section:'Mystery Objects', label:'Mystery 1'},
+  {id:'slide-15', section:'Mystery Objects', label:'Mystery 2'},
+  {id:'slide-16', section:'Mystery Objects', label:'Mystery 3'},
+  {id:'slide-17', section:'Mystery Objects', label:'Mystery 4'},
+  {id:'slide-18', section:'Mystery Objects', label:'Mystery 5'},
+  {id:'slide-24', section:'Mystery Objects', label:'Wonder break'},
+  {id:'slide-19', section:'Plenary',         label:'True or false?'},
+  {id:'slide-20', section:'Plenary',         label:'Star Log and I wonder'}
+];
+const sectionToPhase = {
+  'Learning':'learning',
+  'Hook':'hook',
+  'Meet the Five':'meet',
+  'Your Task':'task',
+  'Stations':'stations',
+  'Mystery Objects':'mystery',
+  'Plenary':'plenary'
+};
+let current = 0;
+
+/* ---------- navigation ---------- */
+function goToSlide(i){
+  if(i < 0 || i >= slides.length) return;
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = i;
+  document.getElementById(slides[current].id).classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.body.dataset.phase = sectionToPhase[slides[current].section];
+  window.scrollTo({top:0});
+}
+function goToPhase(section){
+  const idx = slides.findIndex(s => s.section === section);
+  if(idx >= 0) goToSlide(idx);
+}
+function nextSlide(){ goToSlide(current + 1); }
+function prevSlide(){ goToSlide(current - 1); }
+function updateNavButtons(){
+  document.querySelectorAll('.slide').forEach((slideEl) => {
+    const btns = slideEl.querySelectorAll('.nav-btn');
+    if(btns.length === 2){
+      btns[0].disabled = (current === 0);
+      btns[1].disabled = (current === slides.length - 1);
+    }
+    const counter = slideEl.querySelector('.slide-counter');
+    if(counter) counter.textContent = 'Card ' + (current + 1) + ' of ' + slides.length;
+  });
+}
+function updatePhaseNav(){
+  const phase = sectionToPhase[slides[current].section];
+  document.querySelectorAll('.phase-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.phase === phase);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  let html = '', lastSection = null;
+  slides.forEach((s, i) => {
+    if(s.section !== lastSection){
+      html += '<div class="sec-title">' + s.section + '</div>';
+      lastSection = s.section;
+    }
+    html += '<button class="side-item" data-i="' + i + '" onclick="goToSlide(' + i + ')">' + s.label + '</button>';
+  });
+  sb.innerHTML = html;
+}
+function updateSidebar(){
+  document.querySelectorAll('.side-item').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.i) === current);
+  });
+}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function setHeaderHeight(){
+  const h = document.querySelector('header').offsetHeight +
+            document.getElementById('phaseNav').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+
+/* ---------- vote chip engine (shared) ---------- */
+const voteTypes = [
+  ['star','Star'],
+  ['nebula','Nebula'],
+  ['galaxy','Galaxy'],
+  ['exoplanet','Exoplanet'],
+  ['blackhole','Black hole']
+];
+const typeLabel = {star:'Star', nebula:'Nebula', galaxy:'Galaxy', exoplanet:'Exoplanet', blackhole:'Black hole'};
+const typeWithArticle = {star:'a star', nebula:'a nebula', galaxy:'a galaxy', exoplanet:'an exoplanet', blackhole:'a black hole'};
+function buildVoteRows(){
+  document.querySelectorAll('.vote-row').forEach(row => {
+    const key = row.dataset.key;
+    const fn = row.dataset.fn;
+    voteTypes.forEach(pair => {
+      const b = document.createElement('button');
+      b.className = 'vote-chip';
+      b.textContent = pair[1];
+      b.dataset.type = pair[0];
+      b.onclick = function(){
+        if(fn === 'myst'){ mystVote(key, pair[0], b); } else { blurVote(key, pair[0], b); }
+      };
+      row.appendChild(b);
+    });
+  });
+}
+function chipRow(key){ return document.querySelector('.vote-row[data-key="' + key + '"]'); }
+function markChips(key, answer, chosen){
+  chipRow(key).querySelectorAll('.vote-chip').forEach(c => {
+    c.disabled = true;
+    c.classList.remove('chosen');
+    if(c.dataset.type === answer){ c.classList.add('correct'); }
+    else if(c.dataset.type === chosen){ c.classList.add('wrong'); }
+  });
+}
+function clearChips(key){
+  chipRow(key).querySelectorAll('.vote-chip').forEach(c => {
+    c.disabled = false;
+    c.classList.remove('chosen','correct','wrong');
+  });
+}
+
+/* ---------- blur reveal cards ---------- */
+const blurData = {
+  b1:{type:'star',      name:'The Sun, a star',              alt:'The Sun photographed in extreme ultraviolet light by the Solar Dynamics Observatory'},
+  b2:{type:'nebula',    name:'The Pillars of Creation',      alt:'The Pillars of Creation nebula photographed by the James Webb Space Telescope'},
+  b3:{type:'galaxy',    name:'The Whirlpool Galaxy',         alt:'The Whirlpool Galaxy photographed face-on by the Hubble Space Telescope'},
+  b4:{type:'exoplanet', name:'51 Pegasi b (artwork)',        alt:"Artist's impression of the exoplanet 51 Pegasi b"},
+  b5:{type:'blackhole', name:'The M87* black hole',          alt:'The M87 black hole photographed as a glowing orange ring by the Event Horizon Telescope'}
+};
+const blurStages = [14, 7, 3];
+const blurDefaultStatus = 'Talk in your groups, then send one person to lock in a class vote. Each vote sharpens the image.';
+const blurState = {};
+Object.keys(blurData).forEach(k => { blurState[k] = {stage:0, choice:null, revealed:false}; });
+
+function blurVote(key, type, btn){
+  const st = blurState[key];
+  if(st.revealed) return;
+  st.choice = type;
+  if(st.stage < 2) st.stage++;
+  const img = document.getElementById(key + '-img');
+  if(img) img.style.filter = 'blur(' + blurStages[st.stage] + 'px)';
+  chipRow(key).querySelectorAll('.vote-chip').forEach(c => c.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  const status = document.getElementById(key + '-status');
+  if(st.stage === 1){
+    status.textContent = 'Class vote locked: ' + typeLabel[type] + '. The image has sharpened once. You may change your vote one more time.';
+  } else {
+    status.textContent = 'Final vote: ' + typeLabel[type] + '. The image is as sharp as it gets. Reveal when you are ready.';
+  }
+}
+function blurReveal(key){
+  const st = blurState[key];
+  const d = blurData[key];
+  if(st.revealed) return;
+  const status = document.getElementById(key + '-status');
+  if(!st.choice){
+    status.textContent = 'Lock in a class vote first. A reveal needs something at stake.';
+    return;
+  }
+  st.revealed = true;
+  const img = document.getElementById(key + '-img');
+  if(img){
+    img.style.filter = 'none';
+    img.alt = d.alt;
+    img.dataset.fb = d.name;
+  }
+  markChips(key, d.type, st.choice);
+  const out = document.getElementById(key + '-outcome');
+  if(st.choice === d.type){
+    out.textContent = 'You had it: this is ' + typeWithArticle[d.type] + '.';
+    out.className = 'outcome right';
+  } else {
+    out.textContent = 'It fooled you. You voted ' + typeLabel[st.choice].toLowerCase() + ', but this is ' + typeWithArticle[d.type] + '.';
+    out.className = 'outcome missed';
+  }
+  document.getElementById(key + '-answer').classList.add('open');
+  document.getElementById(key + '-reveal').style.display = 'none';
+  status.textContent = '';
+  if(key === 'b4'){ document.getElementById('b4-extra').style.display = 'block'; }
+}
+function blurReset(key){
+  const st = blurState[key];
+  st.stage = 0; st.choice = null; st.revealed = false;
+  const img = document.getElementById(key + '-img');
+  if(img){
+    img.style.filter = 'blur(14px)';
+    img.alt = 'Mystery photograph';
+    img.dataset.fb = 'Mystery photograph';
+  }
+  clearChips(key);
+  document.getElementById(key + '-status').textContent = blurDefaultStatus;
+  document.getElementById(key + '-answer').classList.remove('open');
+  document.getElementById(key + '-reveal').style.display = '';
+  if(key === 'b4'){
+    document.getElementById('b4-extra').style.display = 'none';
+    exoLocked = false;
+    const r = document.getElementById('exoRange');
+    r.value = 0; r.disabled = false;
+    document.getElementById('exoVal').textContent = '0';
+    document.getElementById('exoLockBtn').disabled = false;
+    document.getElementById('exoStatus').textContent = 'Slide to your class estimate, then lock it in.';
+    document.getElementById('exoAnswer').classList.remove('open');
+    document.getElementById('exoRevealBtn').style.display = '';
+  }
+}
+
+/* ---------- estimate slider ---------- */
+let exoLocked = false;
+function exoUpdate(){
+  const v = Number(document.getElementById('exoRange').value);
+  document.getElementById('exoVal').textContent = v.toLocaleString('en-AU');
+}
+function exoLock(){
+  const v = Number(document.getElementById('exoRange').value);
+  exoLocked = true;
+  document.getElementById('exoRange').disabled = true;
+  document.getElementById('exoLockBtn').disabled = true;
+  document.getElementById('exoStatus').textContent = 'Estimate locked: ' + v.toLocaleString('en-AU') + ' planets. Now reveal.';
+}
+function exoReveal(){
+  if(!exoLocked){
+    document.getElementById('exoStatus').textContent = 'Lock in an estimate first. A reveal needs something at stake.';
+    return;
+  }
+  document.getElementById('exoAnswer').classList.add('open');
+  document.getElementById('exoRevealBtn').style.display = 'none';
+}
+
+/* ---------- class poll ---------- */
+const pollCounts = {star:0, nebula:0, galaxy:0, exoplanet:0, blackhole:0};
+function pollVote(t){
+  pollCounts[t]++;
+  renderPoll();
+}
+function renderPoll(){
+  const values = Object.keys(pollCounts).map(k => pollCounts[k]);
+  const max = Math.max(5, Math.max.apply(null, values));
+  Object.keys(pollCounts).forEach(k => {
+    const c = pollCounts[k];
+    document.getElementById('pf-' + k).style.width = (c === 0 ? 0 : Math.max(6, c / max * 100)) + '%';
+    document.getElementById('pc-' + k).textContent = c;
+  });
+}
+function pollReset(){
+  Object.keys(pollCounts).forEach(k => { pollCounts[k] = 0; });
+  renderPoll();
+}
+
+/* ---------- model entry: the Moon ---------- */
+let moonLocked = false;
+function moonLock(){
+  const inp = document.getElementById('moonInput');
+  const status = document.getElementById('moonStatus');
+  const v = inp.value.trim();
+  if(!v){
+    status.textContent = 'Type the fact your class chose before locking it in.';
+    return;
+  }
+  moonLocked = true;
+  inp.disabled = true;
+  document.getElementById('moonLockBtn').disabled = true;
+  status.textContent = 'Locked in: "' + v + '". Now compare it with the model.';
+}
+function moonReveal(){
+  const status = document.getElementById('moonStatus');
+  if(!moonLocked){
+    status.textContent = 'Lock in your own best fact first. A reveal needs something at stake.';
+    return;
+  }
+  document.getElementById('moonAnswer').classList.add('open');
+  document.getElementById('moonRevealBtn').style.display = 'none';
+}
+function moonReset(){
+  moonLocked = false;
+  const inp = document.getElementById('moonInput');
+  inp.disabled = false; inp.value = '';
+  document.getElementById('moonLockBtn').disabled = false;
+  document.getElementById('moonStatus').textContent = '';
+  document.getElementById('moonAnswer').classList.remove('open');
+  document.getElementById('moonRevealBtn').style.display = '';
+}
+
+/* ---------- mystery objects ---------- */
+const mystData = {
+  m1:{type:'nebula'},
+  m2:{type:'galaxy'},
+  m3:{type:'blackhole'},
+  m4:{type:'exoplanet'},
+  m5:{type:'star'}
+};
+const mystDefaultStatus = 'Vote for the type, then reveal.';
+const mystState = {};
+Object.keys(mystData).forEach(k => { mystState[k] = {choice:null, hints:0, typeRevealed:false}; });
+
+function mystVote(key, type, btn){
+  const st = mystState[key];
+  if(st.typeRevealed) return;
+  st.choice = type;
+  chipRow(key).querySelectorAll('.vote-chip').forEach(c => c.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  document.getElementById(key + '-status').textContent = 'Class vote locked: ' + typeLabel[type] + '. Reveal the type when you are ready.';
+}
+function mystHint(key, btn){
+  const st = mystState[key];
+  if(st.hints >= 2) return;
+  st.hints++;
+  document.getElementById(key + '-hint' + st.hints).classList.add('open');
+  if(st.hints === 2){
+    btn.disabled = true;
+    btn.textContent = 'No more hints';
+  } else {
+    btn.textContent = 'Hint (1 left)';
+  }
+}
+function mystType(key){
+  const st = mystState[key];
+  const d = mystData[key];
+  if(st.typeRevealed) return;
+  const status = document.getElementById(key + '-status');
+  if(!st.choice){
+    status.textContent = 'Lock in a class vote first. A reveal needs something at stake.';
+    return;
+  }
+  st.typeRevealed = true;
+  markChips(key, d.type, st.choice);
+  const out = document.getElementById(key + '-typeout');
+  if(st.choice === d.type){
+    out.textContent = 'You had it: it is ' + typeWithArticle[d.type] + '.';
+    out.className = 'outcome right';
+  } else {
+    out.textContent = 'It fooled you. You voted ' + typeLabel[st.choice].toLowerCase() + ', but it is ' + typeWithArticle[d.type] + '.';
+    out.className = 'outcome missed';
+  }
+  document.getElementById(key + '-ph').style.display = 'none';
+  document.getElementById(key + '-typeans').classList.add('open');
+  status.textContent = '';
+}
+function mystObj(key){
+  if(!mystState[key].typeRevealed) return;
+  document.getElementById(key + '-objans').classList.add('open');
+  document.getElementById(key + '-objbtn').style.display = 'none';
+}
+function mystReset(key){
+  const st = mystState[key];
+  st.choice = null; st.hints = 0; st.typeRevealed = false;
+  clearChips(key);
+  document.getElementById(key + '-hint1').classList.remove('open');
+  document.getElementById(key + '-hint2').classList.remove('open');
+  const hb = document.getElementById(key + '-hintbtn');
+  hb.disabled = false; hb.textContent = 'Hint';
+  document.getElementById(key + '-status').textContent = mystDefaultStatus;
+  document.getElementById(key + '-ph').style.display = '';
+  document.getElementById(key + '-typeans').classList.remove('open');
+  document.getElementById(key + '-objans').classList.remove('open');
+  document.getElementById(key + '-objbtn').style.display = '';
+}
+
+/* ---------- true or false ---------- */
+const tfData = {
+  1:{ans:false, exp:'A black hole pulls no harder than any other object of the same mass. Swap the Sun for a black hole of equal mass and Earth would keep orbiting exactly as it does now. You would have to get very close to be in any danger.'},
+  2:{ans:false, exp:'The Sun is about halfway through a roughly 10-billion-year life. One day it will swell into a red giant, shed its outer layers, and end as a small white dwarf.'},
+  3:{ans:false, exp:'Exoplanets are far too distant to photograph. Astronomers find them from dips and wobbles in starlight; every picture of an exoplanet you have seen today was an artist’s impression.'},
+  4:{ans:true,  exp:'Gravity builds new stars inside a nebula, and dying stars puff their layers back out into new clouds. A nebula really is both a nursery and a graveyard.'},
+  5:{ans:true,  exp:'The Milky Way holds somewhere between 100 and 400 billion stars, and there are about 8 billion people on Earth. Tens of stars each, at least.'}
+};
+const tfDone = {1:false, 2:false, 3:false, 4:false, 5:false};
+function tfAnswer(n, choice, btn){
+  if(tfDone[n]) return;
+  tfDone[n] = true;
+  const d = tfData[n];
+  const item = document.getElementById('tf' + n);
+  item.querySelectorAll('.tf-btn').forEach(b => { b.disabled = true; });
+  btn.classList.add('chosen');
+  const exp = document.getElementById('tf' + n + '-exp');
+  const verdict = d.ans ? 'True.' : 'False.';
+  const outcome = (choice === d.ans) ? 'Your vote: correct.' : 'Your vote: not this time.';
+  exp.innerHTML = '<span class="tf-verdict">' + verdict + '</span> ' + d.exp + ' <em>' + outcome + '</em>';
+  exp.classList.add('open');
+  exp.classList.toggle('right', choice === d.ans);
+  exp.classList.toggle('missed', choice !== d.ans);
+}
+function tfResetAll(){
+  for(let n = 1; n <= 5; n++){
+    tfDone[n] = false;
+    const item = document.getElementById('tf' + n);
+    item.querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.classList.remove('chosen'); });
+    const exp = document.getElementById('tf' + n + '-exp');
+    exp.classList.remove('open','right','missed');
+    exp.innerHTML = '';
+  }
+}
+
+/* ---------- word wall (I wonder) ---------- */
+function wwAdd(){
+  const inp = document.getElementById('wwInput');
+  const word = inp.value.trim();
+  if(!word) return;
+  const wall = document.getElementById('wwWall');
+  const empty = wall.querySelector('.ww-empty');
+  if(empty) empty.remove();
+  const chip = document.createElement('span');
+  chip.className = 'ww-chip';
+  chip.textContent = word;
+  const tilt = ((wall.children.length * 7) % 5) - 2;
+  chip.style.transform = 'rotate(' + tilt + 'deg)';
+  wall.appendChild(chip);
+  inp.value = '';
+  inp.focus();
+}
+function wwClear(){
+  const wall = document.getElementById('wwWall');
+  wall.innerHTML = '<span class="ww-empty">Your questions will appear here...</span>';
+}
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildVoteRows();
+  setHeaderHeight();
+  document.getElementById('slide-0').classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  renderPoll();
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'){
+      if(e.key === 'Enter' && e.target.id === 'wwInput') wwAdd();
+      if(e.key === 'Enter' && e.target.id === 'moonInput') moonLock();
+      return;
+    }
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+    if(e.key === 't' || e.key === 'T') document.body.classList.toggle('teacher');
+  });
+  document.body.dataset.phase = 'learning';
+  window.addEventListener('resize', setHeaderHeight);
+});
+</script>
+</body>
+</html>

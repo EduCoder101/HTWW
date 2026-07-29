@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2, Lesson 5-6 &middot; Station Cards &middot; Beyond Our Solar System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;  --red-soft:#fbe4e4;
+    --amber:#eda427;    --amber-soft:#fdf3e0; --amber-ink:#a86a0c;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;  --blue-ink:#2c5aa8;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;  --teal-ink:#0e6e61;
+    --green:#4d9b48;    --green-soft:#e9f4e8; --green-ink:#33702f;
+    --orange:#e2762d;   --orange-soft:#fcefe3;--orange-ink:#a8500f;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;--purple-ink:#5f3690;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.45;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.2;}
+
+  /* ---------- screen-only banner ---------- */
+  .no-print-banner{
+    max-width:820px;margin:22px auto 6px;
+    background:var(--charcoal);color:#fff;
+    border-radius:14px;padding:16px 24px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .no-print-banner .npb-tag{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.8rem;
+    letter-spacing:1.2px;text-transform:uppercase;
+    background:var(--teal);border-radius:999px;padding:4px 14px;white-space:nowrap;
+  }
+  .no-print-banner p{font-size:1rem;color:#e6e9f0;}
+
+  /* ---------- pages ---------- */
+  .page{
+    background:#fff;
+    max-width:820px;
+    margin:20px auto;
+    padding:34px 44px 30px;
+    border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    page-break-after:always;
+    break-after:page;
+    position:relative;
+  }
+  .page:last-of-type{page-break-after:auto;break-after:auto;}
+
+  /* ---------- header strip ---------- */
+  .page-head{
+    display:flex;align-items:center;gap:18px;
+    border-radius:14px;padding:14px 22px;margin-bottom:16px;color:#fff;
+  }
+  .st-num{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.85rem;
+    letter-spacing:1.5px;text-transform:uppercase;
+    background:rgba(255,255,255,0.22);border-radius:999px;padding:5px 16px;white-space:nowrap;
+  }
+  .page-head h1{font-size:1.9rem;font-weight:600;flex:1;}
+  .head-sub{font-size:0.85rem;color:rgba(255,255,255,0.85);text-align:right;line-height:1.3;}
+
+  .page.st1 .page-head{background:var(--amber);}
+  .page.st2 .page-head{background:var(--purple);}
+  .page.st3 .page-head{background:var(--blue);}
+  .page.st4 .page-head{background:var(--orange);}
+  .page.st5 .page-head{background:var(--teal);}
+  .page.teacher .page-head{background:var(--red);}
+
+  /* ---------- puzzle bubble ---------- */
+  .puzzle{
+    position:relative;border-radius:18px;padding:16px 24px 14px;
+    margin:0 0 26px 0;
+  }
+  .puzzle::after{
+    content:'';position:absolute;bottom:-14px;left:46px;width:0;height:0;
+    border:14px solid transparent;border-bottom:0;
+  }
+  .puzzle .puzzle-label{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:0.78rem;letter-spacing:1.2px;text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .puzzle p{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.32rem;line-height:1.35;
+  }
+  .page.st1 .puzzle{background:var(--amber-soft);}
+  .page.st1 .puzzle::after{border-top-color:var(--amber-soft);}
+  .page.st1 .puzzle-label{color:var(--amber-ink);}
+  .page.st2 .puzzle{background:var(--purple-soft);}
+  .page.st2 .puzzle::after{border-top-color:var(--purple-soft);}
+  .page.st2 .puzzle-label{color:var(--purple-ink);}
+  .page.st3 .puzzle{background:var(--blue-soft);}
+  .page.st3 .puzzle::after{border-top-color:var(--blue-soft);}
+  .page.st3 .puzzle-label{color:var(--blue-ink);}
+  .page.st4 .puzzle{background:var(--orange-soft);}
+  .page.st4 .puzzle::after{border-top-color:var(--orange-soft);}
+  .page.st4 .puzzle-label{color:var(--orange-ink);}
+  .page.st5 .puzzle{background:var(--teal-soft);}
+  .page.st5 .puzzle::after{border-top-color:var(--teal-soft);}
+  .page.st5 .puzzle-label{color:var(--teal-ink);}
+
+  /* ---------- image ---------- */
+  .img-wrap{margin:0 0 14px 0;}
+  .photo-frame{
+    border-radius:14px;overflow:hidden;background:#1e1f24;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-frame img{width:100%;height:225px;object-fit:cover;display:block;}
+  .img-fallback{
+    display:none;width:100%;height:225px;border-radius:14px;
+    border:3px dashed #c9c2b2;background:#f6f4ef;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;color:#8a8271;text-align:center;padding:20px;
+  }
+  .img-fallback .fb-big{font-family:'Fredoka',sans-serif;font-size:1.4rem;font-weight:600;}
+  .img-fallback .fb-small{font-size:0.9rem;}
+  .img-wrap figcaption{
+    font-size:0.78rem;color:var(--muted);margin-top:5px;
+  }
+
+  /* ---------- main text ---------- */
+  .main-text p{font-size:1.02rem;margin-bottom:9px;}
+  .main-text p:last-child{margin-bottom:0;}
+
+  /* ---------- go deeper ---------- */
+  .go-deeper{
+    border-radius:12px;padding:13px 20px;margin:14px 0 0 0;
+  }
+  .go-deeper h2{
+    font-size:0.82rem;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:4px;
+  }
+  .go-deeper p{font-size:0.97rem;}
+  .page.st1 .go-deeper{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .page.st1 .go-deeper h2{color:var(--amber-ink);}
+  .page.st2 .go-deeper{background:var(--purple-soft);border-left:6px solid var(--purple);}
+  .page.st2 .go-deeper h2{color:var(--purple-ink);}
+  .page.st3 .go-deeper{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .page.st3 .go-deeper h2{color:var(--blue-ink);}
+  .page.st4 .go-deeper{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .page.st4 .go-deeper h2{color:var(--orange-ink);}
+  .page.st5 .go-deeper{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .page.st5 .go-deeper h2{color:var(--teal-ink);}
+
+  /* ---------- glossary chips ---------- */
+  .glossary{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .g-chip{
+    flex:1;min-width:180px;border-radius:12px;padding:9px 14px;
+    background:#f6f4ef;border:1.5px solid var(--line);
+    font-size:0.88rem;line-height:1.35;
+  }
+  .g-chip b{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.95rem;display:block;}
+
+  /* ---------- teacher page ---------- */
+  .teacher-warning{
+    background:var(--red-soft);border:2.5px solid var(--red);
+    border-radius:12px;padding:12px 20px;margin-bottom:16px;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;color:var(--red-dark);
+  }
+  .answer-block{
+    border-radius:12px;padding:12px 18px;margin-bottom:11px;
+    background:#f6f4ef;border-left:6px solid var(--line);
+  }
+  .answer-block h3{font-size:1.02rem;margin-bottom:3px;}
+  .answer-block p{font-size:0.93rem;}
+  .answer-block.a1{border-left-color:var(--amber);}
+  .answer-block.a2{border-left-color:var(--purple);}
+  .answer-block.a3{border-left-color:var(--blue);}
+  .answer-block.a4{border-left-color:var(--orange);}
+  .answer-block.a5{border-left-color:var(--teal);}
+  .rotation-note{
+    background:var(--green-soft);border-left:6px solid var(--green);
+    border-radius:12px;padding:12px 18px;margin-top:14px;
+  }
+  .rotation-note h3{font-size:1.02rem;color:var(--green-ink);margin-bottom:3px;}
+  .rotation-note p{font-size:0.93rem;}
+
+  /* ---------- print ---------- */
+  @page{size:A4;margin:11mm 12mm;}
+  @media print{
+    body{background:#fff;}
+    .no-print-banner{display:none;}
+    .page{
+      max-width:none;margin:0;padding:0;
+      border-radius:0;box-shadow:none;
+    }
+    .photo-frame img{height:220px;}
+    .img-fallback{height:220px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print-banner">
+  <span class="npb-tag">Teacher note</span>
+  <p>Print pages 1-5 for stations. The final page is the teacher key.</p>
+</div>
+
+<!-- ================= STATION 1: STARS ================= -->
+<section class="page st1" id="station-1">
+  <div class="page-head">
+    <span class="st-num">Station 1</span>
+    <h1>Stars</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="puzzle-label">Read to find out</span>
+    <p>Our Sun is a star, so why won't it last forever, and what happens when a star dies?</p>
+  </div>
+
+  <figure class="img-wrap">
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Sun%20by%20the%20Atmospheric%20Imaging%20Assembly%20of%20NASA%27s%20Solar%20Dynamics%20Observatory%20-%2020100819.jpg?width=1100"
+           alt="The Sun photographed in extreme ultraviolet light by NASA's Solar Dynamics Observatory"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+    </div>
+    <div class="img-fallback">
+      <span class="fb-big">The Sun</span>
+      <span class="fb-small">Photographed in ultraviolet light by NASA's Solar Dynamics Observatory</span>
+    </div>
+    <figcaption>The Sun in ultraviolet light. Image: NASA/SDO (public domain).</figcaption>
+  </figure>
+
+  <div class="main-text">
+    <p>The Sun feels permanent, but it is really a middle-aged star. It formed about 4.6 billion years ago and has enough fuel to shine for about 10 billion years in total, so it is roughly halfway through its life. Deep in its core, the Sun turns hydrogen into helium, and that fuel will not last forever. When it starts to run out, the Sun will swell into a red giant, so enormous it may swallow the planets closest to it. Then it will gently puff its outer layers into space and shrink into a white dwarf: a hot, dim ball about the size of Earth, slowly cooling for billions of years.</p>
+    <p>Stars much bigger than the Sun die far more dramatically. They collapse and explode as a supernova, one of the brightest events in the Universe. The explosion scatters dust and gas across space, and that material builds new stars and planets. The iron in your blood and the calcium in your bones were made inside dying stars. You are made of star stuff.</p>
+  </div>
+
+  <div class="go-deeper">
+    <h2>Go deeper</h2>
+    <p>Look carefully at photographs of the night sky and you will see that stars are not all white. A star's colour tells you its temperature. Blue and white stars are the hottest, yellow stars like our Sun sit in the middle, and red stars are the coolest. Strangely, the coolest stars can also be the biggest.</p>
+  </div>
+
+  <div class="glossary">
+    <span class="g-chip"><b>supernova</b>the giant explosion that ends a massive star's life</span>
+    <span class="g-chip"><b>white dwarf</b>the small, hot leftover core of a dead star like our Sun</span>
+    <span class="g-chip"><b>red giant</b>a swollen, ageing star that has begun to run out of fuel</span>
+  </div>
+</section>
+
+<!-- ================= STATION 2: NEBULAE ================= -->
+<section class="page st2" id="station-2">
+  <div class="page-head">
+    <span class="st-num">Station 2</span>
+    <h1>Nebulae</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="puzzle-label">Read to find out</span>
+    <p>Why is a nebula called both a nursery and a graveyard for stars?</p>
+  </div>
+
+  <figure class="img-wrap">
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pillars%20of%20Creation%20%28NIRCam%20Image%29.jpg?width=1100"
+           alt="The Pillars of Creation, towers of gas and dust photographed by the James Webb Space Telescope"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+    </div>
+    <div class="img-fallback">
+      <span class="fb-big">The Pillars of Creation</span>
+      <span class="fb-small">Towers of gas and dust photographed by the James Webb Space Telescope</span>
+    </div>
+    <figcaption>The Pillars of Creation, James Webb Space Telescope. Image: NASA, ESA, CSA, STScI (public domain).</figcaption>
+  </figure>
+
+  <div class="main-text">
+    <p>A nebula is a giant cloud of gas and dust floating in space, and it plays two opposite roles at once.</p>
+    <p>First, the nursery. Inside the cloud, gravity slowly pulls clumps of gas and dust together. Each clump grows heavier and hotter over millions of years until, at last, its centre ignites and a brand-new star switches on. The Pillars of Creation in this photograph are doing exactly that right now: new stars are being born inside those towers of dust.</p>
+    <p>Second, the graveyard. When a star like our Sun dies, it puffs its outer layers back out into space, and those layers drift away as a glowing new cloud. A giant star does it even faster, blasting its material outwards in a supernova explosion. So the gas from dead stars becomes a new nebula, and inside that nebula gravity starts pulling clumps together all over again. It is a cycle: stars are born from clouds, and dying stars make the clouds that build the next stars.</p>
+  </div>
+
+  <div class="go-deeper">
+    <h2>Go deeper</h2>
+    <p>The Pillars of Creation are enormous: the tallest tower stretches several light-years from top to bottom, thousands of times wider than our whole solar system. They are about 6,500 light-years away, so the light in this photograph left the Pillars around 2,000 years before the Great Pyramid was built in Egypt.</p>
+  </div>
+
+  <div class="glossary">
+    <span class="g-chip"><b>nebula</b>a giant cloud of gas and dust in space</span>
+    <span class="g-chip"><b>gravity</b>the pulling force between all objects with mass</span>
+    <span class="g-chip"><b>light-year</b>the distance light travels in one year, about 9.5 trillion kilometres</span>
+  </div>
+</section>
+
+<!-- ================= STATION 3: GALAXIES ================= -->
+<section class="page st3" id="station-3">
+  <div class="page-head">
+    <span class="st-num">Station 3</span>
+    <h1>Galaxies</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="puzzle-label">Read to find out</span>
+    <p>How can billions of stars look like a faint smudge of light?</p>
+  </div>
+
+  <figure class="img-wrap">
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Messier51%20sRGB.jpg?width=1100"
+           alt="The Whirlpool Galaxy, a spiral galaxy seen face-on, photographed by the Hubble Space Telescope"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+    </div>
+    <div class="img-fallback">
+      <span class="fb-big">The Whirlpool Galaxy</span>
+      <span class="fb-small">A spiral galaxy seen face-on, photographed by the Hubble Space Telescope</span>
+    </div>
+    <figcaption>The Whirlpool Galaxy. Image: NASA/ESA Hubble Space Telescope (public domain).</figcaption>
+  </figure>
+
+  <div class="main-text">
+    <p>A galaxy is a colossal family of stars, gas and dust, all held together by gravity. Our home galaxy, the Milky Way, holds somewhere between 100 and 400 billion stars, and the Sun is just one of them. The Whirlpool Galaxy in this photograph is a spiral, like ours, seen face-on from Earth.</p>
+    <p>So how can billions of blazing suns look like nothing more than a faint smudge? The answer is distance. Every star in a distant galaxy is so far away that its light arrives impossibly faint, and the stars appear so close together that our eyes cannot separate them. Billions of points of light get crushed into one soft glow, like the lights of a faraway city blurring into a single haze on the horizon.</p>
+    <p>On a dark night you can test this yourself. The Andromeda Galaxy looks like a dim smudge in the sky, yet it is the most distant thing your bare eyes can see: about 2.5 million light-years away.</p>
+  </div>
+
+  <div class="go-deeper">
+    <h2>Go deeper</h2>
+    <p>Galaxies come in shapes. Spirals, like the Milky Way and the Whirlpool, have winding arms full of young stars. Ellipticals are smooth balls of mostly older stars. Irregulars have no tidy shape at all, often because a close encounter with another galaxy has pulled them out of shape.</p>
+  </div>
+
+  <div class="glossary">
+    <span class="g-chip"><b>galaxy</b>a family of billions of stars held together by gravity</span>
+    <span class="g-chip"><b>Milky Way</b>the spiral galaxy that we live in</span>
+    <span class="g-chip"><b>spiral</b>a galaxy shape with winding arms of stars</span>
+  </div>
+</section>
+
+<!-- ================= STATION 4: BLACK HOLES ================= -->
+<section class="page st4" id="station-4">
+  <div class="page-head">
+    <span class="st-num">Station 4</span>
+    <h1>Black holes</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="puzzle-label">Read to find out</span>
+    <p>If not even light can escape one, how do we know they are there at all?</p>
+  </div>
+
+  <figure class="img-wrap">
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Black%20hole%20-%20Messier%2087%20crop%20max%20res.jpg?width=1100"
+           alt="The glowing orange ring around the black hole at the centre of galaxy M87"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+    </div>
+    <div class="img-fallback">
+      <span class="fb-big">The M87 black hole</span>
+      <span class="fb-small">The glowing ring around the black hole at the centre of galaxy M87</span>
+    </div>
+    <figcaption>The black hole at the centre of galaxy M87. Image: EHT Collaboration (CC BY 4.0).</figcaption>
+  </figure>
+
+  <div class="main-text">
+    <p>A black hole's gravity is so strong that nothing, not even light, can escape once it falls inside. That makes black holes invisible, so how do we know they are real? We watch what they do to everything around them.</p>
+    <p>At the centre of the Milky Way, astronomers spent years tracking stars that whip around a single invisible point at astonishing speeds. Something unseen is holding them in orbit, and measuring those orbits tells us it weighs about 4 million Suns. It is a black hole called Sagittarius A*.</p>
+    <p>Black holes also give themselves away when they feed. Gas spiralling towards one gets squeezed and heated until it glows white-hot, shining brightly just outside the point of no return.</p>
+    <p>And now we have pictures. In 2019, telescopes across the whole planet worked together to photograph the glowing ring around the black hole in galaxy M87, the image on this card. In 2022, the same team captured Sagittarius A*, our own galaxy's hidden heart.</p>
+  </div>
+
+  <div class="go-deeper">
+    <h2>Go deeper</h2>
+    <p>Black holes do not roam around hoovering things up. Their gravity pulls no harder than any other object of the same mass. If our Sun were swapped for a black hole with exactly the Sun's mass, Earth's orbit would not change at all. And do not worry: the Sun is far too small ever to become one.</p>
+  </div>
+
+  <div class="glossary">
+    <span class="g-chip"><b>black hole</b>an object whose gravity is so strong that even light cannot escape</span>
+    <span class="g-chip"><b>event horizon</b>the point of no return around a black hole</span>
+    <span class="g-chip"><b>Sagittarius A*</b>the black hole at the centre of the Milky Way</span>
+  </div>
+</section>
+
+<!-- ================= STATION 5: EXOPLANETS ================= -->
+<section class="page st5" id="station-5">
+  <div class="page-head">
+    <span class="st-num">Station 5</span>
+    <h1>Exoplanets</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="puzzle-label">Read to find out</span>
+    <p>They are far too distant to photograph, so how have we found more than 6,000 of them?</p>
+  </div>
+
+  <figure class="img-wrap">
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Artist%20impression%20of%20the%20exoplanet%2051%20Pegasi%20b.jpg?width=1100"
+           alt="Artist's impression of the exoplanet 51 Pegasi b, the first planet found orbiting another sun-like star"
+           referrerpolicy="no-referrer"
+           onerror="this.parentElement.style.display='none';this.parentElement.nextElementSibling.style.display='flex';">
+    </div>
+    <div class="img-fallback">
+      <span class="fb-big">51 Pegasi b</span>
+      <span class="fb-small">Artist's impression of the first planet found orbiting another sun-like star</span>
+    </div>
+    <figcaption>This is an artist's impression, not a photograph: the exoplanet 51 Pegasi b. Image: ESO/M. Kornmesser (CC BY 4.0).</figcaption>
+  </figure>
+
+  <div class="main-text">
+    <p>An exoplanet is a planet that orbits a star beyond our solar system. Even the nearest ones are so far away, and so tiny and dim beside their blazing stars, that our telescopes cannot photograph them. That is why the picture on this card is an artist's painting, not a photo. Yet astronomers have confirmed more than 6,000 exoplanets. How? By being clever with starlight.</p>
+    <p>The main trick is the transit method. If a planet's orbit carries it across the face of its star, the star's light dims by a tiny amount, like a fly crossing a distant headlight. The dimming repeats every orbit, and its size and timing reveal the planet.</p>
+    <p>The second trick is the wobble method. A planet's gravity tugs gently on its star, making the star wobble in a rhythm that sensitive instruments can detect.</p>
+    <p>One small, cool red star called TRAPPIST-1, about 40 light-years away, turned out to have seven rocky planets, all close in size to Earth.</p>
+  </div>
+
+  <div class="go-deeper">
+    <h2>Go deeper</h2>
+    <p>Around every star there is a band that is not too hot and not too cold, where liquid water could exist on a planet's surface. Astronomers call it the habitable zone. Finding rocky planets inside a star's habitable zone is one of the biggest goals in the whole search for exoplanets.</p>
+  </div>
+
+  <div class="glossary">
+    <span class="g-chip"><b>exoplanet</b>a planet orbiting a star beyond our solar system</span>
+    <span class="g-chip"><b>transit</b>when a planet crosses in front of its star, dimming it slightly</span>
+    <span class="g-chip"><b>orbit</b>the path an object takes around another object in space</span>
+  </div>
+</section>
+
+<!-- ================= TEACHER PAGE ================= -->
+<section class="page teacher" id="teacher-page">
+  <div class="page-head">
+    <span class="st-num">Teacher key</span>
+    <h1>Station answers</h1>
+    <span class="head-sub">Year 5 &middot; How the World Works<br>Beyond Our Solar System</span>
+  </div>
+
+  <div class="teacher-warning">Teacher page: do not print for students.</div>
+
+  <div class="answer-block a1">
+    <h3>Station 1 &middot; Stars: why won't the Sun last forever?</h3>
+    <p>The Sun is about 4.6 billion years old, roughly halfway through a 10-billion-year life spent turning hydrogen into helium. When the fuel runs low it will swell into a red giant, shed its outer layers and end as a white dwarf. Much more massive stars explode as supernovas, and the scattered material builds new stars, planets and, eventually, us: the "star stuff" line is the one to draw out.</p>
+  </div>
+
+  <div class="answer-block a2">
+    <h3>Station 2 &middot; Nebulae: nursery and graveyard?</h3>
+    <p>Nursery: gravity pulls clumps of gas and dust together inside the cloud until a clump ignites as a new star, which is happening in the Pillars of Creation now. Graveyard: dying stars puff or blast their layers back out into space, and those layers become new nebulae. Strong answers name the cycle: dead stars make the clouds that build the next stars.</p>
+  </div>
+
+  <div class="answer-block a3">
+    <h3>Station 3 &middot; Galaxies: why a faint smudge?</h3>
+    <p>Distance. Each star in a distant galaxy is individually too faint to pick out, and the stars appear so close together that our eyes merge billions of points of light into one soft glow, like a faraway city blurring into haze. The Milky Way holds 100 to 400 billion stars; Andromeda, at about 2.5 million light-years, is the naked-eye distance record.</p>
+  </div>
+
+  <div class="answer-block a4">
+    <h3>Station 4 &middot; Black holes: how do we know?</h3>
+    <p>By their effects: stars at the Milky Way's centre whip around an invisible point whose measured mass is about 4 million Suns (Sagittarius A*), and infalling gas glows white-hot as it spirals in. Since 2019 (M87) and 2022 (Sagittarius A*) we also have ring photographs of the glowing edge around the shadow. Watch for the vacuum-cleaner misconception; the Go deeper box addresses it.</p>
+  </div>
+
+  <div class="answer-block a5">
+    <h3>Station 5 &middot; Exoplanets: how have we found 6,000+?</h3>
+    <p>Not by photographing them: they are too far, too small and too dim beside their stars, which is why the station image is artwork. The transit method catches a star's light dimming a tiny bit as a planet crosses in front; the wobble method detects the star being tugged by a planet's gravity. TRAPPIST-1's seven Earth-sized worlds are the star example.</p>
+  </div>
+
+  <div class="rotation-note">
+    <h3>Rotation note</h3>
+    <p>Five stations, one card per station, groups rotate on your signal: roughly eight minutes per station fits the double. Keep the five puzzles slide projected while groups work. Students bring their field guides and draft one entry per station; fast finishers read the Go deeper box and add its fact. The mystery objects close relies on these notes, so hold groups to writing as they read.</p>
+  </div>
+</section>
+
+</body>
+</html>
