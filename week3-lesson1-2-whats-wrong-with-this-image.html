@@ -314,23 +314,50 @@ function imgFail(img){
   .big-tally .pile-chip{font-size:1.1rem;padding:3px 14px;}
   .big-tally .tally-strip{padding:18px 22px;}
 
-  /* shadow simulator */
+  /* shadow simulator + eclipse */
+  .sh-lead{margin-bottom:4px;}
+  .sh-steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .sh-step{
+    display:flex;align-items:center;gap:9px;background:#f6f4ef;border-radius:999px;
+    padding:4px 16px 4px 6px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.02rem;
+  }
+  .sh-step-num{
+    width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.05rem;
+  }
   .sh-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0;}
   .shape-chip{
-    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.1rem;
-    padding:10px 24px;border-radius:999px;border:3px solid var(--line);
-    background:#fff;cursor:pointer;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.12rem;
+    padding:10px 20px;border-radius:999px;border:3px solid var(--line);
+    background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
   }
   .shape-chip.sel{background:var(--blue-soft);border-color:var(--blue);color:#2c5aa8;}
-  .sh-slider{display:flex;align-items:center;gap:12px;flex:1;min-width:280px;}
+  .chip-done{display:none;font-weight:700;color:#2f6b28;}
+  .chip-done.on{display:inline;}
+  .chip-done.on::before{content:"\2713 tested";font-size:0.85rem;background:#e7f2e3;border-radius:999px;padding:2px 9px;}
+  .sh-slider{display:flex;align-items:center;gap:12px;flex:1;min-width:260px;}
   .sh-slider label{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.1rem;white-space:nowrap;}
   .sh-slider input[type=range]{flex:1;accent-color:var(--blue);height:8px;cursor:pointer;}
-  .sh-deg{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.1rem;min-width:88px;text-align:right;}
-  #shadowSim{width:100%;height:248px;display:block;border-radius:14px;background:#f3f6fb;}
+  .sh-deg{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;min-width:56px;text-align:right;}
+  #shadowSim{width:100%;height:220px;display:block;border-radius:16px;background:#171c2b;}
   .sh-cap{
-    font-size:1.15rem;margin-top:8px;background:var(--blue-soft);
-    border-radius:10px;padding:8px 16px;min-height:2.2em;
+    font-size:1.15rem;margin-top:6px;background:var(--blue-soft);
+    border-radius:10px;padding:7px 16px;
   }
+  .sh-verdicts{display:flex;flex-direction:column;gap:5px;margin:8px 0;}
+  .sh-vrow{
+    display:flex;align-items:baseline;gap:14px;background:#f6f4ef;border-radius:10px;
+    padding:5px 14px;border-left:5px solid var(--line);
+  }
+  .sh-vrow.done{border-left-color:var(--blue);background:#fff;box-shadow:0 2px 8px rgba(43,47,56,0.08);}
+  .sh-vrow.star{border-left-color:#2f6b28;}
+  .sh-vname{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.02rem;min-width:60px;}
+  .sh-vtext{font-size:1.02rem;color:var(--muted);}
+  .sh-vrow.done .sh-vtext{color:var(--ink);}
+  .ecl-controls{display:flex;gap:14px;align-items:center;margin-top:8px;}
+  .ecl-label{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.15rem;white-space:nowrap;}
+  .ecl-controls input[type=range]{flex:1;accent-color:var(--blue);height:10px;cursor:pointer;}
+  #eclSim{width:100%;height:288px;display:block;border-radius:16px;background:#0b0f1e;}
 
   /* instruments match */
   .inst-pool{
@@ -578,29 +605,66 @@ function imgFail(img){
   <div class="card">
     <span class="tag blue">Proving it &middot; Whole class</span>
     <h2>The round shadow test</h2>
-    <p>Shine a light on an object and look at the shadow it casts. Then turn the object. What happens to the shadow?</p>
+    <p class="sh-lead">If the Earth really is a ball, its shadow should give it away. Test the idea with a torch:</p>
+    <div class="sh-steps">
+      <div class="sh-step"><span class="sh-step-num">1</span>Pick an object</div>
+      <div class="sh-step"><span class="sh-step-num">2</span>Turn it with the slider</div>
+      <div class="sh-step"><span class="sh-step-num">3</span>Watch its shadow on the wall</div>
+    </div>
     <div class="sh-controls">
-      <button class="shape-chip sel" id="shape-disc" onclick="shSetShape('disc')">Disc</button>
-      <button class="shape-chip" id="shape-book" onclick="shSetShape('book')">Book</button>
-      <button class="shape-chip" id="shape-ball" onclick="shSetShape('ball')">Ball</button>
+      <button class="shape-chip sel" id="shape-disc" onclick="shSetShape('disc')">Disc<span class="chip-done" id="done-disc"></span></button>
+      <button class="shape-chip" id="shape-book" onclick="shSetShape('book')">Book<span class="chip-done" id="done-book"></span></button>
+      <button class="shape-chip" id="shape-ball" onclick="shSetShape('ball')">Ball<span class="chip-done" id="done-ball"></span></button>
       <div class="sh-slider">
         <label for="shAngInput">Turn it</label>
-        <input type="range" id="shAngInput" min="0" max="90" value="0" oninput="shSetAngle(this.value)">
-        <span class="sh-deg" id="shDeg">0 degrees</span>
+        <input type="range" id="shAngInput" min="0" max="90" value="0" step="1" oninput="shSetAngle(this.value)" aria-label="Turn the object, from 0 to 90 degrees">
+        <span class="sh-deg" id="shDeg">0&deg;</span>
       </div>
       <button class="ghost-btn" onclick="shReset()">Reset</button>
     </div>
-    <svg id="shadowSim" viewBox="0 0 900 330" role="img" aria-label="Shadow simulator"></svg>
-    <p class="sh-cap" id="shCap">Face-on, the disc casts a round shadow. But keep turning it...</p>
-    <div class="callout blue" style="margin-bottom:0;">
-      <div class="co-title">The punchline</div>
-      Only a sphere casts a round shadow from every angle. And during a lunar eclipse, Earth&rsquo;s shadow on the Moon is always round. Every single time.
+    <svg id="shadowSim" viewBox="0 0 980 300" role="img" aria-label="A torch shines on the chosen object and casts its shadow on a wall"></svg>
+    <p class="sh-cap" id="shCap" aria-live="polite">Face-on, the disc casts a round shadow. Now turn it and keep your eyes on the wall.</p>
+    <div class="sh-verdicts" id="shVerdicts">
+      <div class="sh-vrow" id="vrow-disc"><span class="sh-vname">Disc</span><span class="sh-vtext" id="vtext-disc">Not tested yet. Turn it all the way.</span></div>
+      <div class="sh-vrow" id="vrow-book"><span class="sh-vname">Book</span><span class="sh-vtext" id="vtext-book">Not tested yet. Turn it all the way.</span></div>
+      <div class="sh-vrow" id="vrow-ball"><span class="sh-vname">Ball</span><span class="sh-vtext" id="vtext-ball">Not tested yet. Turn it all the way.</span></div>
     </div>
-    <div class="t-note">The physical torch demo kit (see Pat) runs here if you have it: torch, cardboard disc, hardback book, and a ball, shadow on the whiteboard. The simulator is the backup and the recap. Ask before each turn of the slider: "predict the shadow". The key question to land: could a flat disc Earth give a round shadow at every eclipse? Only if it always happened to face the Sun dead-on, which eclipse after eclipse, at all times of night, is not credible.</div>
+    <div class="callout blue" style="margin-bottom:0;" id="shPunch">
+      <div class="co-title">The verdict</div>
+      <div id="shPunchLocked">Test all three objects, turned all the way, to earn the verdict. A conclusion needs evidence first.</div>
+      <div id="shPunchText" style="display:none;">The disc and the book give themselves away the moment they turn: ovals, lines, thin strips. The ball is the only object that <strong>cannot help</strong> casting a circle, from every angle, every single time. So here is the test: if something up in the sky always casts a round shadow, it must be a ball. The next card shows the sky running that exact test.</div>
+    </div>
+    <div class="t-note">The physical torch demo kit (see Pat) runs here first if you have it: torch, cardboard disc, hardback book, ball, shadow on the whiteboard. The simulator is the recap and the record: the verdict table fills in as each object is tested, so the reasoning stays on screen. Before each turn of the slider ask for a prediction: "what will the shadow become?" The verdict callout stays locked until all three objects have been turned fully; let the class notice the ball is the odd one out before you read the verdict aloud.</div>
   </div>
   <div class="slide-nav">
     <button class="nav-btn" onclick="prevSlide()">Previous</button>
     <span class="slide-counter">Card 5</span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 19 : PROVING IT, LUNAR ECLIPSE ============ -->
+<div class="slide mid" id="slide-19">
+  <div class="card">
+    <span class="tag blue">Proving it &middot; Whole class</span>
+    <h2>The sky runs the test for us</h2>
+    <p class="sh-lead">A few times a year the full Moon passes through Earth&rsquo;s shadow: a <strong>lunar eclipse</strong>. Earth is the object, the Sun is the torch, and the Moon is the wall. Drag the Moon through the shadow and watch the edge of the bite.</p>
+    <svg id="eclSim" viewBox="0 0 980 380" role="img" aria-label="The Moon moving through Earth's round shadow during a lunar eclipse"></svg>
+    <div class="ecl-controls">
+      <label for="eclInput" class="ecl-label">Move the Moon</label>
+      <input type="range" id="eclInput" min="0" max="100" value="0" step="1" oninput="eclSet(this.value)" aria-label="Move the Moon through Earth's shadow">
+      <button class="ghost-btn" onclick="eclReset()">Reset</button>
+    </div>
+    <p class="sh-cap" id="eclCap" aria-live="polite">A full Moon, about to slip into Earth&rsquo;s shadow. Drag it slowly to the right.</p>
+    <div class="callout blue" style="margin-bottom:0;">
+      <div class="co-title">Why this settles it</div>
+      Eclipse after eclipse, from every country, in every season, the edge of that bite is <strong>always part of a circle</strong>. A flat disc would sometimes throw an oval shadow, or a thin line, depending on its angle. Only a ball casts a round shadow every single time. People worked this out from eclipses more than two thousand years ago, long before anyone could photograph Earth from space.
+    </div>
+    <div class="t-note">Run the slider slowly and stop at the first bite: "what shape is that edge?" Sweep on to totality and let the colour land: the Moon turns coppery red because the only sunlight reaching it has bent through Earth&rsquo;s air, sunset light from every sunrise and sunset on Earth at once. The clincher question: if Earth were a flat disc, what shadow shapes could it throw on the Moon? Has anyone, in all of history, ever seen an oval bite? Aristotle made exactly this argument around 350 BCE. Link back: this is why Image 1 sits in the misconception pile.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter">Card 6</span>
     <button class="nav-btn" onclick="nextSlide()">Next</button>
   </div>
 </div>
@@ -1145,6 +1209,7 @@ const slides = [
   {id:'slide-2',  section:'Hook',         label:'Two words you will need'},
   {id:'slide-3',  section:'The Gallery',  label:'Image 1'},
   {id:'slide-4',  section:'Proving it',   label:'The round shadow test'},
+  {id:'slide-19', section:'Proving it',   label:'The sky runs the test'},
   {id:'slide-5',  section:'The Gallery',  label:'Image 2'},
   {id:'slide-6',  section:'The Gallery',  label:'Image 3'},
   {id:'slide-7',  section:'The Gallery',  label:'Image 4'},
@@ -1357,7 +1422,12 @@ function gResetAll(){
 }
 
 /* ---------- shadow simulator ---------- */
-const sh = {shape:'disc', ang:0};
+const sh = {shape:'disc', ang:0, tested:{disc:false, book:false, ball:false}};
+const SH_VERDICTS = {
+  disc: 'Circle face-on, then an oval, then a thin line. Its shadow changes shape as it turns.',
+  book: 'A rectangle, then a narrower one, then a thin strip. Never a circle at any angle.',
+  ball: 'A circle. And a circle. And a circle. Its shadow never changes, whatever you do.'
+};
 
 function shSetShape(shape){
   sh.shape = shape;
@@ -1368,62 +1438,196 @@ function shSetShape(shape){
 }
 function shSetAngle(v){
   sh.ang = Number(v);
-  document.getElementById('shDeg').textContent = sh.ang + ' degrees';
+  document.getElementById('shDeg').textContent = sh.ang + '°';
+  if(sh.ang >= 85 && !sh.tested[sh.shape]){
+    sh.tested[sh.shape] = true;
+    shMarkTested(sh.shape);
+  }
   shRender();
+}
+function shMarkTested(shape){
+  document.getElementById('done-' + shape).classList.add('on');
+  const row = document.getElementById('vrow-' + shape);
+  row.classList.add('done');
+  if(shape === 'ball') row.classList.add('star');
+  document.getElementById('vtext-' + shape).textContent = SH_VERDICTS[shape];
+  if(sh.tested.disc && sh.tested.book && sh.tested.ball){
+    document.getElementById('shPunchLocked').style.display = 'none';
+    document.getElementById('shPunchText').style.display = 'block';
+  }
 }
 function shReset(){
   sh.shape = 'disc'; sh.ang = 0;
+  sh.tested = {disc:false, book:false, ball:false};
   document.getElementById('shAngInput').value = 0;
-  document.getElementById('shDeg').textContent = '0 degrees';
+  document.getElementById('shDeg').textContent = '0°';
   ['disc','book','ball'].forEach(k => {
     document.getElementById('shape-' + k).classList.toggle('sel', k === 'disc');
+    document.getElementById('done-' + k).classList.remove('on');
+    const row = document.getElementById('vrow-' + k);
+    row.classList.remove('done'); row.classList.remove('star');
+    document.getElementById('vtext-' + k).textContent = 'Not tested yet. Turn it all the way.';
   });
+  document.getElementById('shPunchLocked').style.display = 'block';
+  document.getElementById('shPunchText').style.display = 'none';
   shRender();
 }
 function shCaption(){
   const a = sh.ang;
-  if(sh.shape === 'ball') return 'However you turn the ball, its shadow stays a perfect circle. Every single time.';
-  if(sh.shape === 'disc'){
-    if(a < 15) return 'Face-on, the disc casts a round shadow. But keep turning it...';
-    if(a <= 70) return 'Tilted, the disc&rsquo;s shadow squashes into an oval. No eclipse has ever shown that.';
-    return 'Edge-on, the disc&rsquo;s shadow collapses to a line.';
+  if(sh.shape === 'ball'){
+    if(a < 15) return 'The ball casts a round shadow. Turn it and watch closely...';
+    return 'You are turning the ball, and its shadow refuses to change. A circle from every angle.';
   }
-  if(a < 15) return 'Face-on, the book casts a rectangular shadow.';
-  if(a <= 70) return 'Turned, the book&rsquo;s shadow is a narrower rectangle. Still nothing like round.';
+  if(sh.shape === 'disc'){
+    if(a < 15) return 'Face-on, the disc casts a round shadow. Now turn it and keep your eyes on the wall.';
+    if(a <= 70) return 'The disc&rsquo;s shadow has squashed into an oval. A turning disc cannot keep a round shadow.';
+    return 'Edge-on, the disc&rsquo;s shadow collapses into a thin line.';
+  }
+  if(a < 15) return 'Face-on, the book casts a rectangular shadow. Now turn it.';
+  if(a <= 70) return 'The book&rsquo;s shadow is a narrower rectangle. Still nothing like a circle.';
   return 'Edge-on, the book&rsquo;s shadow is a thin strip.';
 }
 function shRender(){
   const t = sh.ang * Math.PI / 180;
-  const ox = 250, oy = 172, sx = 665, sy = 172;
+  const ox = 380, oy = 165, r = 66;
+  const wallX = 760, wallW = 190, sx = wallX + wallW / 2, sy = 168, sc = 1.12;
   let objShape = '', shShape = '';
   if(sh.shape === 'disc'){
-    const rx = Math.max(78 * Math.cos(t), 3);
-    objShape = '<ellipse cx="' + ox + '" cy="' + oy + '" rx="' + rx.toFixed(1) + '" ry="78" fill="#eda427" stroke="#c7861a" stroke-width="3"/>';
-    shShape  = '<ellipse cx="' + sx + '" cy="' + sy + '" rx="' + rx.toFixed(1) + '" ry="78" fill="#3c3d47"/>';
+    const rx = Math.max(r * Math.cos(t), 3.5);
+    const edge = Math.min(10 * Math.sin(t), 10);
+    objShape =
+      '<ellipse cx="' + (ox + edge) + '" cy="' + oy + '" rx="' + rx.toFixed(1) + '" ry="' + r + '" fill="#b57b12"/>' +
+      '<ellipse cx="' + ox + '" cy="' + oy + '" rx="' + rx.toFixed(1) + '" ry="' + r + '" fill="url(#discGrad)" stroke="#c7861a" stroke-width="2.5"/>';
+    shShape = '<ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (rx * sc).toFixed(1) + '" ry="' + (r * sc).toFixed(1) + '" fill="#241f18" filter="url(#shBlur)"/>';
   } else if(sh.shape === 'book'){
-    const w = Math.max(150 * Math.cos(t) + 18 * Math.sin(t), 18);
-    const x1 = (w / 2).toFixed(1);
-    objShape = '<rect x="' + (ox - x1) + '" y="' + (oy - 95) + '" width="' + w.toFixed(1) + '" height="190" rx="6" fill="#4d9b48" stroke="#33702f" stroke-width="3"/>';
-    shShape  = '<rect x="' + (sx - x1) + '" y="' + (sy - 95) + '" width="' + w.toFixed(1) + '" height="190" rx="6" fill="#3c3d47"/>';
+    const face = 120 * Math.cos(t), spine = 26 * Math.sin(t);
+    const w = Math.max(face + spine, 16);
+    objShape =
+      '<rect x="' + (ox - w / 2).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(spine, 2).toFixed(1) + '" height="168" fill="#2f6b2c"/>' +
+      '<rect x="' + (ox - w / 2 + Math.max(spine, 2) - 1).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(face, 8).toFixed(1) + '" height="168" rx="5" fill="url(#bookGrad)" stroke="#2f6b2c" stroke-width="2.5"/>' +
+      (face > 30 ? '<rect x="' + (ox - w / 2 + Math.max(spine, 2) + 8).toFixed(1) + '" y="' + (oy - 70) + '" width="' + Math.max(face - 22, 4).toFixed(1) + '" height="7" rx="3" fill="#ffffff" opacity="0.5"/>' : '');
+    shShape = '<rect x="' + (sx - w * sc / 2).toFixed(1) + '" y="' + (sy - 84 * sc).toFixed(1) + '" width="' + (w * sc).toFixed(1) + '" height="' + (168 * sc).toFixed(0) + '" rx="6" fill="#241f18" filter="url(#shBlur)"/>';
   } else {
-    objShape = '<circle cx="' + ox + '" cy="' + oy + '" r="78" fill="#4a7fd4" stroke="#2c5aa8" stroke-width="3"/>' +
-               '<ellipse cx="' + (ox - 24) + '" cy="' + (oy - 28) + '" rx="20" ry="12" fill="#ffffff" opacity="0.35"/>';
-    shShape  = '<circle cx="' + sx + '" cy="' + sy + '" r="78" fill="#3c3d47"/>';
+    objShape =
+      '<circle cx="' + ox + '" cy="' + oy + '" r="' + r + '" fill="url(#ballGrad)"/>' +
+      '<ellipse cx="' + (ox - 22) + '" cy="' + (oy - 26) + '" rx="17" ry="10" fill="#ffffff" opacity="0.55"/>';
+    shShape = '<circle cx="' + sx + '" cy="' + sy + '" r="' + (r * sc).toFixed(1) + '" fill="#241f18" filter="url(#shBlur)"/>';
   }
   const svg =
-    '<rect x="105" y="30" width="290" height="284" rx="14" fill="#ffffff"/>' +
-    '<rect x="520" y="30" width="290" height="284" rx="14" fill="#efe9dc"/>' +
-    '<text x="' + ox + '" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#6b7280">The object</text>' +
-    '<text x="' + sx + '" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#6b7280">The shadow it casts</text>' +
-    '<g stroke="#eda427" stroke-width="3" stroke-linecap="round">' +
-    '<line x1="52" y1="150" x2="86" y2="158"/><line x1="52" y1="172" x2="86" y2="172"/><line x1="52" y1="194" x2="86" y2="186"/></g>' +
-    '<rect x="14" y="152" width="34" height="40" rx="7" fill="#3c3d47"/>' +
-    '<rect x="44" y="160" width="10" height="24" rx="3" fill="#5b6474"/>' +
-    '<line x1="415" y1="172" x2="495" y2="172" stroke="#b9b2a2" stroke-width="3" stroke-dasharray="8 8"/>' +
-    '<polygon points="495,164 511,172 495,180" fill="#b9b2a2"/>' +
+    '<defs>' +
+    '<linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0.10"/></linearGradient>' +
+    '<radialGradient id="ballGrad" cx="0.35" cy="0.32" r="0.9">' +
+    '<stop offset="0" stop-color="#cfe0f8"/><stop offset="0.45" stop-color="#4a7fd4"/><stop offset="1" stop-color="#1e3a66"/></radialGradient>' +
+    '<radialGradient id="discGrad" cx="0.38" cy="0.35" r="0.95">' +
+    '<stop offset="0" stop-color="#ffd47a"/><stop offset="1" stop-color="#dd9314"/></radialGradient>' +
+    '<linearGradient id="bookGrad" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#63b25c"/><stop offset="1" stop-color="#3d8238"/></linearGradient>' +
+    '<linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#f6efdd"/><stop offset="1" stop-color="#e3d8bd"/></linearGradient>' +
+    '<filter id="shBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.5"/></filter>' +
+    '<filter id="lensGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="9"/></filter>' +
+    '</defs>' +
+    '<rect x="0" y="0" width="980" height="300" rx="16" fill="#171c2b"/>' +
+    '<ellipse cx="430" cy="284" rx="430" ry="16" fill="#0f1320"/>' +
+    '<polygon points="118,143 118,187 ' + wallX + ',282 ' + wallX + ',54" fill="url(#beamGrad)"/>' +
+    '<rect x="' + wallX + '" y="48" width="' + wallW + '" height="236" rx="10" fill="url(#wallGrad)"/>' +
+    '<circle cx="112" cy="165" r="17" fill="#ffe9a8" filter="url(#lensGlow)"/>' +
+    '<rect x="20" y="146" width="58" height="38" rx="9" fill="#3c4254"/>' +
+    '<rect x="30" y="154" width="38" height="22" rx="5" fill="#2a2f3e"/>' +
+    '<polygon points="78,146 108,136 108,194 78,184" fill="#4a5168"/>' +
+    '<rect x="106" y="136" width="8" height="58" rx="3" fill="#5b6478"/>' +
+    '<circle cx="117" cy="165" r="10" fill="#fff3cd"/>' +
+    '<text x="380" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#aab3c8">The object</text>' +
+    '<text x="' + sx + '" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#aab3c8">Its shadow</text>' +
     objShape + shShape;
   document.getElementById('shadowSim').innerHTML = svg;
   document.getElementById('shCap').innerHTML = shCaption();
+}
+
+/* ---------- lunar eclipse ---------- */
+const ecl = {v:0};
+const ECL = {moonR:56, umbX:1080, umbY:190, umbR:560, x0:300, x1:700, y:190};
+
+function eclSet(v){
+  ecl.v = Number(v);
+  eclRender();
+}
+function eclReset(){
+  ecl.v = 0;
+  document.getElementById('eclInput').value = 0;
+  eclRender();
+}
+function eclStars(){
+  let s = '';
+  for(let i = 0; i < 46; i++){
+    const x = ((i * 197) % 960) + 10;
+    const y = ((i * 89) % 355) + 12;
+    const rr = 0.9 + ((i * 13) % 10) / 8;
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + rr.toFixed(1) + '" fill="#ffffff" opacity="' + (0.35 + ((i * 7) % 5) / 10) + '"/>';
+  }
+  return s;
+}
+function eclCaption(f){
+  if(f <= 0) return 'A full Moon, about to slip into Earth&rsquo;s shadow. Drag it slowly to the right.';
+  if(f < 0.98) return 'The shadow is taking a bite out of the Moon. Look at the edge of the bite: it is always curved, part of one enormous circle.';
+  return 'Totality: the whole Moon sits inside Earth&rsquo;s shadow. It glows red because the only light reaching it is sunlight bent through Earth&rsquo;s air: sunset light from every sunrise and sunset on Earth at once.';
+}
+function eclRender(){
+  const mx = ECL.x0 + (ECL.x1 - ECL.x0) * ecl.v / 100;
+  const d = Math.hypot(ECL.umbX - mx, ECL.umbY - ECL.y);
+  let f; /* shadow coverage fraction, approximate */
+  if(d >= ECL.umbR + ECL.moonR) f = 0;
+  else if(d <= ECL.umbR - ECL.moonR) f = 1;
+  else f = (ECL.umbR + ECL.moonR - d) / (2 * ECL.moonR);
+  const total = f >= 0.98;
+  /* mini diagram moon dot x: 640..905 */
+  const dx = 640 + 265 * ecl.v / 100;
+  const svg =
+    '<defs>' +
+    '<radialGradient id="moonGrad" cx="0.38" cy="0.35" r="0.95">' +
+    '<stop offset="0" stop-color="#f2f0ea"/><stop offset="0.7" stop-color="#c9c5ba"/><stop offset="1" stop-color="#9a968a"/></radialGradient>' +
+    '<radialGradient id="bloodGrad" cx="0.42" cy="0.4" r="0.95">' +
+    '<stop offset="0" stop-color="#c4552e"/><stop offset="0.7" stop-color="#8a3018"/><stop offset="1" stop-color="#5b1d0e"/></radialGradient>' +
+    '<radialGradient id="sunGrad2" cx="0.5" cy="0.5" r="0.5">' +
+    '<stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f0b429"/></radialGradient>' +
+    '<filter id="sunGlow2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>' +
+    '<filter id="umbEdge" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>' +
+    '<clipPath id="umbClip"><circle cx="' + ECL.umbX + '" cy="' + ECL.umbY + '" r="' + ECL.umbR + '"/></clipPath>' +
+    '</defs>' +
+    '<rect x="0" y="0" width="980" height="380" rx="16" fill="#0b0f1e"/>' +
+    eclStars() +
+    /* main scene: umbra + moon */
+    '<circle cx="' + ECL.umbX + '" cy="' + ECL.umbY + '" r="' + ECL.umbR + '" fill="#050301" opacity="0.72" filter="url(#umbEdge)"/>' +
+    '<path d="M ' + (ECL.umbX - ECL.umbR * Math.cos(0.62)) + ' ' + (ECL.umbY - ECL.umbR * Math.sin(0.62)) +
+    ' A ' + ECL.umbR + ' ' + ECL.umbR + ' 0 0 0 ' + (ECL.umbX - ECL.umbR * Math.cos(-0.62)) + ' ' + (ECL.umbY - ECL.umbR * Math.sin(-0.62)) + '"' +
+    ' fill="none" stroke="#8fa3dd" stroke-width="2" stroke-dasharray="3 10" opacity="0.6"/>' +
+    '<text x="700" y="352" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" fill="#8fa3dd">the edge of Earth&rsquo;s shadow: one giant circle</text>' +
+    '<g>' +
+    '<circle cx="' + mx.toFixed(1) + '" cy="' + ECL.y + '" r="' + ECL.moonR + '" fill="url(#moonGrad)"/>' +
+    '<circle cx="' + (mx - 18).toFixed(1) + '" cy="' + (ECL.y - 20) + '" r="9" fill="#8d897d" opacity="0.5"/>' +
+    '<circle cx="' + (mx + 14).toFixed(1) + '" cy="' + (ECL.y + 8) + '" r="13" fill="#8d897d" opacity="0.4"/>' +
+    '<circle cx="' + (mx - 6).toFixed(1) + '" cy="' + (ECL.y + 30) + '" r="7" fill="#8d897d" opacity="0.5"/>' +
+    '<g clip-path="url(#umbClip)">' +
+    '<circle cx="' + mx.toFixed(1) + '" cy="' + ECL.y + '" r="' + (ECL.moonR + 1) + '" fill="url(#bloodGrad)" opacity="' + (total ? '1' : '0.96') + '"/>' +
+    '</g>' +
+    '</g>' +
+    '<text x="' + mx.toFixed(1) + '" y="' + (ECL.y - ECL.moonR - 14) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#cfd8f2">the Moon</text>' +
+    /* mini diagram strip */
+    '<rect x="16" y="16" width="948" height="86" rx="12" fill="#131a30" stroke="#232c4a" stroke-width="1.5"/>' +
+    '<circle cx="78" cy="59" r="20" fill="url(#sunGrad2)" filter="url(#sunGlow2)"/>' +
+    '<circle cx="78" cy="59" r="20" fill="url(#sunGrad2)"/>' +
+    '<polygon points="97,46 420,52 940,20 940,98 420,66 97,72" fill="#f6dd9c" opacity="0.10"/>' +
+    '<circle cx="420" cy="59" r="13" fill="#4a7fd4"/>' +
+    '<path d="M410 52 q6 -4 12 0 q-4 6 -12 0" fill="#4d9b48"/>' +
+    '<polygon points="433,52 940,26 940,92 433,66" fill="#000000" opacity="0.45"/>' +
+    '<circle cx="' + dx.toFixed(1) + '" cy="59" r="7" fill="' + (f >= 0.98 ? '#c4552e' : (f > 0 ? '#a5806a' : '#e8e5dc')) + '"/>' +
+    '<text x="78" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#8fa3dd">the Sun</text>' +
+    '<text x="420" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#8fa3dd">Earth</text>' +
+    '<text x="700" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" fill="#8fa3dd">Earth&rsquo;s shadow, stretching into space</text>' +
+    '<text x="' + Math.min(Math.max(dx, 630), 905).toFixed(1) + '" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" fill="#cfd8f2">Moon</text>';
+  document.getElementById('eclSim').innerHTML = svg;
+  document.getElementById('eclCap').innerHTML = eclCaption(f);
 }
 
 /* ---------- instruments match ---------- */
@@ -1517,6 +1721,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateNavButtons();
   renderTally();
   shRender();
+  eclRender();
 
   document.querySelectorAll('.inst-chip').forEach(chip => {
     chip.addEventListener('click', () => chipClick(chip.dataset.letter));
