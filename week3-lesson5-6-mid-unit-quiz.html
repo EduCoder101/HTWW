@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid-Unit Quiz · Space · Week 3, Lesson 5-6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6d4fa1;
+    --purple-dark:#54397e;
+    --purple-pale:#f0eaf8;
+    --ink:#2b2b33;
+    --line:#b9a8d6;
+    --cream:#faf6ef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Source Sans 3', Arial, sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    font-size:11.5pt;
+    line-height:1.45;
+  }
+  @page{size:A4 portrait; margin:13mm 14mm;}
+  .sheet{max-width:186mm; margin:0 auto; padding:10mm 0;}
+  @media print{
+    body{background:#fff;}
+    .sheet{padding:0; max-width:none;}
+    .screen-only{display:none !important;}
+  }
+  h1,h2,h3{font-family:'Fredoka', 'Source Sans 3', Arial, sans-serif; color:var(--ink); margin:0;}
+  h2{font-size:15pt; color:var(--purple-dark);}
+  p{margin:0 0 6pt;}
+
+  /* Title block */
+  .titleblock{
+    border:2.5px solid var(--purple);
+    border-radius:12px;
+    padding:12pt 14pt 10pt;
+    margin-bottom:10pt;
+    background:#fff;
+    break-inside:avoid;
+  }
+  .eyebrow{font-family:'Fredoka',sans-serif; font-size:9.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--purple); margin-bottom:2pt;}
+  h1{font-size:21pt; color:var(--purple-dark); margin-bottom:6pt;}
+  .nameline{display:flex; gap:16pt; margin:8pt 0 4pt; font-size:11.5pt;}
+  .nameline .fill{flex:1; border-bottom:1.4px solid var(--ink); min-width:60mm;}
+  .datefill{border-bottom:1.4px solid var(--ink); width:36mm;}
+  .rules{font-size:10.5pt; margin-top:4pt;}
+  .rules strong{color:var(--purple-dark);}
+
+  /* Mark tally */
+  .tally{display:flex; gap:0; border:1.6px solid var(--purple); border-radius:8px; overflow:hidden; margin-top:8pt; break-inside:avoid;}
+  .tally div{flex:1; text-align:center; padding:4pt 2pt 5pt; border-right:1px solid var(--line); font-size:9.5pt;}
+  .tally div:last-child{border-right:none; background:var(--purple-pale); font-weight:700;}
+  .tally .tlabel{font-family:'Fredoka',sans-serif; color:var(--purple-dark); display:block; font-size:9pt;}
+  .tally .tbox{display:block; font-size:11pt; margin-top:2pt; color:#555;}
+
+  /* Sections */
+  .section{margin:0 0 10pt;}
+  .sechead{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:2.5px solid var(--purple);
+    padding-bottom:2pt; margin-bottom:6pt;
+    break-inside:avoid; break-after:avoid;
+  }
+  .sechead .marks{font-family:'Fredoka',sans-serif; font-size:10.5pt; color:var(--purple); white-space:nowrap;}
+  .instr{font-size:10.8pt; margin-bottom:6pt;}
+  .instr em{color:var(--purple-dark);}
+
+  .qblock{break-inside:avoid; margin-bottom:7pt;}
+  .qnum{font-family:'Fredoka',sans-serif; font-weight:600; color:var(--purple-dark);}
+  .qmarks{font-size:9.5pt; color:#6b6b74; white-space:nowrap;}
+  .ansline{border-bottom:1.1px solid var(--line); height:7.2mm;}
+  .ansline + .ansline{margin-top:0;}
+
+  /* Section A layers */
+  .layerlist{list-style:none; margin:0; padding:0;}
+  .layerlist li{display:flex; align-items:center; gap:8pt; padding:2.6pt 0; break-inside:avoid;}
+  .numbox{width:9mm; height:8mm; border:1.6px solid var(--purple); border-radius:4px; flex:none; background:#fff;}
+  .layername{font-size:12pt;}
+
+  /* Section C table */
+  table.match{width:100%; border-collapse:collapse; margin-bottom:4pt;}
+  table.match td, table.match th{border:1.2px solid var(--line); padding:4pt 6pt; vertical-align:middle; font-size:10.8pt;}
+  table.match th{background:var(--purple-pale); font-family:'Fredoka',sans-serif; font-size:10pt; color:var(--purple-dark); text-align:left;}
+  td.writein{width:30mm;}
+  .wordbank{background:var(--purple-pale); border-radius:8px; padding:5pt 8pt; font-size:10.8pt; margin-bottom:6pt; break-inside:avoid;}
+  .wordbank strong{font-family:'Fredoka',sans-serif; color:var(--purple-dark);}
+
+  /* Section D */
+  .tf{display:flex; gap:6pt; align-items:center; flex:none;}
+  .tfbox{width:7mm; height:6.5mm; border:1.5px solid var(--purple); border-radius:3px; background:#fff; display:inline-block; vertical-align:middle;}
+  .tflabel{font-size:9.5pt; font-family:'Fredoka',sans-serif; color:var(--purple-dark);}
+  .dstate{display:flex; justify-content:space-between; gap:10pt; align-items:flex-start;}
+  .fixlabel{font-size:9.5pt; color:#6b6b74; margin:2pt 0 0;}
+
+  /* Section E passage */
+  .passage{
+    border:1.6px solid var(--purple);
+    border-radius:10px;
+    background:#fff;
+    padding:9pt 12pt;
+    margin-bottom:8pt;
+    break-inside:avoid;
+  }
+  .passage h3{font-size:13pt; color:var(--purple-dark); margin-bottom:4pt;}
+  .passage p{font-size:11pt; text-indent:0;}
+  .passage p:last-child{margin-bottom:0;}
+
+  .pagebreak{break-after:page; height:0;}
+
+  /* Teacher key */
+  .key{break-before:page;}
+  .keybanner{
+    background:var(--purple-dark);
+    color:#fff;
+    font-family:'Fredoka',sans-serif;
+    font-size:12pt;
+    text-align:center;
+    padding:5pt 10pt;
+    border-radius:8px;
+    margin-bottom:6pt;
+    letter-spacing:.04em;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .key{line-height:1.32;}
+  .key h2{font-size:11.5pt; margin:5pt 0 2pt;}
+  .key p, .key li{font-size:9.3pt; margin-bottom:2pt;}
+  .key ol, .key ul{margin:0 0 3pt 14pt; padding:0;}
+  .key li{margin-bottom:1.5pt;}
+  .accept{color:var(--purple-dark); font-style:italic;}
+  table.breakdown{border-collapse:collapse; margin-top:2pt;}
+  table.breakdown td, table.breakdown th{border:1px solid var(--line); padding:1.5pt 6pt; font-size:9pt;}
+  table.breakdown th{background:var(--purple-pale); font-family:'Fredoka',sans-serif; color:var(--purple-dark);}
+
+  .screen-only{
+    background:#fff;
+    border:2px dashed var(--purple);
+    border-radius:10px;
+    padding:8pt 12pt;
+    margin-bottom:10pt;
+    font-size:11pt;
+  }
+  .screen-only strong{color:var(--purple-dark);}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="screen-only">
+    <strong>Screen note:</strong> this file prints as an A4 quiz. The teacher key is the final page. Print the student pages only for the class, then print the key page separately for yourself.
+  </div>
+
+  <!-- ============ PAGE 1: TITLE + SECTION A ============ -->
+  <div class="titleblock">
+    <div class="eyebrow">Year 5 · How the World Works · Week 3, Lesson 5-6</div>
+    <h1>Mid-Unit Quiz · Space</h1>
+    <div class="nameline">
+      <span>Name: <span class="fill">&nbsp;</span></span>
+      <span>Date: <span class="datefill">&nbsp;</span></span>
+    </div>
+    <p class="rules"><strong>Books closed.</strong> This quiz covers everything we have explored in space so far: our cosmic address, Voyager and the Golden Record, the strange objects beyond our solar system, and the space myths we busted. Read each question carefully and show your best thinking.</p>
+    <div class="tally">
+      <div><span class="tlabel">A</span><span class="tbox">___ / 4</span></div>
+      <div><span class="tlabel">B</span><span class="tbox">___ / 5</span></div>
+      <div><span class="tlabel">C</span><span class="tbox">___ / 6</span></div>
+      <div><span class="tlabel">D</span><span class="tbox">___ / 6</span></div>
+      <div><span class="tlabel">E</span><span class="tbox">___ / 5</span></div>
+      <div><span class="tlabel">Total</span><span class="tbox">___ / 26</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sechead">
+      <h2>Section A · Our cosmic address</h2>
+      <span class="marks">4 marks</span>
+    </div>
+    <p class="instr">These eight layers of our cosmic address have been muddled up. Write the numbers <em>1 to 8</em> in the boxes, where <em>1 is the smallest</em> and <em>8 is the largest</em>.</p>
+    <ul class="layerlist">
+      <li><span class="numbox"></span><span class="layername">Milky Way</span></li>
+      <li><span class="numbox"></span><span class="layername">Sydney</span></li>
+      <li><span class="numbox"></span><span class="layername">Universe</span></li>
+      <li><span class="numbox"></span><span class="layername">Earth</span></li>
+      <li><span class="numbox"></span><span class="layername">Local Group</span></li>
+      <li><span class="numbox"></span><span class="layername">Roseville</span></li>
+      <li><span class="numbox"></span><span class="layername">Solar System</span></li>
+      <li><span class="numbox"></span><span class="layername">Australia</span></li>
+    </ul>
+  </div>
+
+  <div class="pagebreak"></div>
+
+  <!-- ============ PAGE 2: SECTION B ============ -->
+  <div class="section">
+    <div class="sechead">
+      <h2>Section B · The message we sent</h2>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="instr">Answer in full sentences where you can.</p>
+
+    <div class="qblock">
+      <p><span class="qnum">B1.</span> Voyager 1 left Earth in 1977. What makes it special among all the machines humans have ever built? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">B2.</span> Name <strong>two</strong> different kinds of things stored on the Golden Record. <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">B3.</span> The record's designers faced a tricky problem: anyone who found it would have no idea which star it came from. What did they include to solve this problem? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">B4.</span> Imagine you could add <strong>one</strong> thing to the Golden Record to tell strangers about life on Earth. What would you add, and <strong>why</strong> would it help a finder understand us? <span class="qmarks">(2 marks: your reason carries most of the marks)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sechead">
+      <h2>Section C · Strangers in the deep</h2>
+      <span class="marks">6 marks + 1 bonus</span>
+    </div>
+    <div class="wordbank"><strong>Word bank:</strong> star &nbsp;·&nbsp; nebula &nbsp;·&nbsp; galaxy &nbsp;·&nbsp; exoplanet &nbsp;·&nbsp; black hole &nbsp;&nbsp;(one of these is used <strong>twice</strong>)</div>
+    <table class="match">
+      <tr><th style="width:8mm;">#</th><th>Description</th><th style="width:30mm;">Object type</th></tr>
+      <tr><td>C1</td><td>A vast cloud of gas and dust, both a nursery where new stars form and a graveyard where old ones leave their remains.</td><td class="writein"></td></tr>
+      <tr><td>C2</td><td>An object whose gravity is so strong that not even light can escape from it.</td><td class="writein"></td></tr>
+      <tr><td>C3</td><td>A world circling a distant star, usually discovered when it makes its star's light dip slightly.</td><td class="writein"></td></tr>
+      <tr><td>C4</td><td>An enormous ball of hot gas that makes its own light through fusion.</td><td class="writein"></td></tr>
+      <tr><td>C5</td><td>Billions of stars, all held together in one vast family by gravity.</td><td class="writein"></td></tr>
+      <tr><td>C6</td><td>Our Sun is one of these.</td><td class="writein"></td></tr>
+    </table>
+    <div class="qblock">
+      <p><span class="qnum">Bonus.</span> What is the name of the black hole at the centre of our own galaxy? <span class="qmarks">(1 bonus mark)</span></p>
+      <div class="ansline" style="max-width:100mm;"></div>
+    </div>
+  </div>
+
+  <div class="pagebreak"></div>
+
+  <!-- ============ PAGE 3: SECTION D ============ -->
+  <div class="section">
+    <div class="sechead">
+      <h2>Section D · True, false, fix it</h2>
+      <span class="marks">6 marks</span>
+    </div>
+    <p class="instr">Tick <em>True</em> or <em>False</em> for each statement. Then <strong>fix every false one</strong> by rewriting it correctly on the line below: for false statements, the fix carries the mark.</p>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D1.</span> If you flew a spaceship through the asteroid belt, you would need to dodge rocks every few seconds.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D2.</span> During a lunar eclipse, the shadow Earth casts on the Moon is always round, and that is one clue that Earth is a sphere.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D3.</span> The Sun works like a giant bonfire, using up oxygen from space as it burns.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D4.</span> Wherever a comet travels, its tail always streams out behind it, like hair in the wind.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D5.</span> A shooting star is really a small piece of rock or dust glowing as it burns up in Earth's atmosphere.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <div class="dstate">
+        <p><span class="qnum">D6.</span> Astronauts have walked on the surface of the Moon and on the surface of Mars.</p>
+        <span class="tf"><span class="tflabel">True</span><span class="tfbox"></span><span class="tflabel">False</span><span class="tfbox"></span></span>
+      </div>
+      <p class="fixlabel">Fix (if false):</p>
+      <div class="ansline"></div>
+    </div>
+  </div>
+
+  <div class="pagebreak"></div>
+
+  <!-- ============ PAGE 4: SECTION E ============ -->
+  <div class="section">
+    <div class="sechead">
+      <h2>Section E · Unseen comprehension</h2>
+      <span class="marks">5 marks</span>
+    </div>
+    <p class="instr">Read this passage about a spacecraft you have <em>not</em> studied yet, then answer the questions. Every answer can be worked out from the passage and what you already know.</p>
+
+    <div class="passage">
+      <h3>The Spacecraft That Touched the Sun</h3>
+      <p>You already know that the Sun shines by fusion, and that its solar wind pushes comet tails across the sky. But the Sun still keeps secrets. Its outer atmosphere, called the corona, is far hotter than the surface below it, and nobody is sure why.</p>
+      <p>In 2018, NASA launched a spacecraft to investigate. The Parker Solar Probe is about the size of a small car, and it has done something no machine had ever done before: it has flown right through the corona itself. To survive, it hides behind a thick heat shield. While the front of the shield faces temperatures of more than 1,000 degrees Celsius, the instruments tucked safely behind it stay close to room temperature.</p>
+      <p>The probe is also the fastest object humans have ever built. At its closest approaches it travels at about 690,000 kilometres per hour, quick enough to cross Australia in under half a minute. Each time it swoops past the Sun, it gathers clues about why the corona is so hot and about how the solar wind begins its long journey outwards.</p>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">E1.</span> What is the corona? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">E2.</span> What has the Parker Solar Probe done that no machine had ever done before? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">E3.</span> How does the probe keep its instruments close to room temperature so near the Sun? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">E4.</span> Roughly how fast does the probe travel at its closest approaches, and what record does that speed give it? <span class="qmarks">(1 mark)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+
+    <div class="qblock">
+      <p><span class="qnum">E5.</span> Think back to what pushes a comet's tail. Using the passage, explain how the Parker Solar Probe's discoveries could help us understand comet tails better. <span class="qmarks">(1 mark: inference)</span></p>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+      <div class="ansline"></div>
+    </div>
+  </div>
+
+  <!-- ============ FINAL PAGE: TEACHER KEY ============ -->
+  <div class="key">
+    <div class="keybanner">TEACHER KEY: print student pages only</div>
+    <p><strong>Mid-Unit Quiz · Space</strong> · Week 3, Lesson 5-6 · Total 26 marks plus 1 bonus.</p>
+
+    <h2>Section A · Our cosmic address (4 marks)</h2>
+    <p>Correct numbers, top to bottom as printed: Milky Way <strong>6</strong>, Sydney <strong>2</strong>, Universe <strong>8</strong>, Earth <strong>4</strong>, Local Group <strong>7</strong>, Roseville <strong>1</strong>, Solar System <strong>5</strong>, Australia <strong>3</strong>.</p>
+    <p>Marking: 8 correct = 4; 6-7 correct = 3; 4-5 correct = 2; 2-3 correct = 1; fewer = 0.</p>
+
+    <h2>Section B · The message we sent (5 marks)</h2>
+    <ul>
+      <li><strong>B1</strong> (1): It is the most distant human-made object, now more than 25 billion kilometres from Earth. <span class="accept">Accept either the "most distant" idea or the distance.</span></li>
+      <li><strong>B2</strong> (1): Any two of: spoken greetings in many languages, music, sounds of Earth, encoded images, instructions for playing the record.</li>
+      <li><strong>B3</strong> (1): A map showing where Earth is, drawn relative to known space landmarks, so a finder could locate our star.</li>
+      <li><strong>B4</strong> (2): Open response. 1 mark for a sensible addition, 1 mark for a reason that explains what it would tell a stranger about life on Earth. <span class="accept">Accept any choice if the justification genuinely communicates something about Earth or its life; the reasoning carries the marks, not the object chosen.</span></li>
+    </ul>
+
+    <h2>Section C · Strangers in the deep (6 marks + 1 bonus)</h2>
+    <ul>
+      <li><strong>C1</strong> nebula · <strong>C2</strong> black hole · <strong>C3</strong> exoplanet · <strong>C4</strong> star · <strong>C5</strong> galaxy · <strong>C6</strong> star (the type used twice). 1 mark each.</li>
+      <li><strong>Bonus</strong> (1): Sagittarius A*. <span class="accept">Accept "Sagittarius A" or a close spelling.</span></li>
+    </ul>
+
+    <h2>Section D · True, false, fix it (6 marks)</h2>
+    <p>1 mark each. For D2 and D5 the correct tick earns the mark; for the four false statements the mark sits in the fix, not the tick.</p>
+    <ul>
+      <li><strong>D1 False.</strong> Fix: asteroids in the belt are on average roughly a million kilometres apart, so the belt is almost entirely empty space and flying through it is very safe.</li>
+      <li><strong>D2 True.</strong></li>
+      <li><strong>D3 False.</strong> Fix: the Sun is not on fire; there is no oxygen in space for burning. It shines by nuclear fusion, joining hydrogen into helium.</li>
+      <li><strong>D4 False.</strong> Fix: a comet's tail always points away from the Sun, so when a comet travels away from the Sun its tail goes in front of it.</li>
+      <li><strong>D5 True.</strong> <span class="accept">If a student ticks False here because "it is a meteor, not a star", the statement itself already says rock or dust, so True stands; discuss rather than award.</span></li>
+      <li><strong>D6 False.</strong> Fix: humans have only ever walked on the Moon; no human has set foot on another planet.</li>
+    </ul>
+
+    <h2>Section E · Unseen comprehension (5 marks)</h2>
+    <ul>
+      <li><strong>E1</strong> (1): The Sun's outer atmosphere.</li>
+      <li><strong>E2</strong> (1): It flew right through the corona, the first machine ever to do so.</li>
+      <li><strong>E3</strong> (1): The instruments hide behind a thick heat shield; the shield's front faces more than 1,000 degrees Celsius while everything behind it stays close to room temperature.</li>
+      <li><strong>E4</strong> (1): About 690,000 kilometres per hour, making it the fastest object humans have ever built. <span class="accept">Accept either half alone for the mark if clearly stated.</span></li>
+      <li><strong>E5</strong> (1, inference): The solar wind is what pushes comet tails, and the probe is gathering clues about how the solar wind begins. So if it works out where and how the solar wind starts, we will better understand the force that shapes comet tails. <span class="accept">Accept any answer that connects the probe's solar wind findings to the pushing of comet tails.</span></li>
+    </ul>
+
+    <h2>Suggested marks breakdown</h2>
+    <table class="breakdown">
+      <tr><th>Section</th><th>Marks</th><th>Focus</th></tr>
+      <tr><td>A · Our cosmic address</td><td>4</td><td>Ordering scales of the Universe</td></tr>
+      <tr><td>B · The message we sent</td><td>5</td><td>Recall plus reasoned design thinking</td></tr>
+      <tr><td>C · Strangers in the deep</td><td>6 (+1)</td><td>Object types and definitions</td></tr>
+      <tr><td>D · True, false, fix it</td><td>6</td><td>Misconceptions corrected in own words</td></tr>
+      <tr><td>E · Unseen comprehension</td><td>5</td><td>Reading new information; one inference</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>26 (+1 bonus)</strong></td><td>Guide: 21+ secure · 14-20 developing · below 14 revisit</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
