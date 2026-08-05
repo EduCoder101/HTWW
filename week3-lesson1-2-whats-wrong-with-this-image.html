@@ -623,7 +623,7 @@ function imgFail(img){
       <button class="ghost-btn" onclick="shReset()">Reset</button>
     </div>
     <svg id="shadowSim" viewBox="0 0 980 300" role="img" aria-label="A torch shines on the chosen object and casts its shadow on a wall"></svg>
-    <p class="sh-cap" id="shCap" aria-live="polite">Face-on, the disc casts a round shadow. Now turn it and keep your eyes on the wall.</p>
+    <p class="sh-cap" id="shCap" aria-live="polite">YOU see the disc&rsquo;s full face. But the TORCH sees only its thin edge, so the shadow is a thin line.</p>
     <div class="sh-verdicts" id="shVerdicts">
       <div class="sh-vrow" id="vrow-disc"><span class="sh-vname">Disc</span><span class="sh-vtext" id="vtext-disc">Not tested yet. Turn it all the way.</span></div>
       <div class="sh-vrow" id="vrow-book"><span class="sh-vname">Book</span><span class="sh-vtext" id="vtext-book">Not tested yet. Turn it all the way.</span></div>
@@ -632,9 +632,9 @@ function imgFail(img){
     <div class="callout blue" style="margin-bottom:0;" id="shPunch">
       <div class="co-title">The verdict</div>
       <div id="shPunchLocked">Test all three objects, turned all the way, to earn the verdict. A conclusion needs evidence first.</div>
-      <div id="shPunchText" style="display:none;">The disc and the book give themselves away the moment they turn: ovals, lines, thin strips. The ball is the only object that <strong>cannot help</strong> casting a circle, from every angle, every single time. So here is the test: if something up in the sky always casts a round shadow, it must be a ball. The next card shows the sky running that exact test.</div>
+      <div id="shPunchText" style="display:none;">A shadow is the outline of what the <strong>light</strong> sees, not what you see. The disc and the book give themselves away as they turn: lines, ovals, strips. Only the ball casts a circle from every angle, every single time. So if something in the sky always casts a round shadow, it must be a ball. Next card: the sky runs that exact test.</div>
     </div>
-    <div class="t-note">The physical torch demo kit (see Pat) runs here first if you have it: torch, cardboard disc, hardback book, ball, shadow on the whiteboard. The simulator is the recap and the record: the verdict table fills in as each object is tested, so the reasoning stays on screen. Before each turn of the slider ask for a prediction: "what will the shadow become?" The verdict callout stays locked until all three objects have been turned fully; let the class notice the ball is the odd one out before you read the verdict aloud.</div>
+    <div class="t-note">The physical torch demo kit (see Pat) runs here first if you have it: torch, cardboard disc, hardback book, ball, shadow on the whiteboard. The simulator is the recap and the record: the verdict table fills in as each object is tested, so the reasoning stays on screen. Before each turn of the slider ask for a prediction: "what will the shadow become?" The key idea, and the classic trap: the shadow is the silhouette the TORCH sees, not the one the class sees; the "What the torch sees" inset always matches the wall. The verdict callout stays locked until all three objects have been turned fully; let the class notice the ball is the odd one out before you read the verdict aloud.</div>
   </div>
   <div class="slide-nav">
     <button class="nav-btn" onclick="prevSlide()">Previous</button>
@@ -1424,8 +1424,8 @@ function gResetAll(){
 /* ---------- shadow simulator ---------- */
 const sh = {shape:'disc', ang:0, tested:{disc:false, book:false, ball:false}};
 const SH_VERDICTS = {
-  disc: 'Circle face-on, then an oval, then a thin line. Its shadow changes shape as it turns.',
-  book: 'A rectangle, then a narrower one, then a thin strip. Never a circle at any angle.',
+  disc: 'A thin line, then an oval, then a full circle. Its shadow changes shape as it turns.',
+  book: 'A thin strip, then a wider and wider rectangle. Never a circle at any angle.',
   ball: 'A circle. And a circle. And a circle. Its shadow never changes, whatever you do.'
 };
 
@@ -1475,44 +1475,56 @@ function shReset(){
 function shCaption(){
   const a = sh.ang;
   if(sh.shape === 'ball'){
-    if(a < 15) return 'The ball casts a round shadow. Turn it and watch closely...';
+    if(a < 15) return 'The torch sees a circle, you see a circle, everyone sees a circle. Turn it and watch closely...';
     return 'You are turning the ball, and its shadow refuses to change. A circle from every angle.';
   }
   if(sh.shape === 'disc'){
-    if(a < 15) return 'Face-on, the disc casts a round shadow. Now turn it and keep your eyes on the wall.';
-    if(a <= 70) return 'The disc&rsquo;s shadow has squashed into an oval. A turning disc cannot keep a round shadow.';
-    return 'Edge-on, the disc&rsquo;s shadow collapses into a thin line.';
+    if(a < 15) return 'YOU see the disc&rsquo;s full face. But the TORCH sees only its thin edge, so the shadow is a thin line.';
+    if(a <= 70) return 'As the disc turns towards the torch, the torch sees more of its face: the shadow grows into an oval.';
+    return 'Now the disc faces the torch square-on. The torch sees the whole face, and the shadow is a full circle.';
   }
-  if(a < 15) return 'Face-on, the book casts a rectangular shadow. Now turn it.';
-  if(a <= 70) return 'The book&rsquo;s shadow is a narrower rectangle. Still nothing like a circle.';
-  return 'Edge-on, the book&rsquo;s shadow is a thin strip.';
+  if(a < 15) return 'YOU see the book&rsquo;s cover. But the TORCH sees only its thin spine, so the shadow is a thin strip.';
+  if(a <= 70) return 'As the book turns, the torch sees more and more of the cover: the shadow widens.';
+  return 'Now the whole cover faces the torch, and the shadow is a big rectangle. Still not a circle.';
 }
 function shRender(){
   const t = sh.ang * Math.PI / 180;
   const ox = 380, oy = 165, r = 66;
   const wallX = 760, wallW = 190, sx = wallX + wallW / 2, sy = 168, sc = 1.12;
-  let objShape = '', shShape = '';
+  /* The shadow is the silhouette as seen FROM THE TORCH (side-on to the viewer):
+     when the viewer sees the disc's full face, the torch sees its edge, and vice versa. */
+  let objShape = '', shShape = '', torchSees = '';
+  const ivx = 109, ivy = 62, ivs = 0.34; /* torch's-view inset centre + scale */
   if(sh.shape === 'disc'){
-    const rx = Math.max(r * Math.cos(t), 3.5);
+    const rxView = Math.max(r * Math.cos(t), 3.5);
+    const rxTorch = Math.max(r * Math.sin(t), 3.5);
     const edge = Math.min(10 * Math.sin(t), 10);
     objShape =
-      '<ellipse cx="' + (ox + edge) + '" cy="' + oy + '" rx="' + rx.toFixed(1) + '" ry="' + r + '" fill="#b57b12"/>' +
-      '<ellipse cx="' + ox + '" cy="' + oy + '" rx="' + rx.toFixed(1) + '" ry="' + r + '" fill="url(#discGrad)" stroke="#c7861a" stroke-width="2.5"/>';
-    shShape = '<ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (rx * sc).toFixed(1) + '" ry="' + (r * sc).toFixed(1) + '" fill="#241f18" filter="url(#shBlur)"/>';
+      '<ellipse cx="' + (ox + edge) + '" cy="' + oy + '" rx="' + rxView.toFixed(1) + '" ry="' + r + '" fill="#b57b12"/>' +
+      '<ellipse cx="' + ox + '" cy="' + oy + '" rx="' + rxView.toFixed(1) + '" ry="' + r + '" fill="url(#discGrad)" stroke="#c7861a" stroke-width="2.5"/>';
+    shShape = '<ellipse cx="' + sx + '" cy="' + sy + '" rx="' + (rxTorch * sc).toFixed(1) + '" ry="' + (r * sc).toFixed(1) + '" fill="#241f18" filter="url(#shBlur)"/>';
+    torchSees = '<ellipse cx="' + ivx + '" cy="' + ivy + '" rx="' + Math.max(rxTorch * ivs, 1.5).toFixed(1) + '" ry="' + (r * ivs).toFixed(1) + '" fill="#e8ecf7"/>';
   } else if(sh.shape === 'book'){
-    const face = 120 * Math.cos(t), spine = 26 * Math.sin(t);
-    const w = Math.max(face + spine, 16);
+    const wView = Math.max(120 * Math.cos(t) + 26 * Math.sin(t), 16);
+    const wTorch = Math.max(120 * Math.sin(t) + 26 * Math.cos(t), 16);
+    const spine = 26 * Math.sin(t);
     objShape =
-      '<rect x="' + (ox - w / 2).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(spine, 2).toFixed(1) + '" height="168" fill="#2f6b2c"/>' +
-      '<rect x="' + (ox - w / 2 + Math.max(spine, 2) - 1).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(face, 8).toFixed(1) + '" height="168" rx="5" fill="url(#bookGrad)" stroke="#2f6b2c" stroke-width="2.5"/>' +
-      (face > 30 ? '<rect x="' + (ox - w / 2 + Math.max(spine, 2) + 8).toFixed(1) + '" y="' + (oy - 70) + '" width="' + Math.max(face - 22, 4).toFixed(1) + '" height="7" rx="3" fill="#ffffff" opacity="0.5"/>' : '');
-    shShape = '<rect x="' + (sx - w * sc / 2).toFixed(1) + '" y="' + (sy - 84 * sc).toFixed(1) + '" width="' + (w * sc).toFixed(1) + '" height="' + (168 * sc).toFixed(0) + '" rx="6" fill="#241f18" filter="url(#shBlur)"/>';
+      '<rect x="' + (ox - wView / 2).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(spine, 2).toFixed(1) + '" height="168" fill="#2f6b2c"/>' +
+      '<rect x="' + (ox - wView / 2 + Math.max(spine, 2) - 1).toFixed(1) + '" y="' + (oy - 84) + '" width="' + Math.max(120 * Math.cos(t), 8).toFixed(1) + '" height="168" rx="5" fill="url(#bookGrad)" stroke="#2f6b2c" stroke-width="2.5"/>' +
+      (120 * Math.cos(t) > 30 ? '<rect x="' + (ox - wView / 2 + Math.max(spine, 2) + 8).toFixed(1) + '" y="' + (oy - 70) + '" width="' + Math.max(120 * Math.cos(t) - 22, 4).toFixed(1) + '" height="7" rx="3" fill="#ffffff" opacity="0.5"/>' : '');
+    shShape = '<rect x="' + (sx - wTorch * sc / 2).toFixed(1) + '" y="' + (sy - 84 * sc).toFixed(1) + '" width="' + (wTorch * sc).toFixed(1) + '" height="' + (168 * sc).toFixed(0) + '" rx="6" fill="#241f18" filter="url(#shBlur)"/>';
+    torchSees = '<rect x="' + (ivx - wTorch * ivs / 2).toFixed(1) + '" y="' + (ivy - 84 * ivs).toFixed(1) + '" width="' + (wTorch * ivs).toFixed(1) + '" height="' + (168 * ivs).toFixed(0) + '" rx="2.5" fill="#e8ecf7"/>';
   } else {
     objShape =
       '<circle cx="' + ox + '" cy="' + oy + '" r="' + r + '" fill="url(#ballGrad)"/>' +
       '<ellipse cx="' + (ox - 22) + '" cy="' + (oy - 26) + '" rx="17" ry="10" fill="#ffffff" opacity="0.55"/>';
     shShape = '<circle cx="' + sx + '" cy="' + sy + '" r="' + (r * sc).toFixed(1) + '" fill="#241f18" filter="url(#shBlur)"/>';
+    torchSees = '<circle cx="' + ivx + '" cy="' + ivy + '" r="' + (r * ivs).toFixed(1) + '" fill="#e8ecf7"/>';
   }
+  const inset =
+    '<rect x="24" y="16" width="170" height="96" rx="10" fill="#10131f" stroke="#2a3350" stroke-width="1.5"/>' +
+    '<text x="' + ivx + '" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" fill="#8fa3dd">What the torch sees</text>' +
+    torchSees;
   const svg =
     '<defs>' +
     '<linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">' +
@@ -1538,9 +1550,9 @@ function shRender(){
     '<polygon points="78,146 108,136 108,194 78,184" fill="#4a5168"/>' +
     '<rect x="106" y="136" width="8" height="58" rx="3" fill="#5b6478"/>' +
     '<circle cx="117" cy="165" r="10" fill="#fff3cd"/>' +
-    '<text x="380" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#aab3c8">The object</text>' +
+    '<text x="380" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="19" fill="#aab3c8">What you see</text>' +
     '<text x="' + sx + '" y="34" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#aab3c8">Its shadow</text>' +
-    objShape + shShape;
+    objShape + shShape + inset;
   document.getElementById('shadowSim').innerHTML = svg;
   document.getElementById('shCap').innerHTML = shCaption();
 }
