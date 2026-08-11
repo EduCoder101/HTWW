@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4, Lesson 3-4 &middot; Capture sheet &middot; Reading the Sky: the Emu as a calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2f38; --muted:#6b7280; --line:#c9c2b2;
+    --teal:#199e8c; --teal-soft:#e2f4f1;
+    --green:#4d9b48; --green-soft:#e9f4e8;
+    --orange:#e2762d; --orange-soft:#fcefe3;
+    --charcoal:#26272e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#fff;color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif;}
+  h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  @page{size:A4;margin:11mm 12mm;}
+  .page{
+    width:186mm;margin:0 auto;
+    display:flex;flex-direction:column;
+  }
+  .page-1{page-break-after:always;}
+  @media screen{
+    body{background:#eceae4;padding:24px 0;}
+    .page{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,0.15);padding:11mm 12mm;margin-bottom:24px;min-height:273mm;}
+  }
+
+  .sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8mm;border-bottom:1.2mm solid var(--charcoal);padding-bottom:2.5mm;margin-bottom:4mm;}
+  .eyebrow{font-size:8.5pt;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-family:'Fredoka',sans-serif;}
+  h1{font-size:17pt;margin-top:1mm;}
+  .name-line{font-size:10.5pt;white-space:nowrap;}
+  .name-line .rule{display:inline-block;width:52mm;border-bottom:0.4mm solid var(--ink);height:4mm;}
+
+  .intro{font-size:10.5pt;margin-bottom:3.5mm;}
+
+  table.emu{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.emu th, table.emu td{border:0.45mm solid var(--charcoal);padding:2.4mm 3mm;vertical-align:top;text-align:left;}
+  table.emu th{font-family:'Fredoka',sans-serif;font-weight:600;font-size:10.5pt;background:var(--green-soft);}
+  th.season-col{width:30mm;}
+  td.season{font-family:'Fredoka',sans-serif;font-weight:500;font-size:10.5pt;background:#f6f4ef;}
+  td.season .months{font-size:8.5pt;color:var(--muted);font-family:'Source Sans 3',sans-serif;}
+  td.write{height:38mm;}
+  .summer-row td{height:16mm;background:#fbf8f1;}
+  .summer-row .sq{font-family:'Fredoka',sans-serif;font-weight:500;font-size:10.5pt;}
+  .summer-row .sq span{font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:10pt;}
+
+  .attrib{margin-top:auto;padding-top:3mm;font-size:8.5pt;color:var(--muted);font-style:italic;border-top:0.3mm solid var(--line);}
+
+  /* page 2 */
+  h2.p2-title{font-size:15pt;margin-bottom:1.5mm;}
+  .p2-sub{font-size:10.5pt;margin-bottom:4mm;}
+  .strand-row{display:flex;gap:5mm;margin-bottom:5mm;}
+  .strand-box{flex:1;border:0.5mm solid var(--charcoal);border-radius:3mm;overflow:hidden;}
+  .strand-box .sb-head{font-family:'Fredoka',sans-serif;font-weight:600;font-size:11.5pt;padding:2.5mm 4mm;}
+  .strand-box.map .sb-head{background:var(--teal-soft);border-bottom:0.45mm solid var(--charcoal);}
+  .strand-box.wx .sb-head{background:var(--orange-soft);border-bottom:0.45mm solid var(--charcoal);}
+  .strand-box .sb-body{padding:3mm 4mm 4mm;}
+  .prompt{font-size:10pt;font-weight:600;margin-bottom:1.5mm;}
+  .lines{margin-bottom:3.5mm;}
+  .lines .wl{border-bottom:0.35mm solid #8a8271;height:7.6mm;}
+  .tick{font-size:9.5pt;color:var(--muted);margin-bottom:2.5mm;}
+  .tick .box{display:inline-block;width:4mm;height:4mm;border:0.4mm solid var(--ink);vertical-align:-0.7mm;margin-right:1.5mm;}
+
+  .ext-box{border:0.5mm solid var(--charcoal);border-radius:3mm;overflow:hidden;margin-bottom:5mm;}
+  .ext-box .sb-head{font-family:'Fredoka',sans-serif;font-weight:600;font-size:11.5pt;padding:2.5mm 4mm;background:#f1eaf9;border-bottom:0.45mm solid var(--charcoal);}
+  .ext-box .sb-body{padding:3mm 4mm 4mm;}
+  .ext-q{font-size:10.5pt;margin-bottom:2mm;}
+
+  .teacher-strip{
+    margin-top:auto;border:0.35mm dashed #8a6a2f;border-radius:2mm;background:#faf3e0;
+    color:#6b4f1d;font-size:8.5pt;padding:2mm 3.5mm;
+  }
+  .teacher-strip strong{font-family:'Fredoka',sans-serif;}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page page-1">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Year 5 &middot; How the World Works &middot; Week 4, Lesson 3-4</div>
+      <h1>Reading the Sky: the Emu as a calendar</h1>
+    </div>
+    <div class="name-line">Name <span class="rule"></span></div>
+  </div>
+
+  <p class="intro">As each season card is shown, record <strong>where the Emu sits in the sky</strong> and <strong>what it tells the people</strong>. This calendar is the knowledge of the Kamilaroi and Euahlayi Peoples.</p>
+
+  <table class="emu">
+    <tr>
+      <th class="season-col">Season</th>
+      <th>Where is the Emu?</th>
+      <th>What does it tell the people?</th>
+    </tr>
+    <tr>
+      <td class="season">April and May<div class="months">autumn</div></td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="season">June and July<div class="months">winter</div></td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="season">August<div class="months">late winter</div></td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="season">Later in the year<div class="months">spring</div></td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr class="summer-row">
+      <td colspan="3"><span class="sq">And in summer? <span>In summer the Emu is not seen in the sky. Where is it said to have gone?</span></span></td>
+    </tr>
+  </table>
+
+  <p class="attrib">Knowledge of the Kamilaroi and Euahlayi Peoples, from Star Stories of the Dreaming (&copy; Macquarie University 2014), shared by its holders.</p>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Year 5 &middot; How the World Works &middot; Week 4, Lesson 3-4</div>
+      <h1>Choose one strand to explore</h1>
+    </div>
+    <div class="name-line">Name <span class="rule"></span></div>
+  </div>
+
+  <p class="p2-sub">Tick the strand your pair explored, and record what you found.</p>
+
+  <div class="strand-row">
+    <div class="strand-box map">
+      <div class="sb-head">The sky as a map</div>
+      <div class="sb-body">
+        <p class="tick"><span class="box"></span>We explored this strand</p>
+        <p class="prompt">What did people read in the sky?</p>
+        <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+        <p class="prompt">What did it tell them?</p>
+        <div class="lines" style="margin-bottom:0;"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+      </div>
+    </div>
+    <div class="strand-box wx">
+      <div class="sb-head">The sky as a weather guide</div>
+      <div class="sb-body">
+        <p class="tick"><span class="box"></span>We explored this strand</p>
+        <p class="prompt">What did people read in the sky?</p>
+        <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+        <p class="prompt">What did it tell them?</p>
+        <div class="lines" style="margin-bottom:0;"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ext-box">
+    <div class="sb-head">Extension</div>
+    <div class="sb-body">
+      <p class="ext-q">How can the sky be a reflection of the land? Use the Emu as your example.</p>
+      <div class="lines" style="margin-bottom:0;"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+    </div>
+  </div>
+
+  <div class="teacher-strip"><strong>Teacher:</strong> answers come from the Star Stories guide and the Ngarrngga modules, used as provided.</div>
+</div>
+
+</body>
+</html>

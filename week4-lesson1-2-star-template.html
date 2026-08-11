@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 &middot; What Holds It All Together? &middot; Fact star template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 9mm; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Source Sans 3',Arial,sans-serif;color:#2b2f38;background:#fff;}
+  h1,h2{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .page{
+    width:192mm;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .page.brk{break-after:page;}
+  .page-head{
+    width:100%;display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:0.6mm solid #2b2f38;padding-bottom:1.5mm;margin-bottom:3mm;
+  }
+  .page-head h1{font-size:13pt;}
+  .page-head .ph-sub{font-family:'Fredoka',sans-serif;font-size:9.5pt;color:#6b7280;}
+  .star-block{break-inside:avoid;text-align:center;}
+  .star-svg{display:block;margin:0 auto;}
+  .hint{font-size:8.5pt;color:#8b93a5;width:100%;text-align:center;margin-top:1.5mm;}
+  .grid2{
+    width:100%;display:grid;grid-template-columns:1fr 1fr;
+    justify-items:center;align-items:center;row-gap:4mm;
+  }
+  .slips{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+  .slip{
+    break-inside:avoid;border:0.5mm dashed #8b93a5;border-radius:3mm;
+    padding:4mm 5mm;min-height:38mm;display:flex;flex-direction:column;gap:3.5mm;justify-content:center;
+  }
+  .slip-row{display:flex;align-items:baseline;gap:2mm;}
+  .slip-label{font-family:'Fredoka',sans-serif;font-weight:500;font-size:10.5pt;white-space:nowrap;}
+  .slip-line{flex:1;border-bottom:0.3mm solid #b9c1d2;height:5mm;}
+  .slip-line.full{width:100%;}
+  .slip-check{font-family:'Fredoka',sans-serif;font-size:10pt;display:flex;gap:3mm;align-items:center;flex-wrap:wrap;}
+  .cb{display:inline-block;width:4.5mm;height:4.5mm;border:0.4mm solid #2b2f38;border-radius:1mm;margin-right:1mm;vertical-align:middle;}
+  @media screen{
+    body{background:#e8e4da;padding:10mm 0;}
+    .page{background:#fff;box-shadow:0 4mm 10mm rgba(0,0,0,0.15);padding:9mm;margin-bottom:8mm;min-height:288mm;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page brk">
+  <div class="page-head">
+    <h1>Week 4 &middot; What Holds It All Together?</h1>
+    <span class="ph-sub">Fact star template &middot; large stars</span>
+  </div>
+  <div class="star-block"><svg class="star-svg" width="132.1mm" height="125.8mm" viewBox="0 0 132.12 125.76" xmlns="http://www.w3.org/2000/svg"><path d="M66.06,1.06 L84.14,44.52 L131.06,48.29 L95.31,78.91 L106.23,124.70 L66.06,100.16 L25.89,124.70 L36.81,78.91 L1.06,48.29 L47.98,44.52 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="26.42" y1="62.57" x2="105.70" y2="62.57" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="28.47" y1="76.24" x2="103.65" y2="76.24" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="40.09" y1="89.91" x2="92.03" y2="89.91" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="66.06" cy="21.56" r="5.50" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+  <div class="star-block"><svg class="star-svg" width="132.1mm" height="125.8mm" viewBox="0 0 132.12 125.76" xmlns="http://www.w3.org/2000/svg"><path d="M66.06,1.06 L84.14,44.52 L131.06,48.29 L95.31,78.91 L106.23,124.70 L66.06,100.16 L25.89,124.70 L36.81,78.91 L1.06,48.29 L47.98,44.52 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="26.42" y1="62.57" x2="105.70" y2="62.57" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="28.47" y1="76.24" x2="103.65" y2="76.24" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="40.09" y1="89.91" x2="92.03" y2="89.91" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="66.06" cy="21.56" r="5.50" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+  <p class="hint">Cut along the thick line. Write your fact on the dotted lines, big enough to read from a metre away. Colour the small circle in your group's arm colour.</p>
+</div>
+
+<div class="page brk">
+  <div class="page-head">
+    <h1>Week 4 &middot; What Holds It All Together?</h1>
+    <span class="ph-sub">Fact star template &middot; small stars</span>
+  </div>
+  <div class="grid2">
+    <div class="star-block"><svg class="star-svg" width="90.1mm" height="85.8mm" viewBox="0 0 90.12 85.81" xmlns="http://www.w3.org/2000/svg"><path d="M45.06,1.06 L57.30,30.48 L89.06,33.03 L64.86,53.76 L72.25,84.75 L45.06,68.14 L17.87,84.75 L25.26,53.76 L1.06,33.03 L32.82,30.48 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="18.69" y1="45.47" x2="71.43" y2="45.47" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="23.32" y1="56.58" x2="66.80" y2="56.58" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="45.06" cy="14.94" r="5.09" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+    <div class="star-block"><svg class="star-svg" width="90.1mm" height="85.8mm" viewBox="0 0 90.12 85.81" xmlns="http://www.w3.org/2000/svg"><path d="M45.06,1.06 L57.30,30.48 L89.06,33.03 L64.86,53.76 L72.25,84.75 L45.06,68.14 L17.87,84.75 L25.26,53.76 L1.06,33.03 L32.82,30.48 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="18.69" y1="45.47" x2="71.43" y2="45.47" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="23.32" y1="56.58" x2="66.80" y2="56.58" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="45.06" cy="14.94" r="5.09" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+    <div class="star-block"><svg class="star-svg" width="90.1mm" height="85.8mm" viewBox="0 0 90.12 85.81" xmlns="http://www.w3.org/2000/svg"><path d="M45.06,1.06 L57.30,30.48 L89.06,33.03 L64.86,53.76 L72.25,84.75 L45.06,68.14 L17.87,84.75 L25.26,53.76 L1.06,33.03 L32.82,30.48 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="18.69" y1="45.47" x2="71.43" y2="45.47" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="23.32" y1="56.58" x2="66.80" y2="56.58" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="45.06" cy="14.94" r="5.09" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+    <div class="star-block"><svg class="star-svg" width="90.1mm" height="85.8mm" viewBox="0 0 90.12 85.81" xmlns="http://www.w3.org/2000/svg"><path d="M45.06,1.06 L57.30,30.48 L89.06,33.03 L64.86,53.76 L72.25,84.75 L45.06,68.14 L17.87,84.75 L25.26,53.76 L1.06,33.03 L32.82,30.48 Z" fill="none" stroke="#2b2f38" stroke-width="1.06" stroke-linejoin="round"/><line x1="18.69" y1="45.47" x2="71.43" y2="45.47" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><line x1="23.32" y1="56.58" x2="66.80" y2="56.58" stroke="#b9c1d2" stroke-width="0.35" stroke-dasharray="0.1 1.6" stroke-linecap="round"/><circle cx="45.06" cy="14.94" r="5.09" fill="none" stroke="#8b93a5" stroke-width="0.5" stroke-dasharray="1.2 1.2"/></svg></div>
+  </div>
+  <p class="hint">Small stars suit short, sharp facts. Colour the small circle in your group's arm colour.</p>
+</div>
+
+<div class="page">
+  <div class="page-head">
+    <h1>Week 4 &middot; What Holds It All Together?</h1>
+    <span class="ph-sub">Draft slips &middot; draft first, check, then cut your star</span>
+  </div>
+  <div class="slips"><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div><div class="slip">
+  <div class="slip-row"><span class="slip-label">My fact:</span><span class="slip-line"></span></div>
+  <div class="slip-row"><span class="slip-line full"></span></div>
+  <div class="slip-row"><span class="slip-label">Checked by:</span><span class="slip-line"></span></div>
+  <div class="slip-check"><span class="cb"></span>Specific? <span class="cb"></span>Surprising? <span class="cb"></span>True?</div>
+</div></div>
+  <p class="hint">Draft your fact here first. A partner checks all three boxes before the star is cut.</p>
+</div>
+
+</body>
+</html>

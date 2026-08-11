@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4, Lesson 5-6 &middot; What Has Space Done For Us? &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+function imgFail(img){
+  var alt = img.getAttribute('data-alt-src');
+  if(alt){ img.removeAttribute('data-alt-src'); img.src = alt; return; }
+  var d = document.createElement('div');
+  d.className = 'img-fallback';
+  var t = document.createElement('div');
+  t.className = 'if-big';
+  t.textContent = img.getAttribute('data-fallback-title') || 'Image unavailable';
+  var c = document.createElement('div');
+  c.className = 'if-cap';
+  c.textContent = img.getAttribute('data-fallback-cap') || '';
+  d.appendChild(t); d.appendChild(c);
+  img.parentNode.replaceChild(d, img);
+}
+</script>
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --header-h: 118px;
+    --sidebar-w: 260px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- compact header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+
+  /* ---------- phase nav ---------- */
+  .phase-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .sidebar-toggle{
+    background:none;border:none;font-size:1.3rem;cursor:pointer;
+    color:var(--ink);padding:4px 12px 4px 4px;line-height:1;
+  }
+  .phase-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);
+    background:none;border:none;cursor:pointer;
+    padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .phase-btn:hover{color:var(--ink);}
+  .phase-btn.active{color:var(--ink);}
+  .phase-btn[data-phase="learning"].active{border-color:var(--red);}
+  .phase-btn[data-phase="hook"].active{border-color:var(--amber);}
+  .phase-btn[data-phase="space"].active{border-color:var(--blue);}
+  .phase-btn[data-phase="chains"].active{border-color:var(--teal);}
+  .phase-btn[data-phase="case"].active{border-color:var(--green);}
+  .phase-btn[data-phase="youhelp"].active{border-color:var(--orange);}
+  .phase-btn[data-phase="plenary"].active{border-color:var(--purple);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--charcoal);color:#cfd3dc;
+    padding:calc(var(--header-h) + 14px) 0 30px 0;
+    overflow-y:auto;z-index:200;
+    transition:width .25s ease;
+  }
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;overflow:hidden;}
+  .sidebar .sec-title{
+    font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#8b93a5;padding:16px 18px 6px 18px;
+  }
+  .sidebar button.side-item{
+    display:block;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;
+    color:#cfd3dc;font-family:'Source Sans 3',sans-serif;font-size:0.95rem;
+    padding:7px 18px;border-left:4px solid transparent;
+  }
+  .sidebar button.side-item:hover{background:var(--charcoal-2);color:#fff;}
+  .sidebar button.side-item.current{
+    background:var(--charcoal-2);color:#fff;border-left-color:var(--teal);
+  }
+
+  /* ---------- main / slides ---------- */
+  main{
+    margin-left:var(--sidebar-w);
+    padding:32px 60px 40px;
+    transition:margin-left .25s ease;
+  }
+  body.sidebar-collapsed main{margin-left:0;}
+  .slide{display:none;max-width:960px;margin:0 auto;}
+  .slide.mid{max-width:1160px;}
+  .slide.wide{max-width:1420px;}
+  .slide.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:36px 44px;
+  }
+  .card h2{font-size:2rem;margin-bottom:14px;}
+  .card h3{font-size:1.4rem;margin:18px 0 8px 0;}
+  .card p, .card li{font-size:1.35rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:8px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  /* LISC */
+  .lisc-card{border-top:6px solid var(--red);}
+  .lisc-card h2{margin-bottom:16px;}
+  .lisc-card h3{color:var(--ink);margin-top:18px;}
+  .lisc-card p, .lisc-card li{font-size:1.4rem;}
+  .lisc-card ul{list-style:none;margin-left:0;}
+  .lisc-card ul li{padding-left:34px;position:relative;margin-bottom:8px;}
+  .lisc-card ul li::before{
+    content:'\2713';position:absolute;left:0;top:0;
+    color:var(--teal);font-weight:700;
+  }
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:18px 24px;margin:18px 0;
+    font-size:1.3rem;
+  }
+  .callout .co-title{font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+
+  /* big idea */
+  .big-idea{
+    background:linear-gradient(135deg,#fdf3e0 0%,#fbe9d9 100%);
+    text-align:center;padding:56px 44px;
+  }
+  .big-idea p{font-size:1.6rem;}
+  .big-idea .headline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2.1rem;margin-bottom:14px;}
+  .big-idea.tealish{background:linear-gradient(135deg,#e2f4f1 0%,#d5efe9 100%);}
+  .big-idea.orangish{background:linear-gradient(135deg,#fcefe3 0%,#fbe5d2 100%);}
+
+  /* reveal buttons */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:10px 26px;color:#fff;background:var(--teal);
+    margin:6px 0;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.blue{background:var(--blue);}
+  .reveal-btn.orange{background:var(--orange);}
+  .reveal-btn.green{background:var(--green);}
+  .reveal-btn:disabled{opacity:0.4;cursor:default;}
+  .reveal-content{display:none;margin-top:10px;}
+  .reveal-content.open{display:block;animation:fadeIn .25s ease;}
+  .ghost-btn{
+    background:none;border:none;color:var(--muted);cursor:pointer;
+    font-size:0.95rem;text-decoration:underline;font-family:'Source Sans 3',sans-serif;
+  }
+
+  /* photo slides */
+  .photo-frame{
+    border-radius:14px;overflow:hidden;background:#1e1f24;
+    display:flex;align-items:center;justify-content:center;
+    min-height:420px;margin-bottom:16px;
+  }
+  .photo-frame img{width:100%;max-height:640px;object-fit:contain;display:block;}
+  .img-fallback{
+    width:100%;min-height:420px;border-radius:14px;
+    border:3px dashed #c9c2b2;background:#f6f4ef;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:#8a8271;text-align:center;padding:30px;
+  }
+  .img-fallback .if-big{font-family:'Fredoka',sans-serif;font-size:1.5rem;font-weight:600;}
+  .img-fallback .if-cap{font-size:1.05rem;}
+  .photo-cap{font-size:0.98rem;color:var(--muted);}
+
+  /* hidden teacher layer */
+  .t-note{
+    display:none;background:#efe1bd;color:#6b4f1d;border-radius:12px;
+    padding:14px 18px 14px 56px;margin:18px 0 0;position:relative;
+    font-size:1.05rem;line-height:1.5;text-align:left;
+  }
+  .t-note::before{
+    content:'T';position:absolute;left:14px;top:13px;width:30px;height:30px;
+    border-radius:50%;background:#8a6a2f;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;
+    text-align:center;line-height:30px;
+  }
+  body.teacher .t-note{display:block;}
+
+  /* ---------- hook: four ordinary things ---------- */
+  .hook-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px;}
+  @media (max-width:1100px){.hook-grid{grid-template-columns:repeat(2,1fr);}}
+  .hook-tile{
+    border:2px solid var(--line);border-radius:14px;padding:14px 16px;
+    display:flex;flex-direction:column;gap:8px;background:#fffdf8;
+  }
+  .hook-tile .ht-icon{display:flex;justify-content:center;}
+  .hook-tile .ht-icon svg{width:86px;height:86px;}
+  .hook-tile .ht-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;text-align:center;}
+  .hook-tile.revealed{border-color:var(--amber);background:var(--amber-soft);}
+  .hook-tile .ht-story{display:none;font-size:1.08rem;line-height:1.4;text-align:center;}
+  .hook-tile.revealed .ht-story{display:block;animation:flipIn .45s ease;}
+  .hook-tile.revealed .ht-icon{display:none;}
+  @keyframes flipIn{from{transform:rotateY(90deg);opacity:0;}to{transform:none;opacity:1;}}
+  .ht-votes{display:flex;gap:8px;justify-content:center;}
+  .ht-vote{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.92rem;
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 13px;cursor:pointer;
+  }
+  .ht-vote:hover{border-color:var(--amber);}
+  .ht-vote:disabled{opacity:0.5;cursor:default;}
+  .ht-bars{display:flex;flex-direction:column;gap:4px;}
+  .ht-bar-row{display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--muted);}
+  .ht-bar-row .lbl{flex:0 0 26px;font-family:'Fredoka',sans-serif;}
+  .ht-bar-track{flex:1;height:12px;background:#f1ede3;border-radius:999px;overflow:hidden;}
+  .ht-bar-fill{height:100%;width:0%;border-radius:999px;transition:width .3s ease;}
+  .ht-bar-fill.yes{background:var(--amber);}
+  .ht-bar-fill.no{background:#b9bec9;}
+  .ht-bar-row .cnt{flex:0 0 20px;text-align:right;}
+  .ht-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .ht-actions .reveal-btn{font-size:0.92rem;padding:7px 18px;margin:0;}
+  .ht-msg{font-size:0.92rem;color:#a8500f;text-align:center;min-height:0;}
+  .hook-close{display:none;margin-top:18px;}
+  .hook-close.open{display:block;animation:fadeIn .3s ease;}
+
+  /* ---------- two ways ---------- */
+  .ways-grid{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap;}
+  .way-box{
+    flex:1;min-width:300px;border-radius:14px;padding:24px 26px;text-align:center;
+  }
+  .way-box.sky{background:var(--blue-soft);border-top:6px solid var(--blue);}
+  .way-box.home{background:var(--teal-soft);border-top:6px solid var(--teal);}
+  .way-box svg{width:110px;height:110px;margin-bottom:8px;}
+  .way-box h3{margin-top:0;font-size:1.5rem;}
+  .way-box p{font-size:1.25rem;}
+
+  /* ---------- satellite hotspots ---------- */
+  .sat-layout{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;}
+  .sat-left{flex:1.3;min-width:420px;}
+  .sat-right{flex:1;min-width:300px;}
+  #satmap .sat-hot{cursor:pointer;}
+  #satmap .sat-hot .halo{opacity:0;transition:opacity .15s ease;}
+  #satmap .sat-hot:hover .halo{opacity:0.5;}
+  #satmap .sat-hot.sel .halo{opacity:1;}
+  .sat-info{
+    border-radius:14px;padding:22px 26px;min-height:280px;background:#f6f4ef;
+  }
+  .sat-info h3{margin-top:0;font-size:1.5rem;}
+  .sat-info p{font-size:1.22rem;margin-bottom:10px;}
+  .sat-chip{
+    display:inline-block;background:var(--blue-soft);border-radius:12px;
+    padding:10px 18px;font-size:1.12rem;margin-top:14px;color:#2c5aa8;
+  }
+
+  /* ---------- spin-off gallery ---------- */
+  .spin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px;}
+  @media (max-width:1100px){.spin-grid{grid-template-columns:repeat(2,1fr);}}
+  .spin-tile{
+    border:2px solid var(--line);border-radius:14px;padding:14px;
+    background:#fffdf8;cursor:pointer;text-align:center;
+    display:flex;flex-direction:column;gap:6px;min-height:196px;
+    justify-content:flex-start;font-family:inherit;
+  }
+  .spin-tile:hover{border-color:var(--blue);}
+  .spin-tile .sp-icon svg{width:78px;height:78px;}
+  .spin-tile .sp-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.12rem;}
+  .spin-tile .sp-ask{font-size:0.92rem;color:var(--muted);}
+  .spin-tile .sp-story{display:none;font-size:1.02rem;line-height:1.4;}
+  .spin-tile.revealed{border-color:var(--blue);background:var(--blue-soft);cursor:default;}
+  .spin-tile.revealed .sp-icon,.spin-tile.revealed .sp-ask{display:none;}
+  .spin-tile.revealed .sp-story{display:block;animation:flipIn .45s ease;}
+  .spin-dots{display:flex;gap:8px;justify-content:center;margin-top:14px;align-items:center;}
+  .spin-dot{width:14px;height:14px;border-radius:50%;background:#e3ddcf;transition:background .3s ease;}
+  .spin-dot.done{background:var(--blue);}
+  .spin-count{font-size:1rem;color:var(--muted);margin-left:8px;}
+
+  /* ---------- ripple ---------- */
+  .ripple-stage{
+    position:relative;width:240px;height:240px;margin:8px auto 18px;
+  }
+  .ripple-ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:4px solid var(--teal);opacity:0;
+    animation:ripple 3.2s ease-out infinite;
+  }
+  .ripple-ring:nth-child(2){animation-delay:0.8s;}
+  .ripple-ring:nth-child(3){animation-delay:1.6s;}
+  .ripple-ring:nth-child(4){animation-delay:2.4s;}
+  .ripple-stone{
+    position:absolute;left:50%;top:50%;width:26px;height:26px;
+    transform:translate(-50%,-50%);border-radius:50%;background:#31323b;
+  }
+  @keyframes ripple{
+    0%{transform:scale(0.12);opacity:0.85;}
+    100%{transform:scale(1.05);opacity:0;}
+  }
+
+  /* ---------- chain builder ---------- */
+  .chain-wrap{display:flex;gap:20px;align-items:stretch;margin-top:10px;}
+  @media (max-width:1100px){.chain-wrap{flex-direction:column;}}
+  .chain-tray{
+    flex:0 0 300px;background:#f6f4ef;border-radius:14px;padding:14px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .chain-tray .tray-title{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1px;font-size:0.85rem;
+  }
+  .chain-card{
+    background:#fff;border:2px solid var(--teal);border-radius:12px;
+    padding:9px 13px;font-size:1.02rem;line-height:1.35;cursor:grab;
+    box-shadow:0 3px 8px rgba(43,47,56,0.08);user-select:none;text-align:left;
+    font-family:'Source Sans 3',sans-serif;color:var(--ink);
+  }
+  .chain-card:hover{background:var(--teal-soft);}
+  .chain-card.selected{background:var(--teal);color:#fff;border-color:#0e6e61;}
+  .chain-card.dragging{opacity:0.5;}
+  .chain-card.placed-away{display:none;}
+  .chain-board{
+    flex:1;position:relative;background:#f2fbf9;border-radius:14px;
+    padding:16px 22px;display:flex;flex-direction:column;align-items:center;gap:30px;
+  }
+  #slide-6 .card{padding:24px 36px;}
+  #slide-6 .card h2{margin-bottom:6px;}
+  #slide-8 .card{padding:24px 36px;}
+  #slide-8 .card h2{margin-bottom:8px;}
+  #chainArrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .chain-start{
+    position:relative;z-index:1;
+    background:var(--charcoal);color:#fff;border-radius:12px;
+    padding:12px 22px;font-size:1.08rem;max-width:420px;text-align:center;
+    font-family:'Fredoka',sans-serif;font-weight:500;
+  }
+  .chain-row{position:relative;z-index:1;display:flex;gap:14px;width:100%;justify-content:center;}
+  .chain-slot{
+    min-height:56px;border:2px dashed #b9d8d1;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:0.92rem;color:#7f9a94;padding:8px 12px;cursor:pointer;
+    background:rgba(255,255,255,0.6);line-height:1.3;
+  }
+  .chain-row.r1 .chain-slot{width:340px;}
+  .chain-row.r2 .chain-slot{flex:1;min-width:0;}
+  .chain-row.r3 .chain-slot{width:340px;}
+  .chain-slot.over{border-color:var(--teal);background:var(--teal-soft);}
+  .chain-slot.filled{
+    border-style:solid;border-color:var(--teal);background:#fff;
+    color:var(--ink);font-size:1.0rem;box-shadow:0 3px 8px rgba(43,47,56,0.08);
+  }
+  .chain-slot.filled:hover{background:var(--teal-soft);}
+  .chain-msg{
+    min-height:0;margin-top:10px;border-radius:10px;padding:7px 16px;
+    font-size:1.08rem;background:var(--teal-soft);display:none;
+  }
+  .chain-msg.show{display:block;animation:fadeIn .25s ease;}
+  .chain-msg.nudge{background:var(--amber-soft);}
+  .dyk-row{display:none;gap:18px;margin-top:10px;}
+  .dyk-row.open{display:flex;flex-wrap:wrap;}
+  .dyk-card{flex:1;min-width:300px;perspective:900px;}
+  .dyk-inner{
+    position:relative;width:100%;min-height:96px;
+    transition:transform .7s ease;transform-style:preserve-3d;
+  }
+  .dyk-card.flipped .dyk-inner{transform:rotateY(180deg);}
+  .dyk-face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:10px 20px;font-size:1.08rem;line-height:1.35;
+  }
+  .dyk-front{background:var(--charcoal);color:#fff;font-family:'Fredoka',sans-serif;font-size:1.3rem;}
+  .dyk-back{background:var(--teal-soft);transform:rotateY(180deg);border:2px solid var(--teal);}
+
+  /* ---------- checklist ---------- */
+  .step-list{list-style:none;margin-left:0;margin-top:8px;}
+  .step-list li{display:flex;gap:16px;align-items:center;margin-bottom:12px;}
+  .step-ic{
+    flex:0 0 58px;height:58px;border-radius:14px;background:var(--green-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-ic svg{width:40px;height:40px;}
+  .step-num{
+    font-family:'Fredoka',sans-serif;font-weight:600;color:var(--green);
+    flex:0 0 26px;font-size:1.4rem;text-align:center;
+  }
+  .step-list .step-text{font-size:1.22rem;line-height:1.4;}
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .inv-chip{
+    background:var(--green-soft);border-radius:999px;padding:7px 18px;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;color:#33702f;
+  }
+
+  /* ---------- debate ---------- */
+  .starter-chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .starter-chip{
+    background:var(--green-soft);border-radius:999px;padding:8px 20px;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.1rem;color:#33702f;
+  }
+  .deb-rows{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+  .deb-row{display:flex;align-items:center;gap:12px;}
+  .deb-name{
+    flex:0 0 270px;text-align:left;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:1.08rem;border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:4px 18px;cursor:pointer;color:var(--ink);
+  }
+  .deb-name:hover{border-color:var(--green);}
+  .deb-name:disabled{opacity:0.55;cursor:default;}
+  .deb-track{flex:1;height:22px;background:#f1ede3;border-radius:999px;overflow:hidden;}
+  .deb-fill{height:100%;width:0%;background:var(--green);border-radius:999px;transition:width .3s ease;}
+  .deb-count{flex:0 0 34px;font-size:1.05rem;color:var(--muted);text-align:right;}
+  .deb-actions{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+  .deb-msg{font-size:1.05rem;color:#a8500f;min-height:0;}
+  .deb-banner{display:none;margin-top:8px;}
+  .deb-banner.open{display:block;animation:fadeIn .3s ease;}
+  .deb-banner .win{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.5rem;margin-bottom:6px;
+  }
+
+  /* ---------- flip the arrow ---------- */
+  .flip-arrow-stage{display:flex;justify-content:center;margin:6px 0 16px;}
+  .flip-arrow-stage svg{width:340px;height:170px;}
+
+  /* ---------- design challenge ---------- */
+  .two-col{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap;}
+  .col-box{flex:1;min-width:300px;border-radius:14px;padding:18px 24px;}
+  .col-box.real{background:var(--orange-soft);border-top:6px solid var(--orange);}
+  .col-box.imagine{background:var(--purple-soft);border-top:6px solid var(--purple);}
+  .col-box h3{margin-top:0;}
+  .col-box ul{margin-left:24px;margin-bottom:0;}
+  .col-box li{font-size:1.18rem;margin-bottom:4px;}
+  .pitch-chip{
+    background:#fff;border:2px dashed var(--orange);border-radius:12px;
+    padding:12px 20px;font-size:1.2rem;margin-top:14px;font-style:italic;
+  }
+
+  /* phase tints */
+  body{transition:background-color .35s ease;}
+  body[data-phase="hook"]{background:#fbf4e6;}
+  body[data-phase="space"]{background:#f3f6fb;}
+  body[data-phase="chains"]{background:#eff7f5;}
+  body[data-phase="case"]{background:#f2f7f0;}
+  body[data-phase="youhelp"]{background:#fbf2e9;}
+  body[data-phase="plenary"]{background:#f6f2fa;}
+  .card{position:relative;}
+  body[data-phase="hook"] .card{border-top:6px solid var(--amber);}
+  body[data-phase="space"] .card{border-top:6px solid var(--blue);}
+  body[data-phase="chains"] .card{border-top:6px solid var(--teal);}
+  body[data-phase="case"] .card{border-top:6px solid var(--green);}
+  body[data-phase="youhelp"] .card{border-top:6px solid var(--orange);}
+  body[data-phase="plenary"] .card{border-top:6px solid var(--purple);}
+  .corner-ic{position:absolute;top:24px;right:28px;width:66px;height:66px;pointer-events:none;}
+  @media (max-width:900px){.corner-ic{display:none;}}
+
+  /* slide nav */
+  .slide-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:16px;
+    padding:14px 32px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;
+  }
+  .nav-btn:hover:not(:disabled){background:#3c3d47;}
+  .nav-btn:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{font-size:1rem;color:var(--muted);}
+
+  @media (max-width: 900px){
+    main{padding:20px 18px 30px;}
+    .card{padding:24px 22px;}
+    :root{--sidebar-w:230px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 4, Lesson 5-6</span> &middot; What Has Space Done For Us?</h1>
+</header>
+
+<nav class="phase-nav" id="phaseNav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  <button class="phase-btn active" data-phase="learning" onclick="goToPhase('Learning')">LISC</button>
+  <button class="phase-btn" data-phase="hook" onclick="goToPhase('Hook')">Hook</button>
+  <button class="phase-btn" data-phase="space" onclick="goToPhase('Space to Earth')">Space to Earth</button>
+  <button class="phase-btn" data-phase="chains" onclick="goToPhase('Chains')">Chains</button>
+  <button class="phase-btn" data-phase="case" onclick="goToPhase('Make the Case')">Make the Case</button>
+  <button class="phase-btn" data-phase="youhelp" onclick="goToPhase('You Help Space')">You Help Space</button>
+  <button class="phase-btn" data-phase="plenary" onclick="goToPhase('Plenary')">Plenary</button>
+</nav>
+
+<div class="sidebar" id="sidebar"></div>
+
+<main id="main">
+
+<!-- ============ SLIDE 0 : LISC ============ -->
+<div class="slide" id="slide-0">
+  <div class="card lisc-card">
+    <span class="tag red">Learning Intention &amp; Success Criteria</span>
+    <h2>What Has Space Done For Us?</h2>
+    <h3>Learning Intention</h3>
+    <p>We are learning to explain how space exploration benefits life on Earth, and to trace how one invention causes change after change.</p>
+    <h3>Success Criteria</h3>
+    <ul>
+      <li>I can name the two ways space reaches into daily life.</li>
+      <li>I can trace a chain of cause and effect from one invention.</li>
+      <li>I can argue which invention changed the world most.</li>
+      <li>I can design an invention that solves a problem of living in space.</li>
+    </ul>
+    <div class="t-note">TIMING ESCAPE HATCH: this is a genuinely full double. If it runs tight, set the reading as a pre-read or homework the night before and open straight at the hook; the card order supports either path. Resources on paper: "What Has Space Done For Us?" reading, "From Space to Your Life" flow activity with card packs, "Space Design Challenge" sheets.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 1 : HOOK, FOUR ORDINARY THINGS ============ -->
+<div class="slide wide" id="slide-1">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>Four perfectly ordinary things</h2>
+    <p style="font-size:1.25rem;">For each object, vote as a class: does it have a secret link to <strong>space</strong>? Lock the vote, then flip the object to find out.</p>
+    <div class="hook-grid" id="hookGrid">
+      <div class="hook-tile" id="ht-phone">
+        <div class="ht-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="19" y="5" width="26" height="54" rx="6" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><line x1="19" y1="14" x2="45" y2="14" stroke="#eda427" stroke-width="2.4"/><line x1="19" y1="50" x2="45" y2="50" stroke="#eda427" stroke-width="2.4"/><circle cx="32" cy="9.5" r="1.8" fill="#eda427"/><circle cx="32" cy="54.5" r="2.4" fill="none" stroke="#eda427" stroke-width="2"/></svg>
+        </div>
+        <div class="ht-name">A phone</div>
+        <p class="ht-story">Its tiny camera sensor was invented to shrink cameras enough to fly on spacecraft.</p>
+        <div class="ht-votes">
+          <button class="ht-vote" onclick="voteHook('phone','yes')">Space link &middot; <span id="hv-phone-yes">0</span></button>
+          <button class="ht-vote" onclick="voteHook('phone','no')">No link &middot; <span id="hv-phone-no">0</span></button>
+        </div>
+        <div class="ht-bars">
+          <div class="ht-bar-row"><span class="lbl">Yes</span><div class="ht-bar-track"><div class="ht-bar-fill yes" id="hb-phone-yes"></div></div><span class="cnt" id="hc-phone-yes">0</span></div>
+          <div class="ht-bar-row"><span class="lbl">No</span><div class="ht-bar-track"><div class="ht-bar-fill no" id="hb-phone-no"></div></div><span class="cnt" id="hc-phone-no">0</span></div>
+        </div>
+        <div class="ht-actions">
+          <button class="reveal-btn blue" id="hl-phone" onclick="lockHook('phone')">Lock the vote</button>
+          <button class="reveal-btn orange" id="hr-phone" onclick="revealHook('phone')">Flip it</button>
+        </div>
+        <div class="ht-msg" id="hm-phone" aria-live="polite"></div>
+      </div>
+      <div class="hook-tile" id="ht-pillow">
+        <div class="ht-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M10 22 Q32 14 54 22 Q59 32 54 42 Q32 50 10 42 Q5 32 10 22 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3" stroke-linejoin="round"/><path d="M22 27 Q32 24 42 27" fill="none" stroke="#eda427" stroke-width="2.2" stroke-linecap="round"/><path d="M22 37 Q32 40 42 37" fill="none" stroke="#eda427" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ht-name">A pillow</div>
+        <p class="ht-story">Memory foam was invented to cushion astronauts during a hard landing.</p>
+        <div class="ht-votes">
+          <button class="ht-vote" onclick="voteHook('pillow','yes')">Space link &middot; <span id="hv-pillow-yes">0</span></button>
+          <button class="ht-vote" onclick="voteHook('pillow','no')">No link &middot; <span id="hv-pillow-no">0</span></button>
+        </div>
+        <div class="ht-bars">
+          <div class="ht-bar-row"><span class="lbl">Yes</span><div class="ht-bar-track"><div class="ht-bar-fill yes" id="hb-pillow-yes"></div></div><span class="cnt" id="hc-pillow-yes">0</span></div>
+          <div class="ht-bar-row"><span class="lbl">No</span><div class="ht-bar-track"><div class="ht-bar-fill no" id="hb-pillow-no"></div></div><span class="cnt" id="hc-pillow-no">0</span></div>
+        </div>
+        <div class="ht-actions">
+          <button class="reveal-btn blue" id="hl-pillow" onclick="lockHook('pillow')">Lock the vote</button>
+          <button class="reveal-btn orange" id="hr-pillow" onclick="revealHook('pillow')">Flip it</button>
+        </div>
+        <div class="ht-msg" id="hm-pillow" aria-live="polite"></div>
+      </div>
+      <div class="hook-tile" id="ht-glasses">
+        <div class="ht-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="18" cy="36" r="11" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><circle cx="46" cy="36" r="11" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><path d="M29 34 Q32 30 35 34" fill="none" stroke="#eda427" stroke-width="3" stroke-linecap="round"/><path d="M7 34 L2 30 M57 34 L62 30" stroke="#eda427" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ht-name">A pair of glasses</div>
+        <p class="ht-story">The scratch-resistant coating on the lenses was made to protect astronauts&rsquo; helmet visors.</p>
+        <div class="ht-votes">
+          <button class="ht-vote" onclick="voteHook('glasses','yes')">Space link &middot; <span id="hv-glasses-yes">0</span></button>
+          <button class="ht-vote" onclick="voteHook('glasses','no')">No link &middot; <span id="hv-glasses-no">0</span></button>
+        </div>
+        <div class="ht-bars">
+          <div class="ht-bar-row"><span class="lbl">Yes</span><div class="ht-bar-track"><div class="ht-bar-fill yes" id="hb-glasses-yes"></div></div><span class="cnt" id="hc-glasses-yes">0</span></div>
+          <div class="ht-bar-row"><span class="lbl">No</span><div class="ht-bar-track"><div class="ht-bar-fill no" id="hb-glasses-no"></div></div><span class="cnt" id="hc-glasses-no">0</span></div>
+        </div>
+        <div class="ht-actions">
+          <button class="reveal-btn blue" id="hl-glasses" onclick="lockHook('glasses')">Lock the vote</button>
+          <button class="reveal-btn orange" id="hr-glasses" onclick="revealHook('glasses')">Flip it</button>
+        </div>
+        <div class="ht-msg" id="hm-glasses" aria-live="polite"></div>
+      </div>
+      <div class="hook-tile" id="ht-bottle">
+        <div class="ht-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="26" y="4" width="12" height="7" rx="2" fill="#eda427"/><path d="M26 11 Q22 18 22 24 L22 54 Q22 59 27 59 L37 59 Q42 59 42 54 L42 24 Q42 18 38 11 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3" stroke-linejoin="round"/><path d="M22 34 Q32 30 42 34" fill="none" stroke="#eda427" stroke-width="2.4"/><path d="M22 44 Q32 40 42 44" fill="none" stroke="#eda427" stroke-width="2.4"/></svg>
+        </div>
+        <div class="ht-name">A bottle of water</div>
+        <p class="ht-story">Filters built to recycle astronauts&rsquo; water now clean drinking water on Earth.</p>
+        <div class="ht-votes">
+          <button class="ht-vote" onclick="voteHook('bottle','yes')">Space link &middot; <span id="hv-bottle-yes">0</span></button>
+          <button class="ht-vote" onclick="voteHook('bottle','no')">No link &middot; <span id="hv-bottle-no">0</span></button>
+        </div>
+        <div class="ht-bars">
+          <div class="ht-bar-row"><span class="lbl">Yes</span><div class="ht-bar-track"><div class="ht-bar-fill yes" id="hb-bottle-yes"></div></div><span class="cnt" id="hc-bottle-yes">0</span></div>
+          <div class="ht-bar-row"><span class="lbl">No</span><div class="ht-bar-track"><div class="ht-bar-fill no" id="hb-bottle-no"></div></div><span class="cnt" id="hc-bottle-no">0</span></div>
+        </div>
+        <div class="ht-actions">
+          <button class="reveal-btn blue" id="hl-bottle" onclick="lockHook('bottle')">Lock the vote</button>
+          <button class="reveal-btn orange" id="hr-bottle" onclick="revealHook('bottle')">Flip it</button>
+        </div>
+        <div class="ht-msg" id="hm-bottle" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="hook-close" id="hookClose">
+      <div class="callout amber" style="margin:0;">
+        <div class="co-title">All four.</div>
+        Every one of these ordinary objects exists because somebody had to solve a space problem. Space is closer than you think.
+      </div>
+    </div>
+    <div style="margin-top:12px;"><button class="ghost-btn" onclick="resetHook()">reset this card</button></div>
+    <div class="t-note">Hold up the real objects as you go; keep the pillow for last, it gets the best reaction. The flip button refuses until that object&rsquo;s vote is locked, and the pillow refuses until the other three are flipped.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 2 : THE TWO WAYS ============ -->
+<div class="slide" id="slide-2">
+  <div class="card">
+    <span class="tag blue">Space to Earth &middot; Whole class</span>
+    <h2>Space reaches into your life in two ways</h2>
+    <div class="ways-grid">
+      <div class="way-box sky">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="52" rx="26" ry="8" fill="none" stroke="#4a7fd4" stroke-width="2" stroke-dasharray="4 4"/><rect x="26" y="14" width="12" height="16" rx="3" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><rect x="6" y="17" width="16" height="10" rx="2" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><rect x="42" y="17" width="16" height="10" rx="2" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><line x1="11" y1="17" x2="11" y2="27" stroke="#4a7fd4" stroke-width="2"/><line x1="16" y1="17" x2="16" y2="27" stroke="#4a7fd4" stroke-width="2"/><line x1="47" y1="17" x2="47" y2="27" stroke="#4a7fd4" stroke-width="2"/><line x1="52" y1="17" x2="52" y2="27" stroke="#4a7fd4" stroke-width="2"/><path d="M27 36 Q32 42 37 36" fill="none" stroke="#4a7fd4" stroke-width="2.4" stroke-linecap="round"/><path d="M24 40 Q32 49 40 40" fill="none" stroke="#4a7fd4" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Eyes and messengers in the sky</h3>
+        <p>Satellites are above us right now: watching the weather, guiding journeys and carrying messages around the world.</p>
+      </div>
+      <div class="way-box home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32 L32 12 L54 32" fill="none" stroke="#199e8c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 28 L16 54 L48 54 L48 28" fill="#e2f4f1" stroke="#199e8c" stroke-width="3.4" stroke-linejoin="round"/><circle cx="32" cy="38" r="7" fill="none" stroke="#199e8c" stroke-width="2.8"/><path d="M32 31 L32 26 M32 45 L32 50 M25 38 L20 38 M39 38 L44 38" stroke="#199e8c" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Space inventions among us</h3>
+        <p>Spin-offs: solutions invented for space that came home, and are hiding in ordinary things all around your house.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;">The reading you are holding walks through both.</p>
+    <div class="t-note">Read the text together here, drawing out the two ways and the ripples idea at the end; the reading&rsquo;s questions are for after, or as the pre-read.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 3 : EYES AND MESSENGERS ============ -->
+<div class="slide mid" id="slide-3">
+  <div class="card">
+    <span class="tag blue">Space to Earth &middot; Whole class</span>
+    <h2>Eyes and messengers in the sky</h2>
+    <p style="font-size:1.15rem;color:var(--muted);margin-bottom:6px;">Click each satellite to see its job.</p>
+    <div class="sat-layout">
+      <div class="sat-left">
+        <svg id="satmap" viewBox="0 0 460 340" role="img" aria-label="Earth with four satellites in orbit around it">
+          <defs>
+            <radialGradient id="spacebg" cx="50%" cy="50%" r="75%">
+              <stop offset="0%" stop-color="#1b2340"/><stop offset="100%" stop-color="#0d1226"/>
+            </radialGradient>
+            <radialGradient id="earthg" cx="38%" cy="35%" r="80%">
+              <stop offset="0%" stop-color="#7db9e8"/><stop offset="100%" stop-color="#2a6fb0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="340" rx="14" fill="url(#spacebg)"/>
+          <circle cx="70" cy="50" r="1.6" fill="#dfe7ff"/><circle cx="150" cy="26" r="1.2" fill="#dfe7ff"/><circle cx="392" cy="60" r="1.5" fill="#dfe7ff"/><circle cx="420" cy="150" r="1.2" fill="#dfe7ff"/><circle cx="40" cy="200" r="1.4" fill="#dfe7ff"/><circle cx="90" cy="300" r="1.3" fill="#dfe7ff"/><circle cx="380" cy="290" r="1.6" fill="#dfe7ff"/><circle cx="250" cy="34" r="1.1" fill="#dfe7ff"/>
+          <ellipse cx="230" cy="170" rx="180" ry="120" fill="none" stroke="#5a76b8" stroke-width="1.6" stroke-dasharray="6 7" opacity="0.7"/>
+          <circle cx="230" cy="170" r="62" fill="url(#earthg)"/>
+          <path d="M198 150 q10 -14 26 -10 q14 4 10 16 q-4 10 -18 8 q-16 -2 -18 -14 Z" fill="#5fae6e"/>
+          <path d="M244 190 q14 -8 24 2 q8 10 -4 18 q-12 6 -20 -4 q-6 -9 0 -16 Z" fill="#5fae6e"/>
+          <path d="M214 200 q8 -4 12 2 q4 7 -4 10 q-9 2 -12 -4 q-2 -5 4 -8 Z" fill="#5fae6e"/>
+          <g class="sat-hot" data-sat="weather" transform="translate(230,44)">
+            <circle class="halo" cx="0" cy="0" r="30" fill="#fdcb6e" opacity="0"/>
+            <rect x="-8" y="-9" width="16" height="14" rx="3" fill="#dfe7ff" stroke="#8fb4ff" stroke-width="2"/>
+            <rect x="-24" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <rect x="12" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <path d="M-6 12 q3 -6 8 -3 q6 -3 8 3 q4 1 2 5 q-2 3 -6 2 l-10 0 q-4 0 -4 -3 q0 -3 2 -4 Z" fill="#fff" opacity="0.9"/>
+            <text x="0" y="-16" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" fill="#dfe7ff">Weather</text>
+          </g>
+          <g class="sat-hot" data-sat="nav" transform="translate(408,168)">
+            <circle class="halo" cx="0" cy="0" r="30" fill="#fdcb6e" opacity="0"/>
+            <rect x="-8" y="-9" width="16" height="14" rx="3" fill="#dfe7ff" stroke="#8fb4ff" stroke-width="2"/>
+            <rect x="-24" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <rect x="12" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <path d="M0 8 q-6 0 -6 6 q0 5 6 11 q6 -6 6 -11 q0 -6 -6 -6 Z" fill="#ff8f8f"/><circle cx="0" cy="14.5" r="2" fill="#fff"/>
+            <text x="0" y="-16" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" fill="#dfe7ff">Navigation</text>
+          </g>
+          <g class="sat-hot" data-sat="comms" transform="translate(230,296)">
+            <circle class="halo" cx="0" cy="0" r="30" fill="#fdcb6e" opacity="0"/>
+            <rect x="-8" y="-7" width="16" height="14" rx="3" fill="#dfe7ff" stroke="#8fb4ff" stroke-width="2"/>
+            <rect x="-24" y="-4" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <rect x="12" y="-4" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <path d="M-8 14 q8 8 16 0" fill="none" stroke="#8fd8cd" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-12 18 q12 12 24 0" fill="none" stroke="#8fd8cd" stroke-width="2" stroke-linecap="round"/>
+            <text x="0" y="-14" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" fill="#dfe7ff">Communication</text>
+          </g>
+          <g class="sat-hot" data-sat="watch" transform="translate(52,168)">
+            <circle class="halo" cx="0" cy="0" r="30" fill="#fdcb6e" opacity="0"/>
+            <rect x="-8" y="-9" width="16" height="14" rx="3" fill="#dfe7ff" stroke="#8fb4ff" stroke-width="2"/>
+            <rect x="-24" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <rect x="12" y="-6" width="12" height="8" rx="1.6" fill="#9db8ee" stroke="#8fb4ff" stroke-width="1.6"/>
+            <path d="M-8 14 q8 -8 16 0 q-8 8 -16 0 Z" fill="#fff"/><circle cx="0" cy="14" r="2.6" fill="#2a6fb0"/>
+            <text x="0" y="-16" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" fill="#dfe7ff">Earth-watching</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sat-right">
+        <div class="sat-info" id="satInfo">
+          <h3>Look up</h3>
+          <p>Thousands of satellites are circling the Earth right now, and four kinds of them quietly run parts of your day.</p>
+          <p>Click a satellite to see what it does for you.</p>
+        </div>
+        <div class="sat-chip">You met MetEye and the weather radar in Week 2: that data comes down from here.</div>
+      </div>
+    </div>
+    <div class="t-note">Quick oral link once all four are open: which of these four would the class miss first if it vanished?</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4 : SPIN-OFF GALLERY ============ -->
+<div class="slide wide" id="slide-4">
+  <div class="card">
+    <span class="tag blue">Space to Earth &middot; Whole class</span>
+    <h2>Guess the space story</h2>
+    <p style="font-size:1.25rem;">Eight everyday things, each hiding a space story. Guess the space link out loud first, then click to check.</p>
+    <div class="spin-grid" id="spinGrid">
+      <button class="spin-tile" id="sp-filter" onclick="spinReveal('sp-filter')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 8 L50 8 L38 30 L38 50 L26 56 L26 30 Z" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3" stroke-linejoin="round"/><line x1="20" y1="16" x2="44" y2="16" stroke="#4a7fd4" stroke-width="2.4"/><path d="M30 38 q2 -4 2 -6 q0 4 2 6 q1 3 -2 4 q-3 -1 -2 -4 Z" fill="#4a7fd4"/></svg></span>
+        <span class="sp-name">Water filter</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">Filters built to recycle astronauts&rsquo; water now clean drinking water on Earth.</span>
+      </button>
+      <button class="spin-tile" id="sp-camera" onclick="spinReveal('sp-camera')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="19" y="5" width="26" height="54" rx="6" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><circle cx="32" cy="30" r="10" fill="#fff" stroke="#4a7fd4" stroke-width="3"/><circle cx="32" cy="30" r="4" fill="#4a7fd4"/><circle cx="39" cy="13" r="1.8" fill="#4a7fd4"/></svg></span>
+        <span class="sp-name">Phone camera</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">Its tiny sensor was invented to shrink cameras enough to fly on spacecraft.</span>
+      </button>
+      <button class="spin-tile" id="sp-cochlear" onclick="spinReveal('sp-cochlear')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 24 q0 -14 14 -14 q14 0 14 14 q0 10 -8 15 q-6 4 -6 10 q0 7 -7 7 q-6 0 -7 -6" fill="none" stroke="#4a7fd4" stroke-width="3.4" stroke-linecap="round"/><path d="M31 24 q0 -6 5 -6 q6 0 6 6 q0 5 -4 8" fill="none" stroke="#4a7fd4" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="40" r="7" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="2.8"/><path d="M14 40 m-3.5 0 a3.5 3.5 0 1 0 7 0" fill="none" stroke="#4a7fd4" stroke-width="1.8"/></svg></span>
+        <span class="sp-name">Cochlear implant</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">A space electronics engineer helped invent the implant that lets many deaf people hear.</span>
+      </button>
+      <button class="spin-tile" id="sp-thermo" onclick="spinReveal('sp-thermo')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 26 L34 18 L34 46 L12 38 Z" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3" stroke-linejoin="round"/><rect x="34" y="22" width="20" height="20" rx="5" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><rect x="39" y="27" width="10" height="6" rx="1.5" fill="#4a7fd4"/><circle cx="8" cy="32" r="4" fill="#fff" stroke="#4a7fd4" stroke-width="2.6"/></svg></span>
+        <span class="sp-name">Ear thermometer</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">It measures heat the way we first read the temperature of stars and planets.</span>
+      </button>
+      <button class="spin-tile" id="sp-scanner" onclick="spinReveal('sp-scanner')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="28" rx="22" ry="18" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><ellipse cx="32" cy="28" rx="10" ry="8" fill="#fff" stroke="#4a7fd4" stroke-width="2.6"/><rect x="6" y="48" width="52" height="6" rx="3" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="2.6"/><line x1="32" y1="36" x2="32" y2="48" stroke="#4a7fd4" stroke-width="2.4"/></svg></span>
+        <span class="sp-name">Medical scanner</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">The computer tricks that sharpened blurry Moon photos now sharpen CT and MRI scans.</span>
+      </button>
+      <button class="spin-tile" id="sp-foam" onclick="spinReveal('sp-foam')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="30" width="52" height="16" rx="6" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><path d="M14 30 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" fill="none" stroke="#4a7fd4" stroke-width="2" opacity="0.7"/><rect x="10" y="20" width="18" height="10" rx="5" fill="#fff" stroke="#4a7fd4" stroke-width="2.6"/><line x1="6" y1="50" x2="6" y2="56" stroke="#4a7fd4" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="50" x2="58" y2="56" stroke="#4a7fd4" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="sp-name">Memory foam mattress</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">Memory foam was invented to cushion astronauts during a hard landing.</span>
+      </button>
+      <button class="spin-tile" id="sp-glasses" onclick="spinReveal('sp-glasses')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="18" cy="36" r="11" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><circle cx="46" cy="36" r="11" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><path d="M29 34 Q32 30 35 34" fill="none" stroke="#4a7fd4" stroke-width="3" stroke-linecap="round"/><path d="M7 34 L2 30 M57 34 L62 30" stroke="#4a7fd4" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="sp-name">Scratch-resistant glasses</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">The coating was made to protect astronauts&rsquo; helmet visors from scratches.</span>
+      </button>
+      <button class="spin-tile" id="sp-vacuum" onclick="spinReveal('sp-vacuum')">
+        <span class="sp-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M40 6 L46 6 L44 20 L38 20 Z" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="2.6" stroke-linejoin="round"/><rect x="34" y="20" width="16" height="22" rx="6" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3"/><path d="M38 42 L26 54 L14 54 Q10 54 10 50 L34 50" fill="#e9f0fb" stroke="#4a7fd4" stroke-width="3" stroke-linejoin="round"/><line x1="42" y1="26" x2="42" y2="34" stroke="#4a7fd4" stroke-width="2.2"/></svg></span>
+        <span class="sp-name">Cordless vacuum</span>
+        <span class="sp-ask">What is the space link?</span>
+        <span class="sp-story">The drills built to sample Moon rock led to today&rsquo;s cordless tools and vacuums.</span>
+      </button>
+    </div>
+    <div class="spin-dots" id="spinDots" aria-live="polite"></div>
+    <div style="margin-top:8px;text-align:center;"><button class="ghost-btn" onclick="spinReset()">reset the gallery</button></div>
+    <div class="t-note">The phone camera and glasses repeat from the hook on purpose: recognition builds confidence. Push for WHY space needed each invention: no repair shops, no spare water, no room for big machines.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5 : RIPPLES ============ -->
+<div class="slide" id="slide-5">
+  <div class="card big-idea tealish">
+    <span class="tag teal">Chains &middot; Whole class</span>
+    <div class="ripple-stage" aria-hidden="true">
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-ring"></div>
+      <div class="ripple-stone"></div>
+    </div>
+    <div class="headline">One invention, many changes</div>
+    <p>None of these inventions did just one thing. Each set off a chain of changes, like a stone dropped in a pond, ripples spreading out.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6 : GPS CHAIN BUILDER ============ -->
+<div class="slide wide" id="slide-6">
+  <div class="card">
+    <span class="tag teal">Chains &middot; Whole class</span>
+    <h2>Build the GPS chain</h2>
+    <p style="font-size:1.18rem;">Drag each card into place, or click a card and then its space. First effects sit right under the satellites; knock-on changes ripple below.</p>
+    <div class="chain-wrap">
+      <div class="chain-tray" id="chainTray">
+        <div class="tray-title">Card tray</div>
+        <div class="chain-card" draggable="true" data-card="c-maps">Maps can guide you to places you have never been.</div>
+        <div class="chain-card" draggable="true" data-card="c-phone">A phone or car can work out exactly where it is.</div>
+        <div class="chain-card" draggable="true" data-card="c-ambo">Ambulances reach people faster, so lives are saved.</div>
+        <div class="chain-card" draggable="true" data-card="c-farm">Farmers can steer tractors to waste less water and seed.</div>
+        <div class="chain-card" draggable="true" data-card="c-emerg">Emergency services can find exactly where you are.</div>
+        <div class="chain-card" draggable="true" data-card="c-parcel">Parcels can be tracked all the way to your door.</div>
+      </div>
+      <div class="chain-board" id="chainBoard">
+        <svg id="chainArrows" aria-hidden="true">
+          <defs>
+            <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+              <polygon points="0 0, 9 3.5, 0 7" fill="#199e8c"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="chain-start" id="chainStart">GPS satellites orbit the Earth and beam down signals</div>
+        <div class="chain-row r1">
+          <div class="chain-slot" data-level="1" id="slot-l1">First effect: what do the signals make possible straight away?</div>
+        </div>
+        <div class="chain-row r2">
+          <div class="chain-slot" data-level="2" id="slot-l2a">Knock-on change</div>
+          <div class="chain-slot" data-level="2" id="slot-l2b">Knock-on change</div>
+          <div class="chain-slot" data-level="2" id="slot-l2c">Knock-on change</div>
+          <div class="chain-slot" data-level="2" id="slot-l2d">Knock-on change</div>
+        </div>
+        <div class="chain-row r3">
+          <div class="chain-slot" data-level="3" id="slot-l3">One more ripple: it follows one of the knock-on changes</div>
+        </div>
+      </div>
+    </div>
+    <div class="chain-msg" id="chainMsg" aria-live="polite"></div>
+    <div class="dyk-row" id="dykRow">
+      <div class="dyk-card" id="dyk1" onclick="this.classList.toggle('flipped')">
+        <div class="dyk-inner">
+          <div class="dyk-face dyk-front">Did you know?</div>
+          <div class="dyk-face dyk-back">GPS clocks keep banks and power grids ticking in time. Whole systems run on satellite time.</div>
+        </div>
+      </div>
+      <div class="dyk-card" id="dyk2" onclick="this.classList.toggle('flipped')">
+        <div class="dyk-inner">
+          <div class="dyk-face dyk-front">Did you know?</div>
+          <div class="dyk-face dyk-back">GPS can measure the ground moving a few centimetres, watching for earthquakes.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;"><button class="ghost-btn" onclick="resetChain()">reset the chain</button></div>
+    <div class="t-note">This mirrors the paper card packs exactly; model it fast, then the groups build their own poster chains. Order of work on paper: brainstorm cold FIRST (blank cards), then the first-effect cards, the Did-you-know deck last, then the gallery walk where each group adds one arrow to another poster. Clicking a placed card sends it back to the tray.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7 : POSTER BRIEFING ============ -->
+<div class="slide mid" id="slide-7">
+  <div class="card">
+    <span class="tag green">Make the Case &middot; In groups</span>
+    <h2>Build your own chain poster</h2>
+    <ol class="step-list">
+      <li>
+        <span class="step-num">1</span>
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8 a15 15 0 0 1 8 27 q-2 2 -2 5 l-12 0 q0 -3 -2 -5 a15 15 0 0 1 8 -27 Z" fill="#fff" stroke="#4d9b48" stroke-width="3" stroke-linejoin="round"/><line x1="26" y1="46" x2="38" y2="46" stroke="#4d9b48" stroke-width="3" stroke-linecap="round"/><line x1="27" y1="52" x2="37" y2="52" stroke="#4d9b48" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="step-text"><strong>Brainstorm cold.</strong> Blank cards only: write every knock-on change you can think of.</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="16" width="30" height="38" rx="4" fill="#fff" stroke="#4d9b48" stroke-width="3" transform="rotate(-6 25 35)"/><rect x="24" y="12" width="30" height="38" rx="4" fill="#fff" stroke="#4d9b48" stroke-width="3" transform="rotate(5 39 31)"/><path d="M32 28 l5 6 l9 -11" fill="none" stroke="#4d9b48" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(5 39 31)"/></svg></span>
+        <span class="step-text"><strong>Check</strong> your ideas against the first-effect cards.</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="5" fill="#fff" stroke="#4d9b48" stroke-width="3"/><path d="M32 22 l3.2 6.6 l7.2 1 l-5.2 5 l1.2 7.2 l-6.4 -3.4 l-6.4 3.4 l1.2 -7.2 l-5.2 -5 l7.2 -1 Z" fill="#e9f4e8" stroke="#4d9b48" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+        <span class="step-text"><strong>The reveal:</strong> open the Did-you-know deck. The surprising ones, all real.</span>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="20" height="13" rx="3" fill="#fff" stroke="#4d9b48" stroke-width="3"/><rect x="36" y="26" width="20" height="13" rx="3" fill="#fff" stroke="#4d9b48" stroke-width="3"/><rect x="8" y="44" width="20" height="13" rx="3" fill="#fff" stroke="#4d9b48" stroke-width="3"/><path d="M28 15 q10 3 8 11 M36 40 q-10 -3 -8 11" fill="none" stroke="#4d9b48" stroke-width="2.8" stroke-linecap="round" marker-end="none"/><path d="M33 24 l3 4 l-5 1 Z" fill="#4d9b48"/><path d="M31 49 l-3 4 l5 1 Z" fill="#4d9b48"/></svg></span>
+        <span class="step-text"><strong>Build the flow poster:</strong> an arrow from each cause to its effect.</span>
+      </li>
+      <li>
+        <span class="step-num">5</span>
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="22" cy="16" rx="6" ry="9" fill="#fff" stroke="#4d9b48" stroke-width="3" transform="rotate(-12 22 16)"/><ellipse cx="42" cy="38" rx="6" ry="9" fill="#fff" stroke="#4d9b48" stroke-width="3" transform="rotate(-12 42 38)"/><ellipse cx="20" cy="46" rx="5" ry="7" fill="#e9f4e8" stroke="#4d9b48" stroke-width="2.6" transform="rotate(-12 20 46)"/></svg></span>
+        <span class="step-text"><strong>Gallery walk:</strong> visit another group&rsquo;s poster and add one arrow or one effect to it.</span>
+      </li>
+    </ol>
+    <h3>The inventions in the card packs</h3>
+    <div class="chip-row">
+      <span class="inv-chip">GPS (teacher model)</span>
+      <span class="inv-chip">Weather satellites</span>
+      <span class="inv-chip">Communication satellites</span>
+      <span class="inv-chip">The phone camera</span>
+      <span class="inv-chip">Medical scanners</span>
+      <span class="inv-chip">Clean-water filters</span>
+      <span class="inv-chip">Solar panels</span>
+    </div>
+    <div class="t-note">Assign inventions or let groups draw them; there is no single correct poster, accept any sensible cause-to-effect arrow.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8 : THE DEBATE ============ -->
+<div class="slide mid" id="slide-8">
+  <div class="card">
+    <span class="tag green">Make the Case &middot; Whole class</span>
+    <h2>Which space invention changed the world the MOST?</h2>
+    <p style="font-size:1.2rem;">Every group argues for its own invention. Useful ways to begin:</p>
+    <div class="starter-chips">
+      <span class="starter-chip">Our invention matters most because...</span>
+      <span class="starter-chip">Without it, people could not...</span>
+      <span class="starter-chip">It helps the most people because...</span>
+      <span class="starter-chip">One change leads to another, for example...</span>
+    </div>
+    <h3 style="margin-top:12px;">Then the class votes</h3>
+    <div class="deb-rows" id="debRows"></div>
+    <div class="deb-actions">
+      <button class="reveal-btn green" id="debLockBtn" onclick="debLock()">Lock the vote</button>
+      <button class="ghost-btn" onclick="debReset()">reset the vote</button>
+      <span class="deb-msg" id="debMsg" aria-live="polite"></span>
+    </div>
+    <div class="deb-banner" id="debBanner">
+      <div class="callout green" style="margin:0;">
+        <div class="win" id="debWinner"></div>
+        A strong case was never the longest chain. It was the effects that matter: the ones that help the most people, or save lives.
+      </div>
+    </div>
+    <div class="t-note">One minute per group; vote once at the end, not during. Click an invention&rsquo;s name once per hand raised, then lock.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9 : WONDER BREAK ============ -->
+<div class="slide mid" id="slide-9">
+  <div class="card">
+    <span class="tag orange">Wonder break &middot; Just look</span>
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/HH%20901%20and%20HH%20902%20in%20the%20Carina%20nebula%20(captured%20by%20the%20Hubble%20Space%20Telescope).jpg?width=2048"
+           data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Hubble%20Mystic%20Mountain.jpg?width=1280"
+           referrerpolicy="no-referrer" onerror="imgFail(this)"
+           data-fallback-title="Mystic Mountain"
+           data-fallback-cap="A tower of gas and dust in the Carina Nebula, photographed by the Hubble Space Telescope in 2010. Search: Hubble Mystic Mountain."
+           alt="Mystic Mountain, a towering pillar of gas and dust in the Carina Nebula">
+    </div>
+    <p style="font-size:1.4rem;"><strong>This tower of gas and dust is about three light years tall.</strong> Jets shoot from new stars being born inside it.</p>
+    <p class="photo-cap">Mystic Mountain, Carina Nebula. Credit: NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI).</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10 : FLIP THE ARROW ============ -->
+<div class="slide" id="slide-10">
+  <div class="card big-idea orangish">
+    <span class="tag orange">You Help Space &middot; Whole class</span>
+    <div class="flip-arrow-stage" aria-hidden="true">
+      <svg viewBox="0 0 340 170">
+        <path d="M40 40 L240 40 Q290 40 290 85 Q290 130 240 130 L90 130" fill="none" stroke="#e2762d" stroke-width="13" stroke-linecap="round"/>
+        <polygon points="96,108 96,152 54,130" fill="#e2762d"/>
+        <text x="120" y="26" font-family="Fredoka, sans-serif" font-size="17" fill="#a8500f">space helped you</text>
+        <text x="105" y="162" font-family="Fredoka, sans-serif" font-size="17" fill="#a8500f">now you help space</text>
+      </svg>
+    </div>
+    <div class="headline">Space helped you. Now you help space.</div>
+    <p>Hard problems drove every invention you have met today. To keep exploring, we have to keep inventing, and now the inventor is you.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 11 : DESIGN CHALLENGE ============ -->
+<div class="slide mid" id="slide-11">
+  <div class="card">
+    <span class="tag orange">You Help Space &middot; In groups</span>
+    <h2>The space design challenge</h2>
+    <p style="font-size:1.22rem;">Each group takes <strong>two</strong> challenge cards: one real astronaut problem, one make-believe. Plan each on a design sheet, then bring both onto one poster.</p>
+    <div class="two-col">
+      <div class="col-box real">
+        <h3>Real astronaut problems</h3>
+        <ul>
+          <li>The floating problem</li>
+          <li>Growing food far from Earth</li>
+          <li>Dinner without a mess</li>
+          <li>Somewhere to sleep</li>
+          <li>Feeling at home</li>
+          <li>Staying strong</li>
+        </ul>
+      </div>
+      <div class="col-box imagine">
+        <h3>Make-believe</h3>
+        <ul>
+          <li>A pet for space</li>
+          <li>A zero-gravity game</li>
+          <li>The ultimate spacesuit</li>
+          <li>A birthday in space</li>
+          <li>A robot helper</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:18px;">Your poster shows</h3>
+    <p style="font-size:1.22rem;">The challenge &middot; why it is hard in space &middot; a big labelled drawing &middot; how it works &middot; its name, and a one-line pitch:</p>
+    <div class="pitch-chip">Astronauts struggle to ___. My invention, the ___, solves it by ___.</div>
+    <div class="callout orange" style="margin-bottom:0;">
+      <div class="co-title">Extension</div>
+      Find out how real astronauts actually solve your chosen problem, and compare it with your design.
+    </div>
+    <div class="t-note">The six real challenges are exactly the survival problems the next lesson answers with NASA evidence; the class should walk out still holding them.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 12 : PLENARY ============ -->
+<div class="slide" id="slide-12">
+  <div class="card">
+    <span class="tag purple">Plenary &middot; Whole class</span>
+    <h2>Hard problems drive invention</h2>
+    <p>A few groups present their designs. As you listen for each one:</p>
+    <div class="starter-chips" style="margin-bottom:6px;">
+      <span class="starter-chip" style="background:var(--purple-soft);color:#5f3690;">What problem does it solve?</span>
+      <span class="starter-chip" style="background:var(--purple-soft);color:#5f3690;">Why is that hard in space?</span>
+      <span class="starter-chip" style="background:var(--purple-soft);color:#5f3690;">What would it change back on Earth?</span>
+    </div>
+    <div class="callout purple">
+      <div class="co-title">The big idea</div>
+      Difficult problems drive invention. Space problems gave us inventions that help Earth, and to keep exploring, we keep inventing for space.
+    </div>
+    <div class="callout amber" style="margin-bottom:0;">
+      <div class="co-title">Next lesson</div>
+      NASA has already solved your real challenge cards. For twenty-five years, people have lived non-stop in space. How?
+    </div>
+    <div class="t-note">Do not resolve the survival problems now; next lesson opens by handing their own problems back to them.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------- slide model ---------- */
+const slides = [
+  {id:'slide-0',  section:'Learning',       label:'Learning Intention'},
+  {id:'slide-1',  section:'Hook',           label:'Four ordinary things'},
+  {id:'slide-2',  section:'Space to Earth', label:'The two ways'},
+  {id:'slide-3',  section:'Space to Earth', label:'Eyes and messengers'},
+  {id:'slide-4',  section:'Space to Earth', label:'Guess the space story'},
+  {id:'slide-5',  section:'Chains',         label:'Ripples in a pond'},
+  {id:'slide-6',  section:'Chains',         label:'Build the GPS chain'},
+  {id:'slide-7',  section:'Make the Case',  label:'Poster briefing'},
+  {id:'slide-8',  section:'Make the Case',  label:'The debate'},
+  {id:'slide-9',  section:'You Help Space', label:'Wonder break'},
+  {id:'slide-10', section:'You Help Space', label:'Flip the arrow'},
+  {id:'slide-11', section:'You Help Space', label:'The design challenge'},
+  {id:'slide-12', section:'Plenary',        label:'Hard problems'}
+];
+const sectionToPhase = {
+  'Learning':'learning',
+  'Hook':'hook',
+  'Space to Earth':'space',
+  'Chains':'chains',
+  'Make the Case':'case',
+  'You Help Space':'youhelp',
+  'Plenary':'plenary'
+};
+let current = 0;
+
+/* ---------- navigation ---------- */
+function goToSlide(i){
+  if(i < 0 || i >= slides.length) return;
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = i;
+  document.getElementById(slides[current].id).classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.body.dataset.phase = sectionToPhase[slides[current].section];
+  window.scrollTo({top:0});
+  if(slides[current].id === 'slide-6') redrawArrows();
+}
+function goToPhase(section){
+  const idx = slides.findIndex(s => s.section === section);
+  if(idx >= 0) goToSlide(idx);
+}
+function nextSlide(){ goToSlide(current + 1); }
+function prevSlide(){ goToSlide(current - 1); }
+function updateNavButtons(){
+  document.querySelectorAll('.slide').forEach((slideEl) => {
+    const btns = slideEl.querySelectorAll('.nav-btn');
+    if(btns.length === 2){
+      btns[0].disabled = (current === 0);
+      btns[1].disabled = (current === slides.length - 1);
+    }
+    const counter = slideEl.querySelector('.slide-counter');
+    if(counter) counter.textContent = 'Card ' + (current + 1) + ' of ' + slides.length;
+  });
+}
+function updatePhaseNav(){
+  const phase = sectionToPhase[slides[current].section];
+  document.querySelectorAll('.phase-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.phase === phase);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  let html = '', lastSection = null;
+  slides.forEach((s, i) => {
+    if(s.section !== lastSection){
+      html += '<div class="sec-title">' + s.section + '</div>';
+      lastSection = s.section;
+    }
+    html += '<button class="side-item" data-i="' + i + '" onclick="goToSlide(' + i + ')">' + s.label + '</button>';
+  });
+  sb.innerHTML = html;
+}
+function updateSidebar(){
+  document.querySelectorAll('.side-item').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.i) === current);
+  });
+}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function setHeaderHeight(){
+  const h = document.querySelector('header').offsetHeight +
+            document.getElementById('phaseNav').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+
+/* ---------- hook: four ordinary things ---------- */
+const hookState = {
+  phone:  {yes:0,no:0,locked:false,revealed:false},
+  pillow: {yes:0,no:0,locked:false,revealed:false},
+  glasses:{yes:0,no:0,locked:false,revealed:false},
+  bottle: {yes:0,no:0,locked:false,revealed:false}
+};
+function hookMsg(id, text){
+  document.getElementById('hm-' + id).textContent = text;
+}
+function updateHookBars(id){
+  const s = hookState[id];
+  const total = s.yes + s.no;
+  document.getElementById('hv-' + id + '-yes').textContent = s.yes;
+  document.getElementById('hv-' + id + '-no').textContent = s.no;
+  document.getElementById('hc-' + id + '-yes').textContent = s.yes;
+  document.getElementById('hc-' + id + '-no').textContent = s.no;
+  document.getElementById('hb-' + id + '-yes').style.width = total ? (100 * s.yes / total) + '%' : '0%';
+  document.getElementById('hb-' + id + '-no').style.width = total ? (100 * s.no / total) + '%' : '0%';
+}
+function voteHook(id, side){
+  const s = hookState[id];
+  if(s.locked){ hookMsg(id, 'This vote is locked.'); return; }
+  s[side] += 1;
+  updateHookBars(id);
+  hookMsg(id, '');
+}
+function lockHook(id){
+  const s = hookState[id];
+  if(s.locked) return;
+  if(s.yes + s.no === 0){ hookMsg(id, 'Take the vote first: hands up, count them in.'); return; }
+  s.locked = true;
+  document.getElementById('hl-' + id).disabled = true;
+  document.getElementById('hl-' + id).textContent = 'Vote locked';
+  hookMsg(id, 'Locked in. Now flip it.');
+}
+function revealHook(id){
+  const s = hookState[id];
+  if(s.revealed) return;
+  if(!s.locked){ hookMsg(id, 'Lock in a class vote first. A reveal needs something at stake.'); return; }
+  if(id === 'pillow'){
+    const others = ['phone','glasses','bottle'];
+    if(!others.every(o => hookState[o].revealed)){
+      hookMsg(id, 'Keep the pillow for last: flip the other three first.');
+      return;
+    }
+  }
+  s.revealed = true;
+  document.getElementById('ht-' + id).classList.add('revealed');
+  document.getElementById('hr-' + id).disabled = true;
+  hookMsg(id, '');
+  if(Object.keys(hookState).every(k => hookState[k].revealed)){
+    document.getElementById('hookClose').classList.add('open');
+  }
+}
+function resetHook(){
+  Object.keys(hookState).forEach(id => {
+    hookState[id] = {yes:0,no:0,locked:false,revealed:false};
+    updateHookBars(id);
+    hookMsg(id, '');
+    document.getElementById('ht-' + id).classList.remove('revealed');
+    const lock = document.getElementById('hl-' + id);
+    lock.disabled = false;
+    lock.textContent = 'Lock the vote';
+    document.getElementById('hr-' + id).disabled = false;
+  });
+  document.getElementById('hookClose').classList.remove('open');
+}
+
+/* ---------- satellites ---------- */
+const satData = {
+  weather: {name:'Weather satellites',
+    what:'They photograph storms as they form, so forecasters can warn us days ahead.'},
+  nav: {name:'Navigation satellites (GPS)',
+    what:'A phone or car uses their signals to work out exactly where it is. Every blue dot on a map is space at work.'},
+  comms: {name:'Communication satellites',
+    what:'They bounce calls, television and internet around the world in an instant.'},
+  watch: {name:'Earth-watching satellites',
+    what:'They track bushfires, floods and melting ice as they happen.'}
+};
+function selectSat(key){
+  document.querySelectorAll('#satmap .sat-hot').forEach(g => {
+    g.classList.toggle('sel', g.dataset.sat === key);
+  });
+  const d = satData[key];
+  document.getElementById('satInfo').innerHTML =
+    '<h3>' + d.name + '</h3><p>' + d.what + '</p>';
+}
+
+/* ---------- spin-off gallery ---------- */
+const spinIds = ['sp-filter','sp-camera','sp-cochlear','sp-thermo','sp-scanner','sp-foam','sp-glasses','sp-vacuum'];
+function buildSpinDots(){
+  const wrap = document.getElementById('spinDots');
+  wrap.innerHTML = spinIds.map(() => '<span class="spin-dot"></span>').join('') +
+    '<span class="spin-count" id="spinCount">0 of 8 stories found</span>';
+}
+function updateSpinDots(){
+  const done = spinIds.filter(id => document.getElementById(id).classList.contains('revealed')).length;
+  document.querySelectorAll('#spinDots .spin-dot').forEach((d, i) => {
+    d.classList.toggle('done', i < done);
+  });
+  document.getElementById('spinCount').textContent = done + ' of 8 stories found';
+}
+function spinReveal(id){
+  const el = document.getElementById(id);
+  if(el.classList.contains('revealed')) return;
+  el.classList.add('revealed');
+  updateSpinDots();
+}
+function spinReset(){
+  spinIds.forEach(id => document.getElementById(id).classList.remove('revealed'));
+  updateSpinDots();
+}
+
+/* ---------- GPS chain builder ---------- */
+const chainCards = {
+  'c-phone': {level:1, ok:'Nothing else on this board happens until a phone or car knows exactly where it is.'},
+  'c-maps':  {level:2, ok:'Once your phone knows where it is, it can draw you the route.'},
+  'c-emerg': {level:2, ok:'Call for help, and your exact location travels with the call.'},
+  'c-parcel':{level:2, ok:'Every delivery van knows exactly where it is, so the parcel map knows too.'},
+  'c-farm':  {level:2, ok:'Tractors that know their position to the centimetre waste far less.'},
+  'c-ambo':  {level:3, ok:'Because emergency services know exactly where you are, help arrives sooner.'}
+};
+const chainAnswerOrder = ['c-phone','c-maps','c-emerg','c-parcel','c-farm','c-ambo'];
+let chainSelected = null;
+const slotFill = {};   /* slotId -> cardId */
+
+function chainSay(text, nudge){
+  const m = document.getElementById('chainMsg');
+  m.textContent = text;
+  m.classList.add('show');
+  m.classList.toggle('nudge', !!nudge);
+}
+function chainNudge(cardLevel, slotLevel, cardId){
+  if(slotLevel === 1){
+    return 'Does this happen straight away because of the satellites, or only because of an earlier change?';
+  }
+  if(cardLevel === 1){
+    return 'This is the very first change: nothing else happens before a phone or car knows where it is. It belongs straight under the satellites.';
+  }
+  if(cardLevel === 3 && slotLevel === 2){
+    return 'Does this follow straight from a phone knowing where it is, or from one of the knock-on changes? Find the card it follows.';
+  }
+  return 'This change follows straight from the first effect. It belongs one level up, with the other knock-on changes.';
+}
+function trayCardEl(cardId){
+  return document.querySelector('#chainTray .chain-card[data-card="' + cardId + '"]');
+}
+function attemptPlace(cardId, slotEl){
+  if(!cardId || !chainCards[cardId]) return;
+  if(slotEl.classList.contains('filled')){
+    chainSay('That space is taken. Click a placed card to send it back to the tray.', true);
+    return;
+  }
+  const cardLevel = chainCards[cardId].level;
+  const slotLevel = Number(slotEl.dataset.level);
+  if(cardLevel !== slotLevel){
+    chainSay(chainNudge(cardLevel, slotLevel, cardId), true);
+    clearChainSelection();
+    return;
+  }
+  slotEl.textContent = trayCardEl(cardId).textContent;
+  slotEl.classList.add('filled');
+  slotEl.dataset.cardId = cardId;
+  slotFill[slotEl.id] = cardId;
+  trayCardEl(cardId).classList.add('placed-away');
+  clearChainSelection();
+  chainSay('Placed. ' + chainCards[cardId].ok, false);
+  redrawArrows();
+  checkChainComplete();
+}
+function unplace(slotEl){
+  const cardId = slotEl.dataset.cardId;
+  if(!cardId) return;
+  delete slotFill[slotEl.id];
+  delete slotEl.dataset.cardId;
+  slotEl.classList.remove('filled');
+  slotEl.textContent = slotDefaults[slotEl.id];
+  trayCardEl(cardId).classList.remove('placed-away');
+  document.getElementById('dykRow').classList.remove('open');
+  document.getElementById('dyk1').classList.remove('flipped');
+  document.getElementById('dyk2').classList.remove('flipped');
+  chainSay('Back to the tray. Where does it really belong?', false);
+  redrawArrows();
+}
+function clearChainSelection(){
+  chainSelected = null;
+  document.querySelectorAll('.chain-card').forEach(c => c.classList.remove('selected'));
+}
+function slotCentreTop(el, boardRect){
+  const r = el.getBoundingClientRect();
+  return {x: r.left - boardRect.left + r.width / 2, y: r.top - boardRect.top};
+}
+function slotCentreBottom(el, boardRect){
+  const r = el.getBoundingClientRect();
+  return {x: r.left - boardRect.left + r.width / 2, y: r.top - boardRect.top + r.height};
+}
+function redrawArrows(){
+  const board = document.getElementById('chainBoard');
+  const svg = document.getElementById('chainArrows');
+  const boardRect = board.getBoundingClientRect();
+  if(boardRect.width === 0) return;
+  svg.setAttribute('viewBox', '0 0 ' + boardRect.width + ' ' + boardRect.height);
+  svg.querySelectorAll('line').forEach(l => l.remove());
+  const addArrow = (from, to) => {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', from.x); l.setAttribute('y1', from.y + 3);
+    l.setAttribute('x2', to.x);   l.setAttribute('y2', to.y - 4);
+    l.setAttribute('stroke', '#199e8c');
+    l.setAttribute('stroke-width', '3.5');
+    l.setAttribute('marker-end', 'url(#arrowhead)');
+    svg.appendChild(l);
+  };
+  const start = document.getElementById('chainStart');
+  const l1 = document.getElementById('slot-l1');
+  if(slotFill['slot-l1']){
+    addArrow(slotCentreBottom(start, boardRect), slotCentreTop(l1, boardRect));
+    ['slot-l2a','slot-l2b','slot-l2c','slot-l2d'].forEach(sid => {
+      if(slotFill[sid]){
+        addArrow(slotCentreBottom(l1, boardRect), slotCentreTop(document.getElementById(sid), boardRect));
+      }
+    });
+  }
+  if(slotFill['slot-l3']){
+    const emergSlot = Object.keys(slotFill).find(sid => slotFill[sid] === 'c-emerg');
+    if(emergSlot){
+      addArrow(slotCentreBottom(document.getElementById(emergSlot), boardRect),
+               slotCentreTop(document.getElementById('slot-l3'), boardRect));
+    }
+  }
+}
+function checkChainComplete(){
+  const allSlots = ['slot-l1','slot-l2a','slot-l2b','slot-l2c','slot-l2d','slot-l3'];
+  if(allSlots.every(sid => slotFill[sid])){
+    chainSay('The whole chain, from one set of satellites. And it does not stop there.', false);
+    const row = document.getElementById('dykRow');
+    row.classList.add('open');
+    setTimeout(() => document.getElementById('dyk1').classList.add('flipped'), 400);
+    setTimeout(() => document.getElementById('dyk2').classList.add('flipped'), 1100);
+    redrawArrows();
+  }
+}
+function shuffleTray(){
+  const tray = document.getElementById('chainTray');
+  const cards = Array.from(tray.querySelectorAll('.chain-card'));
+  let ids = cards.map(c => c.dataset.card);
+  const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  do {
+    for(let i = ids.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+  } while(same(ids, chainAnswerOrder));
+  ids.forEach(id => tray.appendChild(trayCardEl(id)));
+}
+const slotDefaults = {};
+function resetChain(){
+  document.querySelectorAll('#chainBoard .chain-slot').forEach(s => {
+    if(s.dataset.cardId){
+      trayCardEl(s.dataset.cardId).classList.remove('placed-away');
+      delete s.dataset.cardId;
+    }
+    s.classList.remove('filled');
+    s.textContent = slotDefaults[s.id];
+    delete slotFill[s.id];
+  });
+  clearChainSelection();
+  document.getElementById('dykRow').classList.remove('open');
+  document.getElementById('dyk1').classList.remove('flipped');
+  document.getElementById('dyk2').classList.remove('flipped');
+  const m = document.getElementById('chainMsg');
+  m.classList.remove('show', 'nudge');
+  m.textContent = '';
+  shuffleTray();
+  redrawArrows();
+}
+function initChain(){
+  document.querySelectorAll('#chainBoard .chain-slot').forEach(s => {
+    slotDefaults[s.id] = s.textContent;
+    s.addEventListener('click', () => {
+      if(s.classList.contains('filled')){ unplace(s); return; }
+      if(chainSelected){ attemptPlace(chainSelected, s); }
+      else { chainSay('Pick a card from the tray first, then click the space where it belongs.', false); }
+    });
+    s.addEventListener('dragover', (e) => { e.preventDefault(); s.classList.add('over'); });
+    s.addEventListener('dragleave', () => s.classList.remove('over'));
+    s.addEventListener('drop', (e) => {
+      e.preventDefault();
+      s.classList.remove('over');
+      attemptPlace(e.dataTransfer.getData('text/plain'), s);
+    });
+  });
+  document.querySelectorAll('#chainTray .chain-card').forEach(c => {
+    c.addEventListener('click', () => {
+      if(c.classList.contains('selected')){ clearChainSelection(); return; }
+      clearChainSelection();
+      chainSelected = c.dataset.card;
+      c.classList.add('selected');
+      chainSay('Now click the space where this belongs.', false);
+    });
+    c.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', c.dataset.card);
+      c.classList.add('dragging');
+    });
+    c.addEventListener('dragend', () => c.classList.remove('dragging'));
+  });
+  shuffleTray();
+}
+
+/* ---------- debate ---------- */
+const debInventions = ['GPS','Weather satellites','Communication satellites','The phone camera','Medical scanners','Clean-water filters','Solar panels'];
+let debVotes = debInventions.map(() => 0);
+let debLocked = false;
+function buildDebate(){
+  document.getElementById('debRows').innerHTML = debInventions.map((n, i) =>
+    '<div class="deb-row">' +
+    '<button class="deb-name" id="debName-' + i + '" onclick="debVote(' + i + ')">' + n + '</button>' +
+    '<div class="deb-track"><div class="deb-fill" id="debFill-' + i + '"></div></div>' +
+    '<span class="deb-count" id="debCount-' + i + '">0</span>' +
+    '</div>'
+  ).join('');
+}
+function debPaint(){
+  const max = Math.max(1, ...debVotes);
+  debVotes.forEach((v, i) => {
+    document.getElementById('debFill-' + i).style.width = (100 * v / max) + '%';
+    document.getElementById('debCount-' + i).textContent = v;
+  });
+}
+function debVote(i){
+  if(debLocked){ document.getElementById('debMsg').textContent = 'The vote is locked.'; return; }
+  debVotes[i] += 1;
+  debPaint();
+  document.getElementById('debMsg').textContent = '';
+}
+function debLock(){
+  if(debLocked) return;
+  const total = debVotes.reduce((a, b) => a + b, 0);
+  if(total === 0){
+    document.getElementById('debMsg').textContent = 'A vote needs voices first: count the hands, then lock it in.';
+    return;
+  }
+  debLocked = true;
+  document.querySelectorAll('.deb-name').forEach(b => b.disabled = true);
+  document.getElementById('debLockBtn').disabled = true;
+  const max = Math.max(...debVotes);
+  const winners = debInventions.filter((n, i) => debVotes[i] === max);
+  document.getElementById('debWinner').textContent =
+    winners.length === 1 ? 'Our class chose: ' + winners[0]
+                         : 'A tie: ' + winners.join(' and ');
+  document.getElementById('debBanner').classList.add('open');
+  document.getElementById('debMsg').textContent = '';
+}
+function debReset(){
+  debVotes = debInventions.map(() => 0);
+  debLocked = false;
+  debPaint();
+  document.querySelectorAll('.deb-name').forEach(b => b.disabled = false);
+  document.getElementById('debLockBtn').disabled = false;
+  document.getElementById('debBanner').classList.remove('open');
+  document.getElementById('debMsg').textContent = '';
+}
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildSpinDots();
+  buildDebate();
+  initChain();
+  setHeaderHeight();
+  document.getElementById('slide-0').classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.querySelectorAll('#satmap .sat-hot').forEach(g => {
+    g.addEventListener('click', () => selectSat(g.dataset.sat));
+  });
+  document.addEventListener('keydown', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+    if(e.key === 't' || e.key === 'T') document.body.classList.toggle('teacher');
+  });
+  document.body.dataset.phase = 'learning';
+  window.addEventListener('resize', () => { setHeaderHeight(); redrawArrows(); });
+});
+</script>
+
+</body>
+</html>
