@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 &middot; Summative task sheet &middot; Design a Crew Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2f38; --muted:#6b7280; --line:#c9c2b2; --charcoal:#26272e;
+    --red:#e05252;    --red-dark:#c0392b;   --red-soft:#fbe4e4;
+    --amber:#eda427;  --amber-soft:#fdf3e0; --amber-ink:#a86a0c;
+    --blue:#4a7fd4;   --blue-soft:#e9f0fb;  --blue-ink:#2c5aa8;
+    --teal:#199e8c;   --teal-soft:#e2f4f1;  --teal-ink:#0e6e61;
+    --orange:#e2762d; --orange-soft:#fcefe3;--orange-ink:#a8500f;
+    --purple:#8455b8; --purple-soft:#f1eaf9;--purple-ink:#5f3690;
+    --green:#4d9b48;  --green-soft:#e9f4e8; --green-ink:#33702f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#fff;color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif;line-height:1.45;
+            -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.22;}
+
+  /* ================= A4 page setup ================= */
+  @page{size:A4;margin:11mm 12mm;}
+  .page{
+    width:186mm;margin:0 auto;min-height:272mm;
+    display:flex;flex-direction:column;
+    break-after:page;page-break-after:always;
+  }
+  .page:last-of-type{break-after:auto;page-break-after:auto;}
+
+  @media screen{
+    body{background:#eceae4;padding:24px 0;}
+    .page{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,0.15);padding:11mm 12mm;margin-bottom:26px;
+          width:210mm;min-height:294mm;}
+    .screen-note{max-width:210mm;margin:0 auto 18px;background:var(--charcoal);color:#fff;
+                 border-radius:14px;padding:14px 22px;display:flex;align-items:center;gap:14px;}
+    .screen-note .tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.78rem;letter-spacing:1.2px;
+                      text-transform:uppercase;background:var(--orange);border-radius:999px;padding:4px 14px;white-space:nowrap;}
+    .screen-note p{font-size:0.98rem;color:#e6e9f0;}
+  }
+  @media print{
+    .screen-note{display:none;}
+    .page{height:272mm;}
+  }
+
+  /* ================= header band ================= */
+  .page-head{
+    display:flex;align-items:center;gap:6mm;color:#fff;background:var(--orange);
+    border-radius:3mm;padding:3.2mm 6mm;margin-bottom:4mm;break-inside:avoid;page-break-inside:avoid;
+  }
+  .page-head .badge{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:8pt;letter-spacing:1.4px;text-transform:uppercase;
+    background:rgba(255,255,255,0.24);border-radius:999px;padding:1.4mm 4.5mm;white-space:nowrap;
+  }
+  .page-head h1{font-size:15.5pt;flex:1;font-weight:600;}
+  .page-head .head-sub{font-size:8pt;color:rgba(255,255,255,0.92);text-align:right;line-height:1.35;letter-spacing:0.3px;}
+  .page.teacher .page-head{background:var(--red);}
+
+  /* ================= name line ================= */
+  .name-line{display:flex;gap:10mm;font-size:10pt;margin-bottom:3.5mm;align-items:baseline;}
+  .name-line .rule{display:inline-block;border-bottom:0.4mm solid var(--ink);height:4.2mm;}
+  .name-line .rule.nm{width:74mm;}
+  .name-line .rule.dt{width:38mm;}
+
+  /* ================= shared text ================= */
+  .intro{font-size:10.5pt;margin-bottom:3mm;}
+  .intro strong{font-weight:700;}
+  .parts{display:flex;gap:4mm;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid;}
+  .part-chip{flex:1;border:0.45mm solid var(--charcoal);border-radius:2.5mm;padding:2.4mm 4mm;background:#fff;}
+  .part-chip .pc-tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:9pt;letter-spacing:0.8px;
+                     text-transform:uppercase;color:var(--orange-ink);display:block;margin-bottom:0.6mm;}
+  .part-chip p{font-size:9.8pt;line-height:1.35;}
+  .part-chip.heart{background:var(--orange-soft);border-color:var(--orange);}
+
+  .callout{
+    border-left:1.6mm solid var(--orange);background:var(--orange-soft);border-radius:2.5mm;
+    padding:2.4mm 5mm;font-size:10pt;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid;
+  }
+  .callout strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+
+  .sec-head{display:flex;align-items:baseline;gap:4mm;margin-bottom:2mm;}
+  .sec-head h2{font-size:13.5pt;}
+  .sec-head .pill{font-family:'Fredoka',sans-serif;font-weight:600;font-size:8.5pt;letter-spacing:1.2px;
+                  text-transform:uppercase;background:var(--charcoal);color:#fff;border-radius:999px;padding:1.1mm 4mm;white-space:nowrap;}
+  .sec-instr{font-size:10.2pt;margin-bottom:2.5mm;}
+
+  /* ================= Part A drawing box ================= */
+  .draw-box{
+    flex:1;border:0.8mm solid var(--charcoal);border-radius:3mm;position:relative;
+    min-height:150mm;background:#fff;
+  }
+  .draw-box .dbl{
+    position:absolute;bottom:3mm;right:5mm;font-size:8.5pt;color:var(--muted);font-style:italic;
+  }
+
+  /* ================= Part B table ================= */
+  table.needs{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.needs th, table.needs td{border:0.45mm solid var(--charcoal);padding:2.2mm 3mm;vertical-align:top;text-align:left;
+                                 break-inside:avoid;page-break-inside:avoid;}
+  table.needs tr{break-inside:avoid;page-break-inside:avoid;}
+  table.needs th{font-family:'Fredoka',sans-serif;font-weight:600;font-size:10pt;background:var(--orange-soft);}
+  col.c-need{width:42mm;} col.c-part{width:48mm;}
+  td.need{font-family:'Fredoka',sans-serif;font-weight:500;font-size:10.5pt;background:#f6f4ef;}
+  table.needs tbody tr td{height:30mm;}
+  tr.stretch td{background:var(--teal-soft);height:33mm;}
+  tr.stretch td.need{background:#d5ece7;font-size:10pt;}
+  tr.stretch .go-tag{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:8pt;letter-spacing:1.1px;
+                     text-transform:uppercase;color:var(--teal-ink);margin-bottom:0.8mm;}
+  tr.stretch .go-body{font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:9.6pt;}
+  .stretch-key{font-size:9pt;color:var(--muted);margin-top:2mm;font-style:italic;}
+
+  /* ================= Page 3 ================= */
+  .q-box{
+    border:0.55mm solid var(--purple);background:var(--purple-soft);border-radius:3mm;
+    padding:3mm 5mm;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid;
+  }
+  .q-box .q-tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:8.5pt;letter-spacing:1.2px;
+                text-transform:uppercase;color:var(--purple-ink);display:block;margin-bottom:0.8mm;}
+  .q-box p{font-family:'Fredoka',sans-serif;font-weight:500;font-size:11.5pt;line-height:1.35;}
+  .lines{margin-bottom:4mm;}
+  .lines .wl{border-bottom:0.35mm solid #8a8271;height:10mm;}
+
+  .support{display:flex;gap:5mm;margin-top:auto;break-inside:avoid;page-break-inside:avoid;}
+  .panel{flex:1;border:0.5mm solid var(--charcoal);border-radius:3mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid;}
+  .panel .p-head{font-family:'Fredoka',sans-serif;font-weight:600;font-size:11.5pt;padding:2.4mm 4.5mm;
+                 border-bottom:0.45mm solid var(--charcoal);}
+  .panel .p-body{padding:3mm 4.5mm 4mm;font-size:9.9pt;}
+  .panel .p-body p{margin-bottom:2.2mm;}
+  .panel .p-body p:last-child{margin-bottom:0;}
+  .panel.boost .p-head{background:var(--green-soft);color:var(--green-ink);}
+  .panel.further .p-head{background:var(--teal-soft);color:var(--teal-ink);}
+  .frame{
+    display:block;background:#fff;border:0.4mm dashed #8a8271;border-radius:2mm;padding:2.2mm 3.5mm;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:10pt;line-height:1.5;margin-bottom:2.2mm;
+  }
+
+  /* ================= Teacher rubric page ================= */
+  .teacher-warning{
+    background:var(--red-soft);border:0.7mm solid var(--red);border-radius:3mm;padding:2.6mm 5mm;margin-bottom:3.5mm;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:10.5pt;color:var(--red-dark);
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .teacher-warning span{display:block;font-family:'Source Sans 3',sans-serif;font-weight:400;font-size:9.5pt;color:#7d3a30;margin-top:0.8mm;}
+  table.rubric{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.rubric th, table.rubric td{border:0.4mm solid var(--charcoal);padding:1.9mm 2.4mm;vertical-align:top;text-align:left;
+                                   font-size:8.4pt;line-height:1.32;break-inside:avoid;page-break-inside:avoid;}
+  table.rubric tr{break-inside:avoid;page-break-inside:avoid;}
+  table.rubric thead th{font-family:'Fredoka',sans-serif;font-weight:600;font-size:9pt;}
+  col.r-crit{width:31mm;}
+  th.b1{background:#f1eeea;} th.b2{background:var(--blue-soft);}
+  th.b3{background:var(--teal-soft);} th.b4{background:var(--amber-soft);}
+  td.crit{font-family:'Fredoka',sans-serif;font-weight:600;font-size:9pt;background:#f6f4ef;}
+  .rubric-note{
+    border-left:1.6mm solid var(--red);background:#fbf3f2;border-radius:2.5mm;padding:2.6mm 5mm;margin-top:3.5mm;
+    font-size:9.5pt;break-inside:avoid;page-break-inside:avoid;
+  }
+  .rubric-note strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .admin{margin-top:3mm;border:0.35mm dashed #8a6a2f;border-radius:2.5mm;background:#faf3e0;color:#6b4f1d;
+         font-size:9pt;padding:2.6mm 5mm;break-inside:avoid;page-break-inside:avoid;}
+  .admin strong{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .admin ul{margin:1.4mm 0 0 4.5mm;}
+  .admin li{margin-bottom:0.8mm;}
+  .foot{margin-top:auto;padding-top:3mm;font-size:8.5pt;color:var(--muted);font-style:italic;
+        border-top:0.3mm solid var(--line);}
+</style>
+</head>
+<body>
+
+<div class="screen-note">
+  <span class="tag">Teacher note</span>
+  <p>Print pages 1 to 3 for each student. The final page is the marking rubric and is for teacher use only.</p>
+</div>
+
+<!-- ===================== PAGE 1: MISSION BRIEF + PART A ===================== -->
+<section class="page">
+  <div class="page-head">
+    <span class="badge">Summative task</span>
+    <h1>Design a Crew Module</h1>
+    <span class="head-sub">Roseville College &middot; Year 5<br>How the World Works</span>
+  </div>
+
+  <div class="name-line">
+    <span>Name <span class="rule nm"></span></span>
+    <span>Date <span class="rule dt"></span></span>
+  </div>
+
+  <p class="intro">You are the engineer. Your job is to design a <strong>crew module</strong>: the part of the ship the crew live inside, all the way to Mars and beyond. Space will not do any of the work for you. Every single thing a human body needs has to be carried, made or recycled inside the walls you draw. Use your books, your Star Log and your capture sheets. Engineers work from their notes, not from memory.</p>
+
+  <div class="parts">
+    <div class="part-chip">
+      <span class="pc-tag">Part A &middot; the design</span>
+      <p>A labelled cutaway drawing of your crew module.</p>
+    </div>
+    <div class="part-chip heart">
+      <span class="pc-tag">Part B &middot; the justification</span>
+      <p>Writing that explains how each part meets a human need. This is the heart of the task.</p>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Read this twice.</strong> The heart of this task is the written justification: that a part meets a need, and how. The design is marked lightly. A beautiful drawing with no explanation will not show what you know.</div>
+
+  <div class="sec-head">
+    <span class="pill">Part A</span>
+    <h2>Your crew module</h2>
+  </div>
+  <p class="sec-instr">Draw a cutaway of your crew module, cut open so we can see inside. Label at least six or seven parts.</p>
+
+  <div class="draw-box">
+    <span class="dbl">Label every part you will write about in Part B.</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 2: PART B ===================== -->
+<section class="page">
+  <div class="page-head">
+    <span class="badge">Part B</span>
+    <h1>Design a Crew Module</h1>
+    <span class="head-sub">Roseville College &middot; Year 5<br>How the World Works</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="pill">Part B</span>
+    <h2>How your module keeps the crew alive</h2>
+  </div>
+  <p class="sec-instr">For each need, name the part of your module that meets it, then explain how it works. Add a real fact from your notes.</p>
+
+  <table class="needs">
+    <colgroup><col class="c-need"><col class="c-part"><col></colgroup>
+    <thead>
+      <tr>
+        <th>Human need</th>
+        <th>The part that meets it</th>
+        <th>How it works (add a fact from your notes)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="need">Air to breathe</td><td></td><td></td></tr>
+      <tr><td class="need">Water to drink</td><td></td><td></td></tr>
+      <tr><td class="need">Food to eat</td><td></td><td></td></tr>
+      <tr><td class="need">Exercise</td><td></td><td></td></tr>
+      <tr><td class="need">Sleep</td><td></td><td></td></tr>
+      <tr><td class="need">Right temperature and protection</td><td></td><td></td></tr>
+      <tr class="stretch">
+        <td class="need"><span class="go-tag">Go further</span><span class="go-body">A hidden hazard (for example radiation, or crew wellbeing)</span></td>
+        <td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="stretch-key">The shaded row is the go further row. Take it on if you are ready to stretch your design.</p>
+</section>
+
+<!-- ===================== PAGE 3: THINK IT THROUGH ===================== -->
+<section class="page">
+  <div class="page-head">
+    <span class="badge">Reasoning</span>
+    <h1>Design a Crew Module</h1>
+    <span class="head-sub">Roseville College &middot; Year 5<br>How the World Works</span>
+  </div>
+
+  <div class="sec-head">
+    <span class="pill">Think it through</span>
+    <h2>The hardest need</h2>
+  </div>
+
+  <div class="q-box">
+    <span class="q-tag">Explain your thinking</span>
+    <p>Which need was the hardest to design for on this journey, and why? Think about how long the trip is, and what happens if that part fails.</p>
+  </div>
+
+  <div class="lines">
+    <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+    <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+    <div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>
+    <div class="wl"></div><div class="wl"></div><div class="wl"></div>
+  </div>
+
+  <div class="support">
+    <div class="panel boost">
+      <div class="p-head">Need a boost</div>
+      <div class="p-body">
+        <p>Stuck on the how it works? Try this sentence:</p>
+        <span class="frame">This part is my ________, which meets the need for ________ because ________.</span>
+        <p>Then add a real fact from your notes, such as the 98 per cent water loop, two hours of exercise a day, or the spacesuit's water tubes.</p>
+      </div>
+    </div>
+    <div class="panel further">
+      <div class="p-head">Go further</div>
+      <div class="p-body">
+        <p>Add a part that protects the crew from a hidden hazard, such as radiation shielding or a space for the crew's wellbeing on a long, lonely trip.</p>
+        <p>Feeling bold? Redesign your module as a generation ship travelling for many years to another star, and explain what would need to change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 4: TEACHER RUBRIC ===================== -->
+<section class="page teacher" style="break-before:page;page-break-before:always;">
+  <div class="page-head">
+    <span class="badge">Teacher only</span>
+    <h1>Marking rubric</h1>
+    <span class="head-sub">Roseville College &middot; Year 5<br>How the World Works</span>
+  </div>
+
+  <div class="teacher-warning">Teacher page. Do not print with the student sheets.
+    <span>Design a Crew Module, summative task. Print pages 1 to 3 for students; keep this page for marking.</span>
+  </div>
+
+  <table class="rubric">
+    <colgroup><col class="r-crit"><col><col><col><col></colgroup>
+    <thead>
+      <tr>
+        <th>Criterion</th>
+        <th class="b1">Below expectations</th>
+        <th class="b2">Meeting</th>
+        <th class="b3">Exceeding</th>
+        <th class="b4">Outstanding</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="crit">Coverage of human needs</td>
+        <td>One or two needs covered, several missing.</td>
+        <td>Most core needs covered: air, water, food, exercise, sleep, temperature.</td>
+        <td>All core needs covered clearly.</td>
+        <td>All core needs plus a hazard, such as radiation or crew wellbeing.</td>
+      </tr>
+      <tr>
+        <td class="crit">Scientific accuracy</td>
+        <td>Facts missing, vague or wrong.</td>
+        <td>Facts mostly correct and drawn from the unit, with minor slips.</td>
+        <td>Facts accurate and specific, for example the 98 per cent water loop or two hours of exercise.</td>
+        <td>Accurate, specific facts, well chosen to back each design choice.</td>
+      </tr>
+      <tr>
+        <td class="crit">Design meets the need (the application)</td>
+        <td>Parts are named but not explained, or do not clearly meet a need.</td>
+        <td>Each part is linked to a need and explained simply.</td>
+        <td>Each part is clearly justified: what it does and how it meets the need.</td>
+        <td>Justifications show real understanding of how the part solves the problem, using evidence, not just naming a fact.</td>
+      </tr>
+      <tr>
+        <td class="crit">Reasoning and the big idea</td>
+        <td>The hardest-need question is unanswered or unexplained.</td>
+        <td>Names a hardest need with a simple reason.</td>
+        <td>Explains why it is hardest, weighing the demands of the journey.</td>
+        <td>Reasons across the whole system and links to the big idea, that understanding these systems is what lets us explore and survive.</td>
+      </tr>
+      <tr>
+        <td class="crit">The module design</td>
+        <td>Unlabelled or unclear.</td>
+        <td>A labelled design with several parts.</td>
+        <td>A clear labelled cutaway showing the key parts.</td>
+        <td>A clear, thoughtful design whose layout itself reflects the crew's needs.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="rubric-note"><strong>Where the marks sit.</strong> The heart of this task is the written justification: that a part meets a need, and how. The design is marked lightly.</div>
+
+  <div class="admin"><strong>Running the task.</strong>
+    <ul>
+      <li>Books, Star Logs and capture sheets stay open throughout. Engineers work from their notes.</li>
+      <li>Allow roughly 15 minutes for Part A and 35 to 40 minutes for Part B and the reasoning question, adjusting to the class.</li>
+      <li>The go further row and the Go further panel are optional stretch. Do not withhold a band from a student who leaves them blank but justifies the six core needs strongly.</li>
+      <li>Facts to expect from the unit: about 98 per cent of water recycled on the ISS, water split with electricity for oxygen, about two hours of exercise a day, dried and rehydrated food plus crops grown under LEDs, a padded sleep pod with a strapped sleeping bag, and about 90 metres of thin water tubes in the cooling undersuit.</li>
+    </ul>
+  </div>
+
+  <p class="foot">Year 5 &middot; How the World Works &middot; Week 5 summative. Central idea: understanding the patterns and interactions of systems on Earth and in space helps us to explore and survive.</p>
+</section>
+
+</body>
+</html>

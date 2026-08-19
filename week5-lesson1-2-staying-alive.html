@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Lesson 1-2 &middot; How to Stay Alive in Space &middot; Year 5 How the World Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+function imgFail(img){
+  var alt = img.getAttribute('data-alt-src');
+  if(alt){ img.removeAttribute('data-alt-src'); img.src = alt; return; }
+  var d = document.createElement('div');
+  d.className = 'img-fallback';
+  var t = document.createElement('div');
+  t.className = 'if-big';
+  t.textContent = img.getAttribute('data-fallback-title') || 'Image unavailable';
+  var c = document.createElement('div');
+  c.className = 'if-cap';
+  c.textContent = img.getAttribute('data-fallback-cap') || '';
+  d.appendChild(t); d.appendChild(c);
+  img.parentNode.replaceChild(d, img);
+}
+</script>
+<style>
+  :root{
+    --cream:#faf6ef;
+    --card:#ffffff;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --charcoal-2:#31323b;
+    --line:#e5e0d6;
+
+    --red:#e05252;      --red-dark:#c0392b;
+    --amber:#eda427;    --amber-soft:#fdf3e0;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;
+    --green:#4d9b48;    --green-soft:#e9f4e8;
+    --orange:#e2762d;   --orange-soft:#fcefe3;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;
+
+    --header-h: 118px;
+    --sidebar-w: 260px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  /* ---------- compact header ---------- */
+  header{
+    position:relative;z-index:300;
+    background:var(--charcoal);color:#fff;
+    display:flex;align-items:center;gap:22px;
+    padding:14px 28px;
+  }
+  header .eyebrow{
+    font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#b9c1d2;white-space:nowrap;
+  }
+  header h1{font-size:1.25rem;font-weight:500;}
+  header h1 span{color:#8fd8cd;font-weight:600;}
+
+  /* ---------- phase nav ---------- */
+  .phase-nav{
+    position:sticky;top:0;z-index:280;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:4px;
+    padding:8px 16px;overflow-x:auto;
+  }
+  .sidebar-toggle{
+    background:none;border:none;font-size:1.3rem;cursor:pointer;
+    color:var(--ink);padding:4px 12px 4px 4px;line-height:1;
+  }
+  .phase-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.95rem;color:var(--muted);
+    background:none;border:none;cursor:pointer;
+    padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap;
+  }
+  .phase-btn:hover{color:var(--ink);}
+  .phase-btn.active{color:var(--ink);}
+  .phase-btn[data-phase="learning"].active{border-color:var(--red);}
+  .phase-btn[data-phase="hook"].active{border-color:var(--amber);}
+  .phase-btn[data-phase="hostile"].active{border-color:var(--blue);}
+  .phase-btn[data-phase="stations"].active{border-color:var(--teal);}
+  .phase-btn[data-phase="guide"].active{border-color:var(--green);}
+  .phase-btn[data-phase="hazards"].active{border-color:var(--orange);}
+  .phase-btn[data-phase="plenary"].active{border-color:var(--purple);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--charcoal);color:#cfd3dc;
+    padding:calc(var(--header-h) + 14px) 0 30px 0;
+    overflow-y:auto;z-index:200;
+    transition:width .25s ease;
+  }
+  body.sidebar-collapsed .sidebar{width:0;padding-left:0;padding-right:0;overflow:hidden;}
+  .sidebar .sec-title{
+    font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+    color:#8b93a5;padding:16px 18px 6px 18px;
+  }
+  .sidebar button.side-item{
+    display:block;width:100%;text-align:left;
+    background:none;border:none;cursor:pointer;
+    color:#cfd3dc;font-family:'Source Sans 3',sans-serif;font-size:0.95rem;
+    padding:7px 18px;border-left:4px solid transparent;
+  }
+  .sidebar button.side-item:hover{background:var(--charcoal-2);color:#fff;}
+  .sidebar button.side-item.current{
+    background:var(--charcoal-2);color:#fff;border-left-color:var(--teal);
+  }
+
+  /* ---------- main / slides ---------- */
+  main{
+    margin-left:var(--sidebar-w);
+    padding:26px 60px 30px;
+    transition:margin-left .25s ease;
+  }
+  body.sidebar-collapsed main{margin-left:0;}
+  .slide{display:none;max-width:960px;margin:0 auto;}
+  .slide.mid{max-width:1160px;}
+  .slide.wide{max-width:1420px;}
+  .slide.active{display:block;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    padding:30px 40px;
+  }
+  .card h2{font-size:2rem;margin-bottom:12px;}
+  .card h3{font-size:1.4rem;margin:16px 0 8px 0;}
+  .card p, .card li{font-size:1.35rem;}
+  .card ul, .card ol{margin:8px 0 8px 30px;}
+  .card li{margin-bottom:6px;}
+
+  .tag{
+    display:inline-block;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;margin-bottom:12px;
+  }
+  .tag.red{background:#fbe4e4;color:var(--red-dark);}
+  .tag.amber{background:var(--amber-soft);color:#a86a0c;}
+  .tag.blue{background:var(--blue-soft);color:#2c5aa8;}
+  .tag.teal{background:var(--teal-soft);color:#0e6e61;}
+  .tag.green{background:var(--green-soft);color:#33702f;}
+  .tag.orange{background:var(--orange-soft);color:#a8500f;}
+  .tag.purple{background:var(--purple-soft);color:#5f3690;}
+
+  /* LISC */
+  .lisc-card{border-top:6px solid var(--red);}
+  .lisc-card h2{margin-bottom:16px;}
+  .lisc-card h3{color:var(--ink);margin-top:18px;}
+  .lisc-card p, .lisc-card li{font-size:1.4rem;}
+  .lisc-card ul{list-style:none;margin-left:0;}
+  .lisc-card ul li{padding-left:34px;position:relative;margin-bottom:8px;}
+  .lisc-card ul li::before{
+    content:'\2713';position:absolute;left:0;top:0;
+    color:var(--teal);font-weight:700;
+  }
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:16px 22px;margin:16px 0;
+    font-size:1.28rem;
+  }
+  .callout .co-title{font-family:'Fredoka',sans-serif;font-weight:600;margin-bottom:6px;font-size:1.2rem;}
+  .callout.amber{background:var(--amber-soft);border-left:6px solid var(--amber);}
+  .callout.blue{background:var(--blue-soft);border-left:6px solid var(--blue);}
+  .callout.teal{background:var(--teal-soft);border-left:6px solid var(--teal);}
+  .callout.green{background:var(--green-soft);border-left:6px solid var(--green);}
+  .callout.orange{background:var(--orange-soft);border-left:6px solid var(--orange);}
+  .callout.purple{background:var(--purple-soft);border-left:6px solid var(--purple);}
+
+  /* big idea */
+  .big-idea{
+    background:linear-gradient(135deg,#fdf3e0 0%,#fbe9d9 100%);
+    text-align:center;padding:52px 44px;
+  }
+  .big-idea p{font-size:1.6rem;}
+  .big-idea .headline{font-family:'Fredoka',sans-serif;font-weight:600;font-size:2.1rem;margin-bottom:14px;}
+  .big-idea.tealish{background:linear-gradient(135deg,#e2f4f1 0%,#d5efe9 100%);}
+  .big-idea.orangish{background:linear-gradient(135deg,#fcefe3 0%,#fbe5d2 100%);}
+  .big-idea.bluish{background:linear-gradient(135deg,#e9f0fb 0%,#dbe6f8 100%);}
+  .big-idea.purplish{background:linear-gradient(135deg,#f1eaf9 0%,#e6dbf5 100%);}
+
+  /* reveal buttons */
+  .reveal-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;
+    border:none;border-radius:999px;cursor:pointer;
+    padding:10px 26px;color:#fff;background:var(--teal);
+    margin:6px 0;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .reveal-btn.blue{background:var(--blue);}
+  .reveal-btn.orange{background:var(--orange);}
+  .reveal-btn.green{background:var(--green);}
+  .reveal-btn.purple{background:var(--purple);}
+  .reveal-btn.amber{background:#d1900f;}
+  .reveal-btn.small{font-size:0.92rem;padding:7px 18px;}
+  .reveal-btn:disabled{opacity:0.4;cursor:default;}
+  .reveal-content{display:none;margin-top:10px;}
+  .reveal-content.open{display:block;animation:fadeIn .25s ease;}
+  .ghost-btn{
+    background:none;border:none;color:var(--muted);cursor:pointer;
+    font-size:0.95rem;text-decoration:underline;font-family:'Source Sans 3',sans-serif;
+  }
+  .msg{font-size:1.02rem;color:#a8500f;min-height:0;}
+  .msg.good{color:#0e6e61;}
+
+  /* link-out buttons */
+  .link-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.02rem;
+    text-decoration:none;color:#2c5aa8;background:var(--blue-soft);
+    border:2px solid #bcd0ee;border-radius:999px;padding:8px 20px;margin:5px 6px 5px 0;
+  }
+  .link-btn:hover{background:#dbe6f8;}
+  .link-btn .lb-ic{font-family:'Source Sans 3',sans-serif;font-weight:700;}
+  .link-btn.teal{color:#0e6e61;background:var(--teal-soft);border-color:#a9ddd5;}
+  .link-btn.teal:hover{background:#d2ece7;}
+  .link-btn.orange{color:#a8500f;background:var(--orange-soft);border-color:#efc8a5;}
+  .link-btn.orange:hover{background:#f7e0cb;}
+  .link-btn.purple{color:#5f3690;background:var(--purple-soft);border-color:#d3c0ea;}
+  .link-btn.purple:hover{background:#e7dcf5;}
+
+  /* photo slides */
+  .photo-frame{
+    border-radius:14px;overflow:hidden;background:#1e1f24;
+    display:flex;align-items:center;justify-content:center;
+    min-height:400px;margin-bottom:14px;
+  }
+  .photo-frame img{width:100%;max-height:560px;object-fit:contain;display:block;}
+  .img-fallback{
+    width:100%;min-height:400px;border-radius:14px;
+    border:3px dashed #c9c2b2;background:#f6f4ef;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:#8a8271;text-align:center;padding:26px;
+  }
+  .img-fallback .if-big{font-family:'Fredoka',sans-serif;font-size:1.5rem;font-weight:600;}
+  .img-fallback .if-cap{font-size:1.05rem;}
+  .photo-frame.small{min-height:240px;margin-bottom:8px;}
+  .photo-frame.small img{max-height:260px;}
+  .photo-frame.small .img-fallback{min-height:240px;}
+  .photo-frame.small .img-fallback .if-big{font-size:1.15rem;}
+  .photo-frame.small .img-fallback .if-cap{font-size:0.92rem;}
+  .photo-cap{font-size:0.95rem;color:var(--muted);}
+
+  /* hidden teacher layer */
+  .t-note{
+    display:none;background:#efe1bd;color:#6b4f1d;border-radius:12px;
+    padding:14px 18px 14px 56px;margin:16px 0 0;position:relative;
+    font-size:1.05rem;line-height:1.5;text-align:left;
+  }
+  .t-note::before{
+    content:'T';position:absolute;left:14px;top:13px;width:30px;height:30px;
+    border-radius:50%;background:#8a6a2f;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;
+    text-align:center;line-height:30px;
+  }
+  body.teacher .t-note{display:block;}
+
+  /* ---------- card 1: the six problems ---------- */
+  .prob-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px;}
+  @media (max-width:1200px){.prob-grid{grid-template-columns:repeat(3,1fr);}}
+  .prob-tile{
+    border:2px solid var(--line);border-radius:14px;padding:14px 12px;
+    background:#fffdf8;cursor:pointer;text-align:center;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:8px;min-height:200px;
+    justify-content:center;color:var(--ink);
+  }
+  .prob-tile:hover{border-color:var(--amber);}
+  .prob-tile svg{width:64px;height:64px;}
+  .prob-tile .pt-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.2rem;}
+  .prob-tile .pt-hint{font-size:0.88rem;color:var(--muted);}
+  .prob-tile .pt-q{display:none;font-size:1.05rem;line-height:1.35;font-style:italic;}
+  .prob-tile.flipped{border-color:var(--amber);background:var(--amber-soft);cursor:default;}
+  .prob-tile.flipped svg,.prob-tile.flipped .pt-hint{display:none;}
+  .prob-tile.flipped .pt-q{display:block;animation:flipIn .45s ease;}
+  @keyframes flipIn{from{transform:rotateY(90deg);opacity:0;}to{transform:none;opacity:1;}}
+  .prog-line{font-size:1.05rem;color:var(--muted);margin-top:10px;}
+
+  /* ---------- card 2: crew ---------- */
+  .crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;}
+  .crew-tile{
+    border-radius:12px;background:var(--amber-soft);border-top:5px solid var(--amber);
+    padding:12px 14px;
+  }
+  .crew-tile .cw-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.18rem;}
+  .crew-tile .cw-role{font-size:0.98rem;color:#8a6a2f;}
+  .crew-tile .cw-first{font-size:1rem;margin-top:6px;line-height:1.35;}
+  .beat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .beat{
+    background:#f3f0e8;border-radius:999px;padding:5px 15px;font-size:1rem;
+    font-family:'Fredoka',sans-serif;font-weight:500;color:#4a4438;
+  }
+
+  /* ---------- estimate sliders ---------- */
+  .est-block{background:#f6f4ef;border-radius:14px;padding:16px 20px;margin-top:12px;}
+  .est-block .est-q{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem;margin-bottom:8px;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:12px;
+    border-radius:999px;background:#e2dccf;outline:none;margin:7px 0 3px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;
+    background:var(--blue);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.25);cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--blue);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.25);cursor:pointer;
+  }
+  .est-ends{display:flex;justify-content:space-between;font-size:0.95rem;color:var(--muted);}
+  .est-readout{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.5rem;margin-top:6px;}
+  .est-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;}
+
+  /* ---------- video ---------- */
+  .vid-box{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#14151a;}
+  .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .split{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;}
+  .split .col-a{flex:1.25;min-width:380px;}
+  .split .col-b{flex:1;min-width:300px;}
+
+  /* ---------- class vote bars ---------- */
+  .vote-rows{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+  .vote-row{display:flex;align-items:center;gap:10px;}
+  .vote-name{
+    flex:0 0 180px;text-align:left;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:1.05rem;border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 16px;cursor:pointer;color:var(--ink);
+  }
+  .vote-name:hover{border-color:var(--amber);}
+  .vote-name:disabled{opacity:0.55;cursor:default;}
+  .vote-track{flex:1;height:20px;background:#f1ede3;border-radius:999px;overflow:hidden;}
+  .vote-fill{height:100%;width:0%;background:var(--amber);border-radius:999px;transition:width .3s ease;}
+  .vote-fill.b{background:#7fa9e0;}
+  .vote-count{flex:0 0 30px;font-size:1.02rem;color:var(--muted);text-align:right;}
+
+  /* ---------- vocabulary ---------- */
+  .vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px;}
+  .vocab-tile{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fffdfa;}
+  .vocab-tile .vc-word{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.35rem;color:#2c5aa8;}
+  .vocab-tile .vc-prompt{font-size:1rem;color:var(--muted);margin-bottom:6px;}
+  .vc-opt{
+    display:block;width:100%;text-align:left;font-family:'Source Sans 3',sans-serif;
+    font-size:1.02rem;line-height:1.3;background:#fff;border:2px solid var(--line);
+    border-radius:10px;padding:8px 12px;margin-bottom:6px;cursor:pointer;color:var(--ink);
+  }
+  .vc-opt:hover{border-color:var(--blue);}
+  .vc-opt:disabled{cursor:default;}
+  .vc-opt.chosen{border-color:var(--blue);background:var(--blue-soft);}
+  .vocab-tile .vc-def{display:none;font-size:1.08rem;line-height:1.38;margin-top:8px;}
+  .vocab-tile .vc-def .vc-use{display:block;margin-top:6px;font-style:italic;color:#2c5aa8;font-size:1rem;}
+  .vocab-tile.open{border-color:var(--blue);background:var(--blue-soft);}
+  .vocab-tile.open .vc-def{display:block;animation:fadeIn .25s ease;}
+  .vocab-tile .vc-msg{font-size:0.95rem;color:#a8500f;min-height:0;}
+
+  /* ---------- supply calculator ---------- */
+  .calc-sliders{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px;}
+  .calc-sliders .cs{flex:1;min-width:280px;background:#f6f4ef;border-radius:14px;padding:9px 18px;}
+  .cs-label{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;}
+  .cs-value{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;color:#2c5aa8;}
+  .calc-sum{
+    background:#fff;border:2px dashed #bcd0ee;border-radius:12px;
+    padding:8px 18px;margin-top:10px;font-size:1.22rem;
+  }
+  .calc-sum strong{font-family:'Fredoka',sans-serif;}
+  .calc-bar-wrap{margin-top:8px;}
+  .calc-bar-label{display:flex;justify-content:space-between;font-size:0.95rem;color:var(--muted);}
+  .calc-track{
+    position:relative;height:30px;background:#f1ede3;border-radius:10px;
+    overflow:hidden;margin:5px 0 4px;
+  }
+  .calc-fill{height:100%;width:0%;background:var(--blue);transition:width .25s ease;border-radius:10px 0 0 10px;}
+  .calc-fill.over{background:var(--amber);}
+  .calc-fill.far{background:var(--red);}
+  .calc-ref{position:absolute;top:0;bottom:0;left:33.333%;width:4px;background:#26272e;}
+  .calc-ref-note{font-size:0.98rem;color:var(--ink);}
+  .calc-ref-note .swatch{display:inline-block;width:14px;height:4px;background:#26272e;vertical-align:middle;margin-right:6px;}
+  .verdict{
+    border-radius:12px;padding:10px 20px;margin-top:10px;border-left:6px solid var(--green);
+    background:var(--green-soft);
+  }
+  .verdict .vd-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.35rem;margin-bottom:4px;}
+  .verdict .vd-body{font-size:1.12rem;line-height:1.4;}
+  .verdict.over{background:var(--amber-soft);border-left-color:var(--amber);}
+  .verdict.far{background:#fbe4e4;border-left-color:var(--red);}
+  .preset-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  .preset-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1rem;
+    background:#fff;border:2px solid #bcd0ee;color:#2c5aa8;border-radius:999px;
+    padding:8px 18px;cursor:pointer;
+  }
+  .preset-btn:hover{background:var(--blue-soft);}
+  .preset-btn.used{background:var(--blue-soft);border-color:var(--blue);}
+
+  /* ---------- station briefing ---------- */
+  .step-list{list-style:none;margin-left:0;margin-top:8px;}
+  .step-list li{display:flex;gap:14px;align-items:center;margin-bottom:10px;}
+  .step-num{
+    font-family:'Fredoka',sans-serif;font-weight:600;color:#fff;background:var(--teal);
+    flex:0 0 38px;height:38px;border-radius:50%;font-size:1.2rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-list .step-text{font-size:1.22rem;line-height:1.4;}
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+  .res-chip{
+    background:var(--teal-soft);border-radius:999px;padding:7px 18px;
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.05rem;color:#0e6e61;
+  }
+
+  /* ---------- station board ---------- */
+  .st-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:10px;}
+  .st-tab{
+    border:2px solid var(--line);border-radius:12px;background:#fffdfa;cursor:pointer;
+    padding:10px 8px;text-align:center;font-family:'Source Sans 3',sans-serif;color:var(--ink);
+  }
+  .st-tab:hover{border-color:var(--teal);}
+  .st-tab .st-no{font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.85rem;color:var(--muted);letter-spacing:1px;}
+  .st-tab .st-nm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.12rem;}
+  .st-tab.sel{border-color:var(--teal);background:var(--teal-soft);}
+  .st-panel{background:#f4faf8;border-radius:14px;padding:16px 22px;margin-top:12px;min-height:330px;}
+  .st-panel h3{margin-top:0;font-size:1.35rem;}
+  .st-panel .st-prob{font-size:1.12rem;line-height:1.4;margin-bottom:8px;}
+  .st-panel ol{margin:4px 0 8px 26px;}
+  .st-panel li{font-size:1.05rem;margin-bottom:3px;}
+  .st-panel .st-further{font-size:1.05rem;background:#fff;border-left:5px solid var(--teal);border-radius:8px;padding:8px 14px;margin-top:8px;}
+  .st-panel .st-teach{font-size:1.05rem;margin-top:8px;font-style:italic;color:#0e6e61;}
+  .st-media{background:#fff;border-radius:12px;padding:12px 14px;}
+  .st-media .st-mtitle{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;margin-bottom:6px;}
+  .st-nolink{font-size:1.05rem;color:#0e6e61;line-height:1.4;}
+
+  /* ---------- survival guide wall ---------- */
+  .wall{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .wall-row{
+    display:flex;align-items:stretch;gap:12px;border:2px solid var(--line);
+    border-radius:12px;padding:6px 12px;background:#fffdfa;
+  }
+  .wall-row .w-prob{
+    flex:0 0 200px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;
+    display:flex;align-items:center;color:var(--ink);
+  }
+  .wall-row .w-sol{flex:1;font-size:1.02rem;line-height:1.35;display:flex;align-items:center;color:var(--muted);font-style:italic;}
+  .wall-row .w-wow{
+    flex:0 0 300px;font-size:0.98rem;line-height:1.3;display:flex;align-items:center;
+    color:var(--muted);font-style:italic;
+  }
+  .wall-row .w-act{flex:0 0 190px;display:flex;align-items:center;justify-content:flex-end;}
+  .wall-row .w-act .reveal-btn{margin:0;font-size:0.9rem;padding:7px 14px;}
+  .wall-row.done{border-color:var(--green);background:var(--green-soft);}
+  .wall-row.done .w-sol{color:var(--ink);font-style:normal;}
+  .wall-row.done .w-wow{color:#33702f;font-style:normal;font-weight:600;}
+  .wall-row .w-tick{display:none;font-family:'Fredoka',sans-serif;font-weight:600;color:#33702f;font-size:1rem;}
+  .wall-row.done .w-tick{display:block;}
+  .wall-foot{display:flex;align-items:center;gap:18px;margin-top:8px;flex-wrap:wrap;}
+  .wall-prog{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.2rem;color:#33702f;}
+  .wall-done{display:none;margin-top:8px;}
+  .wall-done.open{display:block;animation:fadeIn .3s ease;}
+
+  /* ---------- hidden hazards ---------- */
+  .num-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .num-btn{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;
+    width:56px;height:48px;border-radius:12px;border:2px solid var(--line);
+    background:#fff;cursor:pointer;color:var(--ink);
+  }
+  .num-btn:hover{border-color:var(--orange);}
+  .num-btn.chosen{background:var(--orange-soft);border-color:var(--orange);color:#a8500f;}
+  .num-btn:disabled{cursor:default;}
+  .hz-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px;}
+  .hz-tile{
+    border:2px solid var(--line);border-radius:12px;padding:12px 10px;background:#fffdfa;
+    text-align:center;
+  }
+  .hz-tile .hz-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.1rem;line-height:1.25;}
+  .hz-tile .hz-note{font-size:0.95rem;color:var(--muted);margin-top:6px;line-height:1.3;}
+  .hz-tile.invisible-one{border-color:var(--orange);background:var(--orange-soft);}
+  .hz-tile .hz-flag{display:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.92rem;color:#a8500f;margin-top:6px;}
+  .hz-tile.invisible-one .hz-flag{display:block;}
+
+  /* ---------- write and compare ---------- */
+  .wc-area{
+    width:100%;min-height:112px;border:2px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-family:'Source Sans 3',sans-serif;font-size:1.1rem;
+    line-height:1.45;resize:vertical;color:var(--ink);background:#fffdfa;
+  }
+  .wc-area:focus{outline:none;border-color:var(--purple);}
+  .wc-area:disabled{background:#f6f4ef;color:var(--ink);}
+
+  /* ---------- sources ---------- */
+  .src-block{margin-top:10px;}
+  .src-block h3{font-size:1.2rem;margin:12px 0 4px;}
+  .src-note{font-size:1rem;color:var(--muted);line-height:1.4;}
+
+  /* phase tints */
+  body{transition:background-color .35s ease;}
+  body[data-phase="hook"]{background:#fbf4e6;}
+  body[data-phase="hostile"]{background:#f3f6fb;}
+  body[data-phase="stations"]{background:#eff7f5;}
+  body[data-phase="guide"]{background:#f2f7f0;}
+  body[data-phase="hazards"]{background:#fbf2e9;}
+  body[data-phase="plenary"]{background:#f6f2fa;}
+  .card{position:relative;}
+  body[data-phase="hook"] .card{border-top:6px solid var(--amber);}
+  body[data-phase="hostile"] .card{border-top:6px solid var(--blue);}
+  body[data-phase="stations"] .card{border-top:6px solid var(--teal);}
+  body[data-phase="guide"] .card{border-top:6px solid var(--green);}
+  body[data-phase="hazards"] .card{border-top:6px solid var(--orange);}
+  body[data-phase="plenary"] .card{border-top:6px solid var(--purple);}
+
+  /* per-card compaction */
+  #slide-9 .card{padding:22px 30px;}
+  #slide-9 .card h2{margin-bottom:6px;}
+  #slide-10 .card{padding:18px 28px;}
+  #slide-10 .card h2{margin-bottom:4px;}
+  #slide-10 .t-note{margin-top:10px;padding-top:10px;padding-bottom:10px;}
+  #slide-10 .t-note::before{top:9px;}
+  #slide-7 .card{padding:18px 34px;}
+  #slide-7 .card h2{margin-bottom:4px;}
+  #slide-7 .t-note{margin-top:4px;padding-top:8px;padding-bottom:8px;}
+  #slide-7 .verdict{margin-top:8px;}
+  #slide-7 .calc-sum{margin-top:8px;}
+  #slide-7 .preset-row{margin-top:8px;}
+  #slide-7 .t-note::before{top:7px;}
+  #slide-12 .card{padding:24px 34px;}
+  #slide-14 .card{padding:22px 34px;}
+  #slide-14 .t-note{margin-top:8px;padding-top:9px;padding-bottom:9px;}
+  #slide-14 .t-note::before{top:8px;}
+
+  /* slide nav */
+  .slide-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  }
+  .nav-btn{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:16px;
+    padding:12px 30px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--charcoal);color:#fff;
+  }
+  .nav-btn:hover:not(:disabled){background:#3c3d47;}
+  .nav-btn:disabled{opacity:0.35;cursor:default;}
+  .slide-counter{font-size:1rem;color:var(--muted);}
+
+  @media (max-width: 900px){
+    main{padding:20px 18px 30px;}
+    .card{padding:24px 22px;}
+    :root{--sidebar-w:230px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Year 5 &middot; How the World Works</div>
+  <h1><span>Week 5, Lesson 1-2</span> &middot; How to Stay Alive in Space</h1>
+</header>
+
+<nav class="phase-nav" id="phaseNav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  <button class="phase-btn active" data-phase="learning" onclick="goToPhase('Learning')">LISC</button>
+  <button class="phase-btn" data-phase="hook" onclick="goToPhase('Hook')">Hook</button>
+  <button class="phase-btn" data-phase="hostile" onclick="goToPhase('Hostile')">Hostile</button>
+  <button class="phase-btn" data-phase="stations" onclick="goToPhase('Stations')">Stations</button>
+  <button class="phase-btn" data-phase="guide" onclick="goToPhase('Survival Guide')">Survival Guide</button>
+  <button class="phase-btn" data-phase="hazards" onclick="goToPhase('Hidden Hazards')">Hidden Hazards</button>
+  <button class="phase-btn" data-phase="plenary" onclick="goToPhase('Plenary')">Plenary</button>
+</nav>
+
+<div class="sidebar" id="sidebar"></div>
+
+<main id="main">
+
+<!-- ============ SLIDE 0 : LISC ============ -->
+<div class="slide" id="slide-0">
+  <div class="card lisc-card">
+    <span class="tag red">Learning Intention &amp; Success Criteria</span>
+    <h2>How to Stay Alive in Space</h2>
+    <h3>Learning Intention</h3>
+    <p>We are learning to explain how astronauts survive in space, solving the problems of air, water, food, exercise, sleep and staying at the right temperature.</p>
+    <h3>Success Criteria</h3>
+    <ul>
+      <li>I can name the six problems a human body faces in space.</li>
+      <li>I can explain how astronauts solve one of those problems, using a real fact.</li>
+      <li>I can explain why a spacecraft has to recycle instead of carrying everything it needs.</li>
+      <li>I can reason about which problems get harder on a much longer journey.</li>
+    </ul>
+    <div class="t-note">This lesson answers the six survival problems the class was left holding at the end of the design challenge in Week 4, Lesson 5-6. Open by handing their own problems straight back to them. Resources on paper: the Staying Alive station cards (one per station), the class survival guide capture sheet, and the hidden hazards section on the back.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 1 : HOOK, YOU WROTE THE PROBLEMS ============ -->
+<div class="slide wide" id="slide-1">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>You wrote the problems</h2>
+    <p style="font-size:1.25rem;">Last lesson you were left holding these six problems. Today every one of them gets answered, with real evidence. Before you open a tile, say aloud the question your group asked about it.</p>
+    <div class="prob-grid" id="probGrid">
+      <button class="prob-tile" id="pt-air" onclick="flipProblem('pt-air')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 22 h30 a7 7 0 1 0 -7 -7" fill="none" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/><path d="M6 34 h38 a8 8 0 1 1 -8 8" fill="none" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/><path d="M6 46 h22 a6 6 0 1 1 -6 6" fill="none" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <span class="pt-name">Air</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">How do you breathe inside a sealed box?</span>
+      </button>
+      <button class="prob-tile" id="pt-water" onclick="flipProblem('pt-water')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 C32 6 14 26 14 38 a18 18 0 0 0 36 0 C50 26 32 6 32 6 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 40 a8 8 0 0 0 8 8" fill="none" stroke="#eda427" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span class="pt-name">Water</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">Where does the next drink come from when there are no taps?</span>
+      </button>
+      <button class="prob-tile" id="pt-food" onclick="flipProblem('pt-food')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="24" ry="8" fill="#fdf3e0" stroke="#eda427" stroke-width="3.2"/><path d="M8 40 a24 10 0 0 0 48 0" fill="none" stroke="#eda427" stroke-width="3.2"/><path d="M18 30 q6 -14 14 -14 q8 0 14 14" fill="none" stroke="#eda427" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="12" r="3" fill="#eda427"/></svg>
+        <span class="pt-name">Food</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">What do you eat when the nearest shop is a planet away?</span>
+      </button>
+      <button class="prob-tile" id="pt-exercise" onclick="flipProblem('pt-exercise')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="26" y="28" width="12" height="8" rx="2" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><rect x="12" y="22" width="12" height="20" rx="4" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><rect x="40" y="22" width="12" height="20" rx="4" fill="#fdf3e0" stroke="#eda427" stroke-width="3"/><line x1="6" y1="28" x2="6" y2="36" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/><line x1="58" y1="28" x2="58" y2="36" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <span class="pt-name">Exercise</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">How do you stay strong with no gravity to push against?</span>
+      </button>
+      <button class="prob-tile" id="pt-sleep" onclick="flipProblem('pt-sleep')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8 A24 24 0 1 0 56 36 A19 19 0 0 1 44 8 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3.4" stroke-linejoin="round"/><path d="M40 44 h10 l-10 10 h10" fill="none" stroke="#eda427" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="pt-name">Sleep</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">How do you sleep with no up, no down and sixteen sunrises?</span>
+      </button>
+      <button class="prob-tile" id="pt-temp" onclick="flipProblem('pt-temp')">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 12 a6 6 0 0 1 12 0 v22 a11 11 0 1 1 -12 0 Z" fill="#fdf3e0" stroke="#eda427" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="44" r="6" fill="#eda427"/><line x1="32" y1="20" x2="32" y2="40" stroke="#eda427" stroke-width="3.4" stroke-linecap="round"/><line x1="42" y1="18" x2="50" y2="18" stroke="#eda427" stroke-width="2.6" stroke-linecap="round"/><line x1="42" y1="26" x2="50" y2="26" stroke="#eda427" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span class="pt-name">Temperature</span>
+        <span class="pt-hint">Open the question</span>
+        <span class="pt-q">How do you survive plus 120 degrees and minus 150 degrees on the same day?</span>
+      </button>
+    </div>
+    <div class="prog-line" id="probProg" aria-live="polite">0 of 6 questions opened</div>
+    <div class="reveal-content" id="probClose">
+      <div class="callout amber" style="margin:8px 0 0;">
+        <div class="co-title">And here is the strange part.</div>
+        NASA solved every single one of these before you were born. People have been living up there without a break since the year 2000. By the end of today you will know how.
+      </div>
+    </div>
+    <div style="margin-top:10px;"><button class="ghost-btn" onclick="resetProblems()">reset this card</button></div>
+    <div class="t-note">Put the six problems up as headings on the board as well: that board is the wall you will build all lesson, and the capture sheet mirrors it exactly. Take the questions from the class first, then open the tile to compare. Do not answer anything yet.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 2 : MEET THE CREW ============ -->
+<div class="slide wide" id="slide-2">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>Meet the crew who did it</h2>
+    <p style="font-size:1.15rem;">Artemis II launched on 1 April 2026 and splashed down on 10 April, four months ago, while you were sitting in Year 5. This is not history from a textbook. It is news.</p>
+    <div class="crew-grid">
+      <div class="crew-tile">
+        <div class="cw-name">Reid Wiseman</div>
+        <div class="cw-role">Commander &middot; NASA</div>
+        <div class="cw-first">Flew the mission that took people back towards the Moon after more than fifty years.</div>
+      </div>
+      <div class="crew-tile">
+        <div class="cw-name">Victor Glover</div>
+        <div class="cw-role">Pilot &middot; NASA</div>
+        <div class="cw-first">The first person of colour to fly a lunar mission.</div>
+      </div>
+      <div class="crew-tile">
+        <div class="cw-name">Christina Koch</div>
+        <div class="cw-role">Mission Specialist &middot; NASA</div>
+        <div class="cw-first">The first woman ever to travel to the Moon. Nobody has landed there yet: that is still to come.</div>
+      </div>
+      <div class="crew-tile">
+        <div class="cw-name">Jeremy Hansen</div>
+        <div class="cw-role">Mission Specialist &middot; Canadian Space Agency</div>
+        <div class="cw-first">The first Canadian to travel to the Moon.</div>
+      </div>
+    </div>
+    <div class="beat-row">
+      <span class="beat">Nine days in space</span>
+      <span class="beat">A flyby, not a landing</span>
+      <span class="beat">Passed about 6,545 km above the lunar surface</span>
+      <span class="beat">Photographed a total solar eclipse from Orion</span>
+    </div>
+    <div class="split" style="margin-top:12px;">
+      <div class="col-a">
+        <div class="est-block">
+          <div class="est-q">How far from Earth did they get?</div>
+          <input type="range" id="farSlider" min="100000" max="600000" step="5000" value="300000" aria-label="Estimate of distance from Earth in kilometres">
+          <div class="est-ends"><span>100,000 km</span><span>600,000 km</span></div>
+          <div class="est-readout" id="farReadout">Our estimate: 300,000 km</div>
+          <div class="est-actions">
+            <button class="reveal-btn blue" id="farLock" onclick="lockFar()">Lock our estimate</button>
+            <button class="reveal-btn orange" id="farReveal" onclick="revealFar()">Reveal the real distance</button>
+          </div>
+          <div class="msg" id="farMsg" aria-live="polite"></div>
+          <div style="margin-top:8px;"><button class="ghost-btn" onclick="resetFar()">reset this estimate</button></div>
+        </div>
+      </div>
+      <div class="col-b">
+        <p style="font-size:1.1rem;">Four people, sealed inside one small capsule, for nine days. Everything their bodies needed had to be carried with them or made on board.</p>
+        <a class="link-btn" href="https://images.nasa.gov/details/ArtemisIICrewPoster" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> The Artemis II crew poster, NASA</a>
+        <div class="reveal-content" id="farOut">
+          <div class="callout amber" style="margin:8px 0 0;">
+            <div class="co-title">406,770 kilometres.</div>
+            Further than any human being has ever travelled, beating a record set in 1970. Altogether the crew flew about 1.12 million km and brought home more than 7,000 pictures of the Moon.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="t-note">The estimate almost always comes in low: most classes picture the Moon as the limit. The free-return path swings out well beyond the Moon, which is why the record fell. If a student asks about Apollo 13, yes, that is the 1970 record they beat.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 3 : THE VIDEO ============ -->
+<div class="slide wide" id="slide-3">
+  <div class="card">
+    <span class="tag amber">Hook &middot; Whole class</span>
+    <h2>Silly or serious?</h2>
+    <div class="split">
+      <div class="col-a">
+        <div class="vid-box">
+          <iframe src="https://www.youtube-nocookie.com/embed/u80H3FpTezA" title="How do astronauts use the potty in space? NASA" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="photo-cap" style="margin-top:6px;">NASA, #AskNASA: How Do Astronauts Use the Potty in Space? with astronaut Jessica Meir.</p>
+      </div>
+      <div class="col-b">
+        <p style="font-size:1.15rem;">Vote before we watch. Is this a <strong>silly</strong> video or a <strong>serious</strong> one? Hands up once, count them in, then lock the vote.</p>
+        <div class="vote-rows">
+          <div class="vote-row">
+            <button class="vote-name" id="voteA" onclick="castVote(0)">Silly</button>
+            <div class="vote-track"><div class="vote-fill" id="voteFillA"></div></div>
+            <span class="vote-count" id="voteCountA">0</span>
+          </div>
+          <div class="vote-row">
+            <button class="vote-name" id="voteB" onclick="castVote(1)">Serious</button>
+            <div class="vote-track"><div class="vote-fill b" id="voteFillB"></div></div>
+            <span class="vote-count" id="voteCountB">0</span>
+          </div>
+        </div>
+        <div class="est-actions">
+          <button class="reveal-btn blue" id="voteLockBtn" onclick="lockVote()">Lock the vote</button>
+          <button class="reveal-btn orange" id="voteRevealBtn" onclick="revealVote()">What was it really?</button>
+        </div>
+        <div class="msg" id="voteMsg" aria-live="polite"></div>
+        <div class="reveal-content" id="voteOut">
+          <div class="callout amber" style="margin:8px 0 0;">
+            <div class="co-title">It was a trick question. It is both.</div>
+            Every laugh in that video is a survival problem being solved. Water that must not float away. Air that must not be contaminated. Waste that becomes drinking water again. In space there is no such thing as a small problem.
+          </div>
+        </div>
+        <div style="margin-top:8px;"><button class="ghost-btn" onclick="resetVote()">reset the vote</button></div>
+      </div>
+    </div>
+    <div class="t-note">Expect a landslide for silly. That is the point: let them enjoy it, then turn it. Optional sweetener if the room needs a second lift: Karen Nyberg washing her hair, uIjNfZbUYu8. Alternative hook if this one has been seen before: 3VoeRAR0YgE, How to Use the Bathroom in Space, NASA Johnson.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4 : BIG IDEA, HOSTILE ============ -->
+<div class="slide" id="slide-4">
+  <div class="card big-idea bluish">
+    <span class="tag blue">Hostile &middot; Whole class</span>
+    <div class="headline">Space is a hostile environment</div>
+    <p>On Earth the planet gives us air, water, warmth and gravity for free. In space, every one of those must be carried up or made on board.</p>
+    <p style="margin-top:12px;"><strong>Astronauts survive by recycling and engineering.</strong></p>
+    <div class="t-note">Hold on the word hostile. Ask what a place has to do to earn it. Then name what Earth quietly does for us every second, free of charge, and nobody thanks it.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5 : VOCABULARY ============ -->
+<div class="slide mid" id="slide-5">
+  <div class="card">
+    <span class="tag blue">Hostile &middot; Whole class</span>
+    <h2>Three words you will hear all lesson</h2>
+    <p style="font-size:1.2rem;">Choose the meaning you think is closer. Commit first, then the full meaning opens.</p>
+    <div class="vocab-grid" id="vocabGrid">
+      <div class="vocab-tile" id="vc-life">
+        <div class="vc-word">life support</div>
+        <div class="vc-prompt">Which is closer?</div>
+        <div class="vc-opts" id="vcopts-life"></div>
+        <div class="vc-msg" id="vcmsg-life" aria-live="polite"></div>
+        <div class="vc-def">Every machine and system that keeps a crew alive: making air, cleaning water, holding the temperature steady, taking waste away.
+          <span class="vc-use">You will hear this every time we ask how the ship keeps people breathing.</span>
+        </div>
+      </div>
+      <div class="vocab-tile" id="vc-loop">
+        <div class="vc-word">closed loop</div>
+        <div class="vc-prompt">Which is closer?</div>
+        <div class="vc-opts" id="vcopts-loop"></div>
+        <div class="vc-msg" id="vcmsg-loop" aria-live="polite"></div>
+        <div class="vc-def">A system where what you use does not leave. It is captured, cleaned and used again, round and round, so almost nothing is wasted.
+          <span class="vc-use">You will hear this every time recycling saves a crew from carrying more.</span>
+        </div>
+      </div>
+      <div class="vocab-tile" id="vc-micro">
+        <div class="vc-word">microgravity</div>
+        <div class="vc-prompt">Which is closer?</div>
+        <div class="vc-opts" id="vcopts-micro"></div>
+        <div class="vc-msg" id="vcmsg-micro" aria-live="polite"></div>
+        <div class="vc-def">Gravity is still there. The station and everything inside it are falling around the Earth together, so nothing presses down on anything. That is why crews float.
+          <span class="vc-use">You will hear this every time a body, a drink or a night's sleep behaves strangely.</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;"><button class="ghost-btn" onclick="resetVocab()">reset the words</button></div>
+    <div class="t-note">Microgravity is the one to labour: the common idea that there is no gravity in orbit is wrong and it will come back to bite them in the exercise station. Falling together is the phrase worth repeating. The option order is scrambled on load, so the position of an answer carries no clue.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6 : THE WATER QUESTION ============ -->
+<div class="slide mid" id="slide-6">
+  <div class="card">
+    <span class="tag blue">Hostile &middot; Whole class</span>
+    <h2>The water question</h2>
+    <div class="split">
+      <div class="col-a">
+        <div class="est-block">
+          <div class="est-q">What percentage of its water does the Space Station recycle?</div>
+          <input type="range" id="wSlider" min="0" max="100" step="1" value="50" aria-label="Estimate of the percentage of water recycled">
+          <div class="est-ends"><span>0 per cent</span><span>100 per cent</span></div>
+          <div class="est-readout" id="wReadout">Our estimate: 50 per cent</div>
+          <div class="est-actions">
+            <button class="reveal-btn blue" id="wLock" onclick="lockWater()">Lock our estimate</button>
+            <button class="reveal-btn orange" id="wReveal" onclick="revealWater()">Reveal the answer</button>
+          </div>
+          <div class="msg" id="wMsg" aria-live="polite"></div>
+          <div class="reveal-content" id="wOut">
+            <div class="callout blue" style="margin:10px 0 0;">
+              <div class="co-title">About 98 per cent.</div>
+              Sweat. The moisture in their breath. Their urine. All of it collected, cleaned and turned back into safe drinking water. Astronauts put it best: yesterday's coffee becomes today's coffee.
+            </div>
+          </div>
+          <div style="margin-top:8px;"><button class="ghost-btn" onclick="resetWater()">reset this estimate</button></div>
+        </div>
+      </div>
+      <div class="col-b">
+        <div class="photo-frame small">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/STS-134%20International%20Space%20Station%20after%20undocking%206.jpg?width=2048"
+               data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/STS-134%20International%20Space%20Station%20after%20undocking%201.jpg?width=2048"
+               referrerpolicy="no-referrer" onerror="imgFail(this)"
+               data-fallback-title="The International Space Station"
+               data-fallback-cap="Photographed from the departing shuttle Endeavour in 2011. Search: STS-134 International Space Station after undocking."
+               alt="The International Space Station in orbit above the blue curve of Earth">
+        </div>
+        <p class="photo-cap">The International Space Station, photographed from the shuttle Endeavour, 2011. Credit: NASA, public domain.</p>
+        <p style="font-size:1.1rem;margin-top:8px;">Everyone aboard needs about four litres of water a day, for drinking, making food and keeping clean.</p>
+      </div>
+    </div>
+    <div class="t-note">Take the estimate as a class before anyone shouts a number: slide it, read it out, lock it. The urine line lands best delivered flatly. NASA announced this recovery milestone in June 2023 and it still stands.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7 : THE SUPPLY CALCULATOR ============ -->
+<div class="slide mid" id="slide-7">
+  <div class="card">
+    <span class="tag blue">Hostile &middot; Whole class</span>
+    <h2>So pack enough water. How hard can it be?</h2>
+    <p style="font-size:1.15rem;margin-bottom:2px;">Set a crew and a journey. The sum works itself out, and then you decide whether that ship gets off the ground.</p>
+    <div class="calc-sliders">
+      <div class="cs">
+        <div class="cs-label">Crew size: <span class="cs-value" id="crewVal">4</span></div>
+        <input type="range" id="crewSlider" min="2" max="6" step="1" value="4" aria-label="Crew size">
+        <div class="est-ends"><span>2 people</span><span>6 people</span></div>
+      </div>
+      <div class="cs">
+        <div class="cs-label">Journey length: <span class="cs-value" id="daysVal">9 days</span></div>
+        <input type="range" id="daysSlider" min="9" max="1100" step="1" value="9" aria-label="Journey length in days">
+        <div class="est-ends"><span>9 days</span><span>1,100 days</span></div>
+      </div>
+    </div>
+    <div class="calc-sum" id="calcSum"></div>
+    <div class="calc-bar-wrap">
+      <div class="calc-bar-label"><span>0 tonnes</span><span>30 tonnes</span></div>
+      <div class="calc-track">
+        <div class="calc-fill" id="calcFill"></div>
+        <div class="calc-ref"></div>
+      </div>
+      <div class="calc-ref-note"><span class="swatch"></span>The black line is 10 tonnes: a rough figure for what a spacecraft can realistically lift, used here just to make the sum work.</div>
+    </div>
+    <div class="verdict" id="calcVerdict">
+      <div class="vd-title" id="vdTitle"></div>
+      <div class="vd-body" id="vdBody"></div>
+    </div>
+    <div class="preset-row">
+      <button class="preset-btn" id="presetArtemis" onclick="applyPreset('artemis')">Artemis II: 4 crew, 9 days</button>
+      <button class="preset-btn" id="presetIss" onclick="applyPreset('iss')">ISS rotation: 4 crew, 180 days</button>
+      <button class="preset-btn" id="presetMars" onclick="applyPreset('mars')">Mars: 4 crew, 1,000 days</button>
+      <button class="reveal-btn blue" id="calcConcludeBtn" onclick="revealConclusion()">So why can't they just pack enough?</button>
+      <button class="ghost-btn" onclick="resetCalc()">reset the calculator</button>
+    </div>
+    <div class="msg" id="calcMsg" aria-live="polite"></div>
+    <div class="reveal-content" id="calcOut">
+      <div class="callout blue" style="margin:8px 0 0;">
+        <div class="co-title" style="margin-bottom:2px;">Because mass is the one thing a rocket cannot argue with.</div>
+Every extra day of water is extra mass, and water is heavy. The only way to make the sum work is to stop using water once. Catch it, clean it, use it again: a closed loop. That is why the station recycles about 98 per cent of its water.
+      </div>
+    </div>
+    <div class="t-note">Four litres a day is NASA's about-a-gallon figure: drinking, food and hygiene. The ten tonne line is deliberately generous.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8 : STATION BRIEFING ============ -->
+<div class="slide mid" id="slide-8">
+  <div class="card">
+    <span class="tag teal">Stations &middot; In groups</span>
+    <h2>You are about to become the expert on one problem</h2>
+    <p style="font-size:1.2rem;">Your group gets one of the six problems. Nobody else in the room will study it as closely as you do, and the rest of the class will only learn it from you.</p>
+    <ol class="step-list">
+      <li><span class="step-num">1</span><span class="step-text"><strong>Read your station card</strong> together: the problem, then how they solve it.</span></li>
+      <li><span class="step-num">2</span><span class="step-text"><strong>Answer the three Find out questions</strong> on your capture sheet, in your own words.</span></li>
+      <li><span class="step-num">3</span><span class="step-text"><strong>Watch or read your link</strong> on the station board, then take the Going further question as far as you can.</span></li>
+      <li><span class="step-num">4</span><span class="step-text"><strong>Agree your wow fact:</strong> the one thing that will make the class gasp. One only.</span></li>
+      <li><span class="step-num">5</span><span class="step-text"><strong>Prepare your sixty second teach.</strong> Everyone in the group speaks.</span></li>
+    </ol>
+    <div class="chip-row">
+      <span class="res-chip">Staying Alive station card</span>
+      <span class="res-chip">Our class survival guide capture sheet</span>
+    </div>
+    <div class="t-note">Six groups, one station each. Support version: the key facts are already highlighted on the card and the capture sheet is match the solution to the problem rather than free writing. Core: read the card and write the answers in their own words. Extension groups can take a hidden hazard later. Fill in your own row in full detail first; the other five rows get filled as each group teaches.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9 : THE STATION BOARD ============ -->
+<div class="slide wide" id="slide-9">
+  <div class="card">
+    <span class="tag teal">Stations &middot; In groups</span>
+    <h2>The station board</h2>
+    <p style="font-size:1.12rem;color:var(--muted);margin-bottom:4px;">Open your station. Come back to this board whenever you need your questions or your link again.</p>
+    <div class="st-tabs" id="stTabs"></div>
+    <div class="st-panel" id="stPanel"></div>
+    <div class="t-note">Leave this card up on the board for the whole working part of the lesson. Groups will come back to it. Station 1 genuinely has no link and that is deliberate: everything the air group needs is printed on their card, so they start writing sooner.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10 : THE CLASS SURVIVAL GUIDE WALL ============ -->
+<div class="slide wide" id="slide-10">
+  <div class="card">
+    <span class="tag green">Survival Guide &middot; Whole class</span>
+    <h2>Our class survival guide</h2>
+    <p style="font-size:1.08rem;color:var(--muted);margin-bottom:2px;">Each group teaches its problem. Write every row on your own capture sheet as it opens.</p>
+    <div class="wall" id="wall"></div>
+    <div class="wall-foot">
+      <span class="wall-prog" id="wallProg" aria-live="polite">0 of 6 problems solved</span>
+      <button class="ghost-btn" onclick="resetWall()">reset the wall</button>
+    </div>
+    <div class="wall-done" id="wallDone">
+      <div class="callout green" style="margin:0;">
+        <div class="co-title">Six problems. Six answers. None of them luck.</div>
+        Every one of these was a problem somebody had to solve, test, and solve again. Nothing up there is an accident.
+      </div>
+    </div>
+    <div class="t-note">Do not open a row before its group has taught it: the row is their reward and their check. Resets cleanly for the next class.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 11 : WONDER BREAK ============ -->
+<div class="slide mid" id="slide-11">
+  <div class="card">
+    <span class="tag green">Wonder break &middot; Just look</span>
+    <div class="photo-frame">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/STS-116%20spacewalk%201.jpg?width=2048"
+           data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/STS-130%20EVA3%20Nicholas%20Patrick%201.jpg?width=2048"
+           referrerpolicy="no-referrer" onerror="imgFail(this)"
+           data-fallback-title="A spacewalk, with Earth below"
+           data-fallback-cap="Astronaut Robert Curbeam works outside the Space Station while Christer Fuglesang floats nearby, 2006. Search: STS-116 spacewalk."
+           alt="An astronaut working outside the Space Station with the blue Earth filling the background">
+    </div>
+    <p style="font-size:1.35rem;"><strong>There is nothing between that visor and the vacuum but a few millimetres of fabric and about 90 metres of water tubing.</strong></p>
+    <p class="photo-cap">Robert Curbeam and Christer Fuglesang on a spacewalk during STS-116, 2006. Credit: NASA, public domain.</p>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 12 : THE TWIST ============ -->
+<div class="slide mid" id="slide-12">
+  <div class="card">
+    <span class="tag orange">Hidden Hazards &middot; Whole class</span>
+    <h2>Six problems on our wall. NASA lists five.</h2>
+    <p style="font-size:1.15rem;">NASA has an official list of the hazards of sending humans into space. Before we look: how many of our six do you think are on it? Choose one number as a class, then lock it in.</p>
+    <div class="num-row" id="numRow"></div>
+    <div class="est-actions">
+      <button class="reveal-btn orange" id="hzLockBtn" onclick="lockHazardGuess()">Lock our answer</button>
+      <button class="reveal-btn blue" id="hzShowBtn" onclick="showHazards()">Show NASA's five</button>
+      <button class="reveal-btn green" id="hzWhyBtn" onclick="showWhy()">Now look again. What is missing?</button>
+      <button class="ghost-btn" onclick="resetHazards()">reset this card</button>
+    </div>
+    <div class="msg" id="hzMsg" aria-live="polite"></div>
+    <div class="reveal-content" id="hzList">
+      <div class="hz-grid" id="hzGrid"></div>
+    </div>
+    <div class="reveal-content" id="hzWhy">
+      <div class="callout orange" style="margin:10px 0 0;">
+        <div class="co-title">Three of them never made our list.</div>
+        Radiation, isolation and confinement, and distance from Earth. Ask yourself why, and the answer is uncomfortable: you cannot see any of them. There is no moment when a crew member floats past a window and notices the radiation. The dangerous ones are invisible, and invisible problems are the ones people forget to design for.
+      </div>
+    </div>
+    <div class="t-note">Two is the honest answer: everything on our wall sits inside Hostile Closed Environments, except exercise, which sits inside Gravity Fields. Any guess is useful here, so take the number, then let the reveal do the work. Push the why hard: this is the reasoning that separates a good crew module design from a great one next lesson.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 13 : GOING DEEPER ============ -->
+<div class="slide mid" id="slide-13">
+  <div class="card">
+    <span class="tag orange">Hidden Hazards &middot; Extension groups</span>
+    <h2>Take on an invisible one</h2>
+    <div class="split">
+      <div class="col-a">
+        <div class="vid-box">
+          <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLiuUQ9asub3RRA-BMh7wLsU7V6gUUSRwH" title="Five Hazards of Human Spaceflight, NASA Video playlist" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="photo-cap" style="margin-top:6px;">Five Hazards of Human Spaceflight, NASA Video playlist.</p>
+      </div>
+      <div class="col-b">
+        <p style="font-size:1.15rem;">Pick <strong>one</strong> hidden hazard and become the group that warns everybody else about it.</p>
+        <h3 style="margin-top:10px;">Your group produces</h3>
+        <ul style="margin-left:24px;">
+          <li style="font-size:1.1rem;">The hazard named, in NASA's own words.</li>
+          <li style="font-size:1.1rem;">Why it is so hard to solve, in your words.</li>
+          <li style="font-size:1.1rem;">One thing engineers already do about it.</li>
+          <li style="font-size:1.1rem;">One warning for the crew module you design next lesson.</li>
+        </ul>
+        <a class="link-btn orange" href="https://www.nasa.gov/stem-content/ray-shielding-activity/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Radiation group: NASA Ray Shielding activity</a>
+        <a class="link-btn orange" href="https://www.nasa.gov/stem-content/five-hazards-of-human-spaceflight/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> NASA: Five Hazards of Human Spaceflight</a>
+      </div>
+    </div>
+    <div class="t-note">The Ray Shielding activity is a genuine hands-on build if you have the materials and the time; otherwise the radiation group can read it and describe the test they would run. Extension groups report back at the start of the next lesson, which sets up the hazard row on the crew module task.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 14 : BACK TO THE CREW ============ -->
+<div class="slide mid" id="slide-14">
+  <div class="card">
+    <span class="tag purple">Plenary &middot; Write, then compare</span>
+    <h2>The crew survived nine days. Now try three years.</h2>
+    <div class="split">
+      <div class="col-a">
+        <p style="font-size:1.15rem;">Mars is on average about 225 million km away, and a crewed round trip is usually described as about three years, once you include waiting for the planets to line up.</p>
+        <p style="font-size:1.2rem;margin-top:6px;"><strong>Which of our six solutions breaks first, and why?</strong></p>
+        <textarea class="wc-area" id="wcText" placeholder="The hardest problem to survive on a three year trip to Mars is... because..."></textarea>
+        <div class="est-actions">
+          <button class="reveal-btn purple" id="wcLock" onclick="lockWrite()">Lock my answer</button>
+          <button class="reveal-btn orange" id="wcReveal" onclick="revealWrite()">Compare with a model response</button>
+          <button class="ghost-btn" onclick="resetWrite()">reset</button>
+        </div>
+        <div class="msg" id="wcMsg" aria-live="polite"></div>
+        <div class="reveal-content" id="wcOut">
+          <div class="callout purple" style="margin:8px 0 0;">
+            <div class="co-title">A strong response usually lands on three things.</div>
+            <span style="font-size:1.15rem;">Food runs out and cannot be resupplied: a closed loop can clean water and remake air, but it cannot make food out of nothing. Radiation climbs once you leave the protection Earth gives you, and keeps adding up for three years. And no rescue is possible, so one broken pump or one illness becomes far more serious than it would be on the Space Station.</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-b">
+        <div class="photo-frame small">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/VallesMarinerisHuge.jpg?width=2048"
+               data-alt-src="https://commons.wikimedia.org/wiki/Special:FilePath/Mars%20Valles%20Marineris%20EDIT.jpg?width=2048"
+               referrerpolicy="no-referrer" onerror="imgFail(this)"
+               data-fallback-title="Mars, with Valles Marineris"
+               data-fallback-cap="The great canyon system of Valles Marineris runs across the middle of the planet. Search: VallesMarinerisHuge."
+               alt="Mars seen from orbit, with the huge canyon system of Valles Marineris across its face">
+        </div>
+        <p class="photo-cap">Mars from orbit, showing Valles Marineris. Credit: NASA, JPL and USGS, public domain.</p>
+        <p style="font-size:1.1rem;margin-top:8px;">There is no answer key here. There is only reasoning you can defend.</p>
+      </div>
+    </div>
+    <div class="t-note">Take three or four responses aloud first, and hold the model back until the disagreements are on the table. Food and radiation are the two most students reach; the no rescue point is the one worth teaching explicitly.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 15 : THE CLOSING LINE ============ -->
+<div class="slide" id="slide-15">
+  <div class="card big-idea purplish">
+    <span class="tag purple">Plenary &middot; Whole class</span>
+    <div class="headline">Understanding the system is what keeps you alive</div>
+    <p>Air made from water. Water made from yesterday. A bike with no seat. A pod the size of a phone booth. None of it is magic. It is people who understood a system well enough to build one of their own.</p>
+    <p style="margin-top:14px;"><strong>Next lesson you design the ship.</strong></p>
+    <div class="t-note">Close on the central idea in their own words: understanding the patterns and interactions of systems on Earth and in space helps us to explore and survive. Then point straight at the summative, Design a Crew Module, and remind them that the capture sheet they filled in today is the evidence they will write from.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- ============ SLIDE 16 : SOURCES ============ -->
+<div class="slide mid" id="slide-16">
+  <div class="card">
+    <span class="tag purple">Sources &middot; Where all of this came from</span>
+    <h2>Sources and links</h2>
+    <div class="src-block">
+      <h3>NASA pages used in the stations</h3>
+      <a class="link-btn" href="https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> The 98 per cent water loop</a>
+      <a class="link-btn" href="https://www.nasa.gov/directorates/esdmd/hhp/space-food-systems/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Space food systems</a>
+      <a class="link-btn" href="https://www.nasa.gov/missions/station/ways-the-international-space-station-helps-us-study-plant-growth-in-space/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Growing food in space</a>
+      <a class="link-btn" href="https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Astronaut exercise</a>
+      <a class="link-btn" href="https://www.nasa.gov/humans-in-space/what-is-a-spacesuit/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> What is a spacesuit</a>
+      <a class="link-btn orange" href="https://www.nasa.gov/stem-content/five-hazards-of-human-spaceflight/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Five hazards of human spaceflight</a>
+      <a class="link-btn orange" href="https://www.nasa.gov/stem-content/ray-shielding-activity/" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Ray shielding activity</a>
+      <a class="link-btn purple" href="https://images.nasa.gov/details/ArtemisIICrewPoster" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> Artemis II crew poster</a>
+    </div>
+    <div class="src-block">
+      <h3>Video</h3>
+      <p class="src-note">NASA, #AskNASA: How Do Astronauts Use the Potty in Space? with Jessica Meir. NASA Johnson, Station Tour: Harmony, Tranquility, Unity. NASA Video, Five Hazards of Human Spaceflight playlist.</p>
+    </div>
+    <div class="src-block">
+      <h3>Images</h3>
+      <p class="src-note">The International Space Station photographed from the shuttle Endeavour, STS-134, 2011. Credit: NASA, public domain, via Wikimedia Commons.<br>
+      Robert Curbeam and Christer Fuglesang on a spacewalk, STS-116, 2006. Credit: NASA, public domain, via Wikimedia Commons.<br>
+      Mars and Valles Marineris. Credit: NASA, JPL and USGS, public domain, via Wikimedia Commons.</p>
+    </div>
+    <div class="t-note">Every figure spoken aloud in this lesson traces back to one of these pages. If a student challenges a number, open the page: that is a better lesson than winning the argument.</div>
+  </div>
+  <div class="slide-nav">
+    <button class="nav-btn" onclick="prevSlide()">Previous</button>
+    <span class="slide-counter"></span>
+    <button class="nav-btn" onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+/* ---------- slide model ---------- */
+const slides = [
+  {id:'slide-0',  section:'Learning',       label:'Learning Intention'},
+  {id:'slide-1',  section:'Hook',           label:'You wrote the problems'},
+  {id:'slide-2',  section:'Hook',           label:'Meet the crew'},
+  {id:'slide-3',  section:'Hook',           label:'Silly or serious?'},
+  {id:'slide-4',  section:'Hostile',        label:'A hostile environment'},
+  {id:'slide-5',  section:'Hostile',        label:'Three words'},
+  {id:'slide-6',  section:'Hostile',        label:'The water question'},
+  {id:'slide-7',  section:'Hostile',        label:'The supply calculator'},
+  {id:'slide-8',  section:'Stations',       label:'Station briefing'},
+  {id:'slide-9',  section:'Stations',       label:'The station board'},
+  {id:'slide-10', section:'Survival Guide', label:'Our class survival guide'},
+  {id:'slide-11', section:'Survival Guide', label:'Wonder break'},
+  {id:'slide-12', section:'Hidden Hazards', label:'Six of ours, five of theirs'},
+  {id:'slide-13', section:'Hidden Hazards', label:'Take on an invisible one'},
+  {id:'slide-14', section:'Plenary',        label:'Back to the crew'},
+  {id:'slide-15', section:'Plenary',        label:'The closing line'},
+  {id:'slide-16', section:'Plenary',        label:'Sources and links'}
+];
+const sectionToPhase = {
+  'Learning':'learning',
+  'Hook':'hook',
+  'Hostile':'hostile',
+  'Stations':'stations',
+  'Survival Guide':'guide',
+  'Hidden Hazards':'hazards',
+  'Plenary':'plenary'
+};
+let current = 0;
+
+/* ---------- navigation ---------- */
+function goToSlide(i){
+  if(i < 0 || i >= slides.length) return;
+  document.getElementById(slides[current].id).classList.remove('active');
+  current = i;
+  document.getElementById(slides[current].id).classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+  document.body.dataset.phase = sectionToPhase[slides[current].section];
+  window.scrollTo({top:0});
+}
+function goToPhase(section){
+  const idx = slides.findIndex(s => s.section === section);
+  if(idx >= 0) goToSlide(idx);
+}
+function nextSlide(){ goToSlide(current + 1); }
+function prevSlide(){ goToSlide(current - 1); }
+function updateNavButtons(){
+  document.querySelectorAll('.slide').forEach((slideEl) => {
+    const btns = slideEl.querySelectorAll('.nav-btn');
+    if(btns.length === 2){
+      btns[0].disabled = (current === 0);
+      btns[1].disabled = (current === slides.length - 1);
+    }
+    const counter = slideEl.querySelector('.slide-counter');
+    if(counter) counter.textContent = 'Card ' + (current + 1) + ' of ' + slides.length;
+  });
+}
+function updatePhaseNav(){
+  const phase = sectionToPhase[slides[current].section];
+  document.querySelectorAll('.phase-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.phase === phase);
+  });
+}
+
+/* ---------- sidebar ---------- */
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  let html = '', lastSection = null;
+  slides.forEach((s, i) => {
+    if(s.section !== lastSection){
+      html += '<div class="sec-title">' + s.section + '</div>';
+      lastSection = s.section;
+    }
+    html += '<button class="side-item" data-i="' + i + '" onclick="goToSlide(' + i + ')">' + s.label + '</button>';
+  });
+  sb.innerHTML = html;
+}
+function updateSidebar(){
+  document.querySelectorAll('.side-item').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.i) === current);
+  });
+}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-collapsed');
+}
+function setHeaderHeight(){
+  const h = document.querySelector('header').offsetHeight +
+            document.getElementById('phaseNav').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+}
+
+/* ---------- helpers ---------- */
+function fmt(n){
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ---------- card 1: the six problems ---------- */
+const probIds = ['pt-air','pt-water','pt-food','pt-exercise','pt-sleep','pt-temp'];
+function flipProblem(id){
+  const el = document.getElementById(id);
+  if(el.classList.contains('flipped')) return;
+  el.classList.add('flipped');
+  updateProbProgress();
+}
+function updateProbProgress(){
+  const done = probIds.filter(id => document.getElementById(id).classList.contains('flipped')).length;
+  document.getElementById('probProg').textContent = done + ' of 6 questions opened';
+  document.getElementById('probClose').classList.toggle('open', done === 6);
+}
+function resetProblems(){
+  probIds.forEach(id => document.getElementById(id).classList.remove('flipped'));
+  updateProbProgress();
+}
+
+/* ---------- card 2: distance estimate ---------- */
+const farState = {locked:false, revealed:false};
+function paintFar(){
+  const v = Number(document.getElementById('farSlider').value);
+  document.getElementById('farReadout').textContent = 'Our estimate: ' + fmt(v) + ' km';
+}
+function lockFar(){
+  if(farState.locked) return;
+  farState.locked = true;
+  document.getElementById('farSlider').disabled = true;
+  const b = document.getElementById('farLock');
+  b.disabled = true; b.textContent = 'Estimate locked';
+  document.getElementById('farMsg').textContent = 'Locked in. Now find out how close you were.';
+  document.getElementById('farMsg').classList.add('good');
+}
+function revealFar(){
+  if(!farState.locked){
+    document.getElementById('farMsg').classList.remove('good');
+    document.getElementById('farMsg').textContent = 'Lock in a class estimate first. A reveal needs something at stake.';
+    return;
+  }
+  if(farState.revealed) return;
+  farState.revealed = true;
+  document.getElementById('farOut').classList.add('open');
+  document.getElementById('farReveal').disabled = true;
+  const v = Number(document.getElementById('farSlider').value);
+  const msgEl = document.getElementById('farMsg');
+  msgEl.classList.add('good');
+  if(v < 380000){
+    msgEl.textContent = 'You estimated ' + fmt(v) + ' km, short of the real figure. Almost every class does: we picture the Moon as the edge, and the crew went past it.';
+  } else if(v > 440000){
+    msgEl.textContent = 'You estimated ' + fmt(v) + ' km, further than the crew actually flew. A bold guess, and closer than most classes get.';
+  } else {
+    msgEl.textContent = 'You estimated ' + fmt(v) + ' km. That is remarkably close to the real figure. Something in the room already knew this.';
+  }
+}
+function resetFar(){
+  farState.locked = false; farState.revealed = false;
+  const s = document.getElementById('farSlider');
+  s.disabled = false; s.value = 300000;
+  paintFar();
+  const b = document.getElementById('farLock');
+  b.disabled = false; b.textContent = 'Lock our estimate';
+  document.getElementById('farReveal').disabled = false;
+  document.getElementById('farOut').classList.remove('open');
+  const m = document.getElementById('farMsg');
+  m.textContent = ''; m.classList.remove('good');
+}
+
+/* ---------- card 3: silly or serious ---------- */
+let sillyVotes = [0,0];
+let sillyLocked = false, sillyRevealed = false;
+function paintVote(){
+  const max = Math.max(1, sillyVotes[0], sillyVotes[1]);
+  document.getElementById('voteFillA').style.width = (100 * sillyVotes[0] / max) + '%';
+  document.getElementById('voteFillB').style.width = (100 * sillyVotes[1] / max) + '%';
+  document.getElementById('voteCountA').textContent = sillyVotes[0];
+  document.getElementById('voteCountB').textContent = sillyVotes[1];
+}
+function castVote(i){
+  if(sillyLocked){ document.getElementById('voteMsg').textContent = 'The vote is locked.'; return; }
+  sillyVotes[i] += 1;
+  paintVote();
+  document.getElementById('voteMsg').textContent = '';
+}
+function lockVote(){
+  if(sillyLocked) return;
+  if(sillyVotes[0] + sillyVotes[1] === 0){
+    document.getElementById('voteMsg').classList.remove('good');
+    document.getElementById('voteMsg').textContent = 'Count the hands first, then lock it in.';
+    return;
+  }
+  sillyLocked = true;
+  document.getElementById('voteA').disabled = true;
+  document.getElementById('voteB').disabled = true;
+  const b = document.getElementById('voteLockBtn');
+  b.disabled = true; b.textContent = 'Vote locked';
+  const m = document.getElementById('voteMsg');
+  m.classList.add('good');
+  m.textContent = 'Locked in. Watch it, then we find out.';
+}
+function revealVote(){
+  const m = document.getElementById('voteMsg');
+  if(!sillyLocked){
+    m.classList.remove('good');
+    m.textContent = 'Lock in a class vote first. A reveal needs something at stake.';
+    return;
+  }
+  if(sillyRevealed) return;
+  sillyRevealed = true;
+  document.getElementById('voteOut').classList.add('open');
+  document.getElementById('voteRevealBtn').disabled = true;
+  m.classList.add('good');
+  m.textContent = sillyVotes[0] > sillyVotes[1]
+    ? 'Most of you said silly. Hold on to that, and see whether it survives the next thirty cards.'
+    : 'Most of you said serious. Good instinct, and it is about to be tested.';
+}
+function resetVote(){
+  sillyVotes = [0,0]; sillyLocked = false; sillyRevealed = false;
+  paintVote();
+  document.getElementById('voteA').disabled = false;
+  document.getElementById('voteB').disabled = false;
+  const b = document.getElementById('voteLockBtn');
+  b.disabled = false; b.textContent = 'Lock the vote';
+  document.getElementById('voteRevealBtn').disabled = false;
+  document.getElementById('voteOut').classList.remove('open');
+  const m = document.getElementById('voteMsg');
+  m.textContent = ''; m.classList.remove('good');
+}
+
+/* ---------- card 5: vocabulary ---------- */
+const vocab = {
+  life: {
+    tile:'vc-life',
+    options:[
+      {text:'The machines and systems that keep a crew alive.', right:true,
+       say:'Yes. It is not one machine, it is a whole set of them working together.'},
+      {text:'The team on the ground who talk to the crew by radio.', right:false,
+       say:'That team matters, but they are mission control. Life support is the hardware keeping people breathing.'}
+    ]
+  },
+  loop: {
+    tile:'vc-loop',
+    options:[
+      {text:'Something you use once and then throw away.', right:false,
+       say:'That is the opposite. Throwing things away is exactly what a spacecraft cannot afford to do.'},
+      {text:'A system where what you use is cleaned and used again.', right:true,
+       say:'Yes. Round and round, which is why it is called a loop.'}
+    ]
+  },
+  micro: {
+    tile:'vc-micro',
+    options:[
+      {text:'There is no gravity at all once you reach space.', right:false,
+       say:'A very common idea, and it is wrong. Gravity is still pulling. Watch what the next answer says instead.'},
+      {text:'Gravity is still there, but everything is falling together, so things float.', right:true,
+       say:'Yes. Falling together is the phrase to remember.'}
+    ]
+  }
+};
+function buildVocab(){
+  Object.keys(vocab).forEach(key => {
+    const wrap = document.getElementById('vcopts-' + key);
+    const order = shuffle(vocab[key].options.map((o, i) => i));
+    wrap.innerHTML = order.map(i =>
+      '<button class="vc-opt" data-key="' + key + '" data-i="' + i + '" onclick="chooseVocab(\'' + key + '\',' + i + ')">' +
+      vocab[key].options[i].text + '</button>'
+    ).join('');
+  });
+}
+function chooseVocab(key, i){
+  const tile = document.getElementById(vocab[key].tile);
+  if(tile.classList.contains('open')) return;
+  const opt = vocab[key].options[i];
+  tile.querySelectorAll('.vc-opt').forEach(b => {
+    b.disabled = true;
+    if(Number(b.dataset.i) === i) b.classList.add('chosen');
+  });
+  document.getElementById('vcmsg-' + key).textContent = opt.say;
+  tile.classList.add('open');
+}
+function resetVocab(){
+  Object.keys(vocab).forEach(key => {
+    const tile = document.getElementById(vocab[key].tile);
+    tile.classList.remove('open');
+    document.getElementById('vcmsg-' + key).textContent = '';
+  });
+  buildVocab();
+}
+
+/* ---------- card 6: the water question ---------- */
+const wState = {locked:false, revealed:false};
+function paintWater(){
+  const v = Number(document.getElementById('wSlider').value);
+  document.getElementById('wReadout').textContent = 'Our estimate: ' + v + ' per cent';
+}
+function lockWater(){
+  if(wState.locked) return;
+  wState.locked = true;
+  document.getElementById('wSlider').disabled = true;
+  const b = document.getElementById('wLock');
+  b.disabled = true; b.textContent = 'Estimate locked';
+  const m = document.getElementById('wMsg');
+  m.classList.add('good');
+  m.textContent = 'Locked in. Now the answer.';
+}
+function revealWater(){
+  const m = document.getElementById('wMsg');
+  if(!wState.locked){
+    m.classList.remove('good');
+    m.textContent = 'Lock in a class estimate first. A reveal needs something at stake.';
+    return;
+  }
+  if(wState.revealed) return;
+  wState.revealed = true;
+  document.getElementById('wOut').classList.add('open');
+  document.getElementById('wReveal').disabled = true;
+  const v = Number(document.getElementById('wSlider').value);
+  m.classList.add('good');
+  if(v < 70){
+    m.textContent = 'You said ' + v + ' per cent. The real figure is far higher than almost anyone guesses, and that gap is the whole point.';
+  } else if(v > 98){
+    m.textContent = 'You said ' + v + ' per cent, slightly above the real figure. Nothing is perfect: a little is always lost.';
+  } else {
+    m.textContent = 'You said ' + v + ' per cent. Close. Now look at what is in that water.';
+  }
+}
+function resetWater(){
+  wState.locked = false; wState.revealed = false;
+  const s = document.getElementById('wSlider');
+  s.disabled = false; s.value = 50;
+  paintWater();
+  const b = document.getElementById('wLock');
+  b.disabled = false; b.textContent = 'Lock our estimate';
+  document.getElementById('wReveal').disabled = false;
+  document.getElementById('wOut').classList.remove('open');
+  const m = document.getElementById('wMsg');
+  m.textContent = ''; m.classList.remove('good');
+}
+
+/* ---------- card 7: the supply calculator ---------- */
+const LITRES_PER_DAY = 4;
+const ALLOWANCE_T = 10;
+const SCALE_T = 30;
+let marsTried = false;
+let calcConcluded = false;
+
+function calcUpdate(){
+  const crew = Number(document.getElementById('crewSlider').value);
+  const days = Number(document.getElementById('daysSlider').value);
+  document.getElementById('crewVal').textContent = crew;
+  document.getElementById('daysVal').textContent = fmt(days) + (days === 1 ? ' day' : ' days');
+
+  const litres = crew * days * LITRES_PER_DAY;
+  const tonnes = litres / 1000;
+  const tStr = tonnes < 1 ? tonnes.toFixed(2) : tonnes.toFixed(1);
+
+  document.getElementById('calcSum').innerHTML =
+    '<strong>' + crew + ' crew</strong> &times; <strong>' + fmt(days) + ' days</strong> &times; <strong>4 litres a day</strong> = ' +
+    '<strong>' + fmt(litres) + ' litres</strong> of water, and one litre of water weighs one kilogram, so that is <strong>' +
+    tStr + ' tonnes</strong> to lift.';
+
+  const fill = document.getElementById('calcFill');
+  fill.style.width = Math.min(100, (tonnes / SCALE_T) * 100) + '%';
+  fill.classList.remove('over','far');
+
+  const ratio = tonnes / ALLOWANCE_T;
+  const vd = document.getElementById('calcVerdict');
+  vd.classList.remove('over','far');
+  const title = document.getElementById('vdTitle');
+  const body = document.getElementById('vdBody');
+
+  if(ratio <= 1){
+    title.textContent = 'You could pack this. Heavy, but possible.';
+    body.textContent = tStr + ' tonnes of water sits under the 10 tonne line. Watch how fast it climbs when you push the journey out.';
+  } else if(ratio <= 1.5){
+    fill.classList.add('over');
+    vd.classList.add('over');
+    title.textContent = 'Too heavy to launch. You would need to recycle.';
+    body.textContent = tStr + ' tonnes is over the 10 tonne line. Water alone would swallow the whole load, leaving no room for food, air, equipment or the crew.';
+  } else {
+    fill.classList.add('far');
+    vd.classList.add('far');
+    title.textContent = 'Nowhere near. Without recycling this crew never leaves the ground.';
+    body.textContent = tStr + ' tonnes is more than one and a half times the entire allowance, and that is water only. Nothing else has been packed yet.';
+  }
+}
+function applyPreset(which){
+  const c = document.getElementById('crewSlider');
+  const d = document.getElementById('daysSlider');
+  if(which === 'artemis'){ c.value = 4; d.value = 9; document.getElementById('presetArtemis').classList.add('used'); }
+  if(which === 'iss'){ c.value = 4; d.value = 180; document.getElementById('presetIss').classList.add('used'); }
+  if(which === 'mars'){
+    c.value = 4; d.value = 1000;
+    document.getElementById('presetMars').classList.add('used');
+    marsTried = true;
+    const m = document.getElementById('calcMsg');
+    if(!calcConcluded){
+      m.classList.add('good');
+      m.textContent = 'There is your evidence. Now ask why they cannot just pack enough.';
+    }
+  }
+  calcUpdate();
+}
+function revealConclusion(){
+  const m = document.getElementById('calcMsg');
+  if(!marsTried){
+    m.classList.remove('good');
+    m.textContent = 'Try the Mars trip first. A conclusion needs evidence.';
+    return;
+  }
+  if(calcConcluded) return;
+  calcConcluded = true;
+  document.getElementById('calcOut').classList.add('open');
+  document.getElementById('calcConcludeBtn').disabled = true;
+  m.textContent = '';
+  m.classList.remove('good');
+}
+function resetCalc(){
+  document.getElementById('crewSlider').value = 4;
+  document.getElementById('daysSlider').value = 9;
+  marsTried = false;
+  calcConcluded = false;
+  document.getElementById('calcOut').classList.remove('open');
+  document.getElementById('calcConcludeBtn').disabled = false;
+  ['presetArtemis','presetIss','presetMars'].forEach(id => document.getElementById(id).classList.remove('used'));
+  const m = document.getElementById('calcMsg');
+  m.textContent = ''; m.classList.remove('good');
+  calcUpdate();
+}
+
+/* ---------- card 9: the station board ---------- */
+const stations = [
+  {
+    key:'air', no:'Station 1', name:'Air',
+    heading:'Station 1 &middot; Air to breathe',
+    problem:'On Earth, air is all around us and about a fifth of it is oxygen. Inside a sealed spacecraft no fresh air comes in, and the carbon dioxide the crew breathe out would slowly poison them if it built up. You cannot open a window in space.',
+    find:['Where does the oxygen on the station come from?',
+          'Why is carbon dioxide a problem in a sealed spacecraft?',
+          'What does the spacesuit backpack do?'],
+    further:'The oxygen machine splits water to make air. What else is that same water needed for on a long trip, and why could sharing it be a problem?',
+    teach:'In sixty seconds, explain how the crew keep breathing when no fresh air can get in.',
+    media:{type:'none', note:'No link needed. Everything you need is on your card.'}
+  },
+  {
+    key:'water', no:'Station 2', name:'Water',
+    heading:'Station 2 &middot; Water to drink',
+    problem:'Water is heavy, so a spacecraft cannot carry enough for a long journey. There are no deliveries once you leave, and no rivers or taps in space.',
+    find:['About how much of the station’s water is recycled?',
+          'Name two things the water is collected from.',
+          'Why can a spacecraft not simply carry all the water it needs?'],
+    further:'A crew of four each need about four litres of water a day. Work out how much that is for one week. Then explain why recycling matters even more on a three year trip to Mars.',
+    teach:'In sixty seconds, amaze the class with where their drinking water really comes from.',
+    media:{type:'link', title:'Read this', links:[
+      {label:'NASA: water recovery milestone on the Space Station', url:'https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/'}
+    ]}
+  },
+  {
+    key:'food', no:'Station 3', name:'Food',
+    heading:'Station 3 &middot; Food to eat',
+    problem:'There is no fridge to restock and no fresh food once you pass the Moon. Food must be light, last a long time, and make no crumbs, because crumbs float and can clog machines. Taste also fades in space.',
+    find:['Why must space food make no crumbs?',
+          'How is dried food made ready to eat?',
+          'What do crews grow fresh in space, and why does it help?'],
+    further:'Growing food takes up space, power and a crew member’s time. Explain why NASA still thinks it is worth doing on a long mission.',
+    teach:'In sixty seconds, tell the class how a crew eats well when the nearest shop is a planet away.',
+    media:{type:'link', title:'Read these', links:[
+      {label:'NASA: space food systems', url:'https://www.nasa.gov/directorates/esdmd/hhp/space-food-systems/'},
+      {label:'NASA: growing plants in space', url:'https://www.nasa.gov/missions/station/ways-the-international-space-station-helps-us-study-plant-growth-in-space/'}
+    ]}
+  },
+  {
+    key:'exercise', no:'Station 4', name:'Exercise',
+    heading:'Station 4 &middot; Exercise',
+    problem:'In microgravity, muscles and bones barely have to work. They quickly grow weaker and thinner, and astronauts can lose bone every month they are up there.',
+    find:['Why do muscles and bones grow weaker in space?',
+          'About how long do astronauts exercise each day?',
+          'Why will ordinary weights not work in space?'],
+    further:'Design a rule that would make sure nobody on a Mars crew ever skips their exercise, even when they are tired or busy.',
+    teach:'In sixty seconds, show the class how astronauts stop their bodies wasting away.',
+    media:{type:'link', title:'Read this', links:[
+      {label:'NASA: astronaut exercise', url:'https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/'}
+    ]}
+  },
+  {
+    key:'sleep', no:'Station 5', name:'Sleep',
+    heading:'Station 5 &middot; Sleep',
+    problem:'In space there is no up or down and nothing to lie on, so a sleeping astronaut would drift about and bump into things. The station is noisy, and the crew see sixteen sunrises a day, which confuses the body’s clock.',
+    find:['Why do astronauts strap themselves down to sleep?',
+          'How many sunrises do they see in one day?',
+          'Name two things that make sleeping in space hard.'],
+    further:'With sixteen sunrises a day and no real night, how could a crew trick their bodies into knowing when it is time to sleep?',
+    teach:'In sixty seconds, describe the strangest bedtime in the universe.',
+    media:{type:'video', title:'Station tour: inside the crew quarters', id:'tBVUTFPate0',
+           cap:'NASA Johnson, Station Tour: Harmony, Tranquility, Unity.'}
+  },
+  {
+    key:'temp', no:'Station 6', name:'Temperature',
+    heading:'Station 6 &middot; Right temperature and protection',
+    problem:'Space is a place of extremes. In sunlight a spacewalking astronaut can face about 120 degrees Celsius, and in shadow about minus 150. There is also radiation, and dust that moves faster than a bullet.',
+    find:['How hot and how cold can it get on a spacewalk?',
+          'How does the suit stop the astronaut overheating?',
+          'Name two dangers the spacesuit protects against.'],
+    further:'One suit has to keep an astronaut cool in blazing sun and warm in freezing shadow. Explain how it can do both opposite jobs at once.',
+    teach:'In sixty seconds, explain why a spacesuit is really a tiny spaceship.',
+    media:{type:'link', title:'Read this', links:[
+      {label:'NASA: what is a spacesuit', url:'https://www.nasa.gov/humans-in-space/what-is-a-spacesuit/'}
+    ]}
+  }
+];
+function buildStationTabs(){
+  document.getElementById('stTabs').innerHTML = stations.map(s =>
+    '<button class="st-tab" id="sttab-' + s.key + '" onclick="openStation(\'' + s.key + '\')">' +
+    '<span class="st-no">' + s.no.toUpperCase() + '</span><br><span class="st-nm">' + s.name + '</span></button>'
+  ).join('');
+}
+function stationMediaHtml(s){
+  if(s.media.type === 'none'){
+    return '<div class="st-media"><div class="st-mtitle">Watch or read</div>' +
+           '<div class="st-nolink">' + s.media.note + '</div></div>';
+  }
+  if(s.media.type === 'video'){
+    return '<div class="st-media"><div class="st-mtitle">' + s.media.title + '</div>' +
+           '<div class="vid-box"><iframe src="https://www.youtube-nocookie.com/embed/' + s.media.id +
+           '" title="' + s.media.title + '" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' +
+           '<p class="photo-cap" style="margin-top:6px;">' + s.media.cap + '</p></div>';
+  }
+  return '<div class="st-media"><div class="st-mtitle">' + s.media.title + '</div>' +
+         s.media.links.map(l => '<a class="link-btn teal" href="' + l.url + '" target="_blank" rel="noopener"><span class="lb-ic">&#8599;</span> ' + l.label + '</a>').join('') +
+         '</div>';
+}
+function openStation(key){
+  const s = stations.find(x => x.key === key);
+  document.querySelectorAll('.st-tab').forEach(t => t.classList.remove('sel'));
+  document.getElementById('sttab-' + key).classList.add('sel');
+  document.getElementById('stPanel').innerHTML =
+    '<div class="split">' +
+      '<div class="col-a">' +
+        '<h3>' + s.heading + '</h3>' +
+        '<p class="st-prob">' + s.problem + '</p>' +
+        '<strong style="font-size:1.1rem;">Find out</strong>' +
+        '<ol>' + s.find.map(q => '<li>' + q + '</li>').join('') + '</ol>' +
+        '<div class="st-further"><strong>Going further.</strong> ' + s.further + '</div>' +
+        '<div class="st-teach">Teach it. ' + s.teach + '</div>' +
+      '</div>' +
+      '<div class="col-b">' + stationMediaHtml(s) + '</div>' +
+    '</div>';
+}
+
+/* ---------- card 10: the class survival guide wall ---------- */
+const wallRows = [
+  {key:'air', prob:'Air to breathe',
+   sol:'Oxygen is made by splitting water with electricity. Other machines scrub the carbon dioxide back out of the cabin air, and the spacesuit backpack does the same job for one person outside.',
+   wow:'The air they breathe is made from water.'},
+  {key:'water', prob:'Water to drink',
+   sol:'About 98 per cent of all water is recycled: sweat, the moisture in their breath and their urine, cleaned back into safe drinking water.',
+   wow:'Yesterday’s coffee is today’s coffee.'},
+  {key:'food', prob:'Food to eat',
+   sol:'Meals are dried or sealed to last months, then rehydrated or warmed. Crews also grow fresh crops in the Veggie garden under red and blue light, which is why it glows pink.',
+   wow:'Astronauts have grown and eaten lettuce and mustard greens in orbit.'},
+  {key:'exercise', prob:'Exercise',
+   sol:'About two hours every day: a treadmill with a harness and bungees holding them down, a cycle machine with no seat, and a resistance machine that pulls against suction instead of weights.',
+   wow:'Weights are useless with no gravity, so they pull against suction instead.'},
+  {key:'sleep', prob:'Sleep',
+   sol:'A padded sleep pod about the size of a phone booth, a sleeping bag strapped to the wall, earplugs and an eye mask, and one shared clock for the whole crew.',
+   wow:'There is no up or down, so any sleeping position works.'},
+  {key:'temp', prob:'Temperature and protection',
+   sol:'The spacecraft controls its own inside temperature. Outside, the suit adds thick insulation, an undersuit threaded with water tubes, an oxygen backpack and a gold tinted visor.',
+   wow:'About 90 metres of water tubing, longer than a football pitch, sewn into a set of long johns.'}
+];
+function buildWall(){
+  document.getElementById('wall').innerHTML = wallRows.map(r =>
+    '<div class="wall-row" id="wr-' + r.key + '">' +
+      '<div class="w-prob">' + r.prob + '</div>' +
+      '<div class="w-sol" id="ws-' + r.key + '">Not taught yet</div>' +
+      '<div class="w-wow" id="ww-' + r.key + '">Wow fact to come</div>' +
+      '<div class="w-act">' +
+        '<span class="w-tick">Taught and recorded</span>' +
+        '<button class="reveal-btn green" id="wb-' + r.key + '" onclick="teachRow(\'' + r.key + '\')">This group has taught it</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+  paintWall();
+}
+function teachRow(key){
+  const row = document.getElementById('wr-' + key);
+  if(row.classList.contains('done')) return;
+  const r = wallRows.find(x => x.key === key);
+  document.getElementById('ws-' + key).textContent = r.sol;
+  document.getElementById('ww-' + key).textContent = 'Wow: ' + r.wow;
+  row.classList.add('done');
+  document.getElementById('wb-' + key).style.display = 'none';
+  paintWall();
+}
+function paintWall(){
+  const done = wallRows.filter(r => document.getElementById('wr-' + r.key).classList.contains('done')).length;
+  document.getElementById('wallProg').textContent = done + ' of 6 problems solved';
+  document.getElementById('wallDone').classList.toggle('open', done === 6);
+}
+function resetWall(){
+  wallRows.forEach(r => {
+    const row = document.getElementById('wr-' + r.key);
+    row.classList.remove('done');
+    document.getElementById('ws-' + r.key).textContent = 'Not taught yet';
+    document.getElementById('ww-' + r.key).textContent = 'Wow fact to come';
+    document.getElementById('wb-' + r.key).style.display = '';
+  });
+  paintWall();
+}
+
+/* ---------- card 12: hidden hazards ---------- */
+const hazards = [
+  {name:'Space Radiation', note:'Particles that pass straight through a spacecraft, and through people.', hidden:true},
+  {name:'Isolation and Confinement', note:'A tiny crew, the same faces, nowhere to walk away to.', hidden:true},
+  {name:'Distance From Earth', note:'No rescue, no delivery, and a delay on every message home.', hidden:true},
+  {name:'Gravity Fields', note:'Bodies built for Earth, in a place with nothing to push against.', hidden:false},
+  {name:'Hostile Closed Environments', note:'Air, water, temperature and waste, all inside one sealed box.', hidden:false}
+];
+let hzGuess = null, hzLocked = false, hzShown = false;
+function buildHazards(){
+  document.getElementById('numRow').innerHTML = [0,1,2,3,4,5].map(n =>
+    '<button class="num-btn" id="nb-' + n + '" onclick="pickHazardGuess(' + n + ')">' + n + '</button>'
+  ).join('');
+  document.getElementById('hzGrid').innerHTML = hazards.map((h, i) =>
+    '<div class="hz-tile" id="hz-' + i + '">' +
+      '<div class="hz-name">' + h.name + '</div>' +
+      '<div class="hz-note">' + h.note + '</div>' +
+      '<div class="hz-flag">Never made our list</div>' +
+    '</div>'
+  ).join('');
+}
+function pickHazardGuess(n){
+  if(hzLocked) return;
+  hzGuess = n;
+  document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('chosen'));
+  document.getElementById('nb-' + n).classList.add('chosen');
+  document.getElementById('hzMsg').textContent = '';
+}
+function lockHazardGuess(){
+  const m = document.getElementById('hzMsg');
+  if(hzLocked) return;
+  if(hzGuess === null){
+    m.classList.remove('good');
+    m.textContent = 'Choose a number first. A reveal needs something at stake.';
+    return;
+  }
+  hzLocked = true;
+  document.querySelectorAll('.num-btn').forEach(b => b.disabled = true);
+  const b = document.getElementById('hzLockBtn');
+  b.disabled = true; b.textContent = 'Answer locked';
+  m.classList.add('good');
+  m.textContent = 'You said ' + hzGuess + '. Locked in.';
+}
+function showHazards(){
+  const m = document.getElementById('hzMsg');
+  if(!hzLocked){
+    m.classList.remove('good');
+    m.textContent = 'Lock in a class answer first. A reveal needs something at stake.';
+    return;
+  }
+  if(hzShown) return;
+  hzShown = true;
+  document.getElementById('hzList').classList.add('open');
+  document.getElementById('hzShowBtn').disabled = true;
+  m.classList.add('good');
+  m.textContent = 'You said ' + hzGuess + '. The honest answer is two: everything on our wall sits inside Hostile Closed Environments, except exercise, which sits inside Gravity Fields. Our whole wall fits inside two of these five.';
+}
+function showWhy(){
+  const m = document.getElementById('hzMsg');
+  if(!hzShown){
+    m.classList.remove('good');
+    m.textContent = 'Show NASA’s five first. You cannot spot what is missing from a list you have not read.';
+    return;
+  }
+  hazards.forEach((h, i) => {
+    if(h.hidden) document.getElementById('hz-' + i).classList.add('invisible-one');
+  });
+  document.getElementById('hzWhy').classList.add('open');
+  document.getElementById('hzWhyBtn').disabled = true;
+}
+function resetHazards(){
+  hzGuess = null; hzLocked = false; hzShown = false;
+  document.querySelectorAll('.num-btn').forEach(b => { b.disabled = false; b.classList.remove('chosen'); });
+  const b = document.getElementById('hzLockBtn');
+  b.disabled = false; b.textContent = 'Lock our answer';
+  document.getElementById('hzShowBtn').disabled = false;
+  document.getElementById('hzWhyBtn').disabled = false;
+  document.getElementById('hzList').classList.remove('open');
+  document.getElementById('hzWhy').classList.remove('open');
+  document.querySelectorAll('.hz-tile').forEach(t => t.classList.remove('invisible-one'));
+  const m = document.getElementById('hzMsg');
+  m.textContent = ''; m.classList.remove('good');
+}
+
+/* ---------- card 14: write then compare ---------- */
+let wcLocked = false, wcRevealed = false;
+function lockWrite(){
+  const m = document.getElementById('wcMsg');
+  const t = document.getElementById('wcText');
+  if(wcLocked) return;
+  if(t.value.trim().length < 15){
+    m.classList.remove('good');
+    m.textContent = 'Write your reasoning first, at least a sentence. A comparison needs something to compare with.';
+    return;
+  }
+  wcLocked = true;
+  t.disabled = true;
+  const b = document.getElementById('wcLock');
+  b.disabled = true; b.textContent = 'Answer locked';
+  m.classList.add('good');
+  m.textContent = 'Locked in. Read a few aloud before you open the model.';
+}
+function revealWrite(){
+  const m = document.getElementById('wcMsg');
+  if(!wcLocked){
+    m.classList.remove('good');
+    m.textContent = 'Lock your own answer first. A reveal needs something at stake.';
+    return;
+  }
+  if(wcRevealed) return;
+  wcRevealed = true;
+  document.getElementById('wcOut').classList.add('open');
+  document.getElementById('wcReveal').disabled = true;
+  m.classList.add('good');
+  m.textContent = 'Now check your own reasoning against this. Which of the three did you already have?';
+}
+function resetWrite(){
+  wcLocked = false; wcRevealed = false;
+  const t = document.getElementById('wcText');
+  t.disabled = false; t.value = '';
+  const b = document.getElementById('wcLock');
+  b.disabled = false; b.textContent = 'Lock my answer';
+  document.getElementById('wcReveal').disabled = false;
+  document.getElementById('wcOut').classList.remove('open');
+  const m = document.getElementById('wcMsg');
+  m.textContent = ''; m.classList.remove('good');
+}
+
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  buildVocab();
+  buildStationTabs();
+  openStation('air');
+  buildWall();
+  buildHazards();
+  calcUpdate();
+  paintFar();
+  paintWater();
+  paintVote();
+  updateProbProgress();
+  setHeaderHeight();
+
+  document.getElementById('farSlider').addEventListener('input', paintFar);
+  document.getElementById('wSlider').addEventListener('input', paintWater);
+  document.getElementById('crewSlider').addEventListener('input', calcUpdate);
+  document.getElementById('daysSlider').addEventListener('input', calcUpdate);
+
+  document.getElementById('slide-0').classList.add('active');
+  updateSidebar();
+  updatePhaseNav();
+  updateNavButtons();
+
+  document.addEventListener('keydown', (e) => {
+    const t = e.target.tagName;
+    if(t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if(e.key === 'ArrowRight') nextSlide();
+    if(e.key === 'ArrowLeft') prevSlide();
+    if(e.key === 't' || e.key === 'T') document.body.classList.toggle('teacher');
+  });
+  document.body.dataset.phase = 'learning';
+  window.addEventListener('resize', setHeaderHeight);
+});
+</script>
+
+</body>
+</html>

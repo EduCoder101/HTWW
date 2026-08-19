@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Lesson 1-2 &middot; Capture sheet &middot; How to Stay Alive in Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2f38; --muted:#6b7280; --line:#c9c2b2; --rule:#8a8271; --faint:#d8d3c6;
+    --charcoal:#26272e;
+    --amber:#eda427; --amber-soft:#fdf3e0; --amber-ink:#a86a0c;
+    --blue:#4a7fd4;  --blue-soft:#e9f0fb;  --blue-ink:#2c5aa8;
+    --green:#4d9b48; --green-soft:#e9f4e8; --green-ink:#33702f;
+    --orange:#e2762d;--orange-soft:#fcefe3;--orange-ink:#a8500f;
+    --purple:#8455b8;--purple-soft:#f1eaf9;--purple-ink:#5f3690;
+    --teal:#199e8c;  --teal-soft:#e2f4f1;  --teal-ink:#0e6e61;
+    --red:#e05252;   --red-dark:#c0392b;   --red-soft:#fbe4e4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#fff;color:var(--ink);font-family:'Source Sans 3',Arial,sans-serif;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.25;}
+
+  @page{size:A4;margin:11mm 12mm;}
+  .page{
+    width:186mm;margin:0 auto;
+    display:flex;flex-direction:column;
+  }
+  .page-1{page-break-after:always;break-after:page;}
+  /* page 2 ends the student sheet; the teacher guide carries break-before:page */
+  .page-teacher{page-break-before:always;break-before:page;}
+  .page-teacher-a{page-break-after:always;break-after:page;}
+  @media screen{
+    body{background:#eceae4;padding:24px 0;}
+    .page{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,0.15);width:210mm;padding:11mm 12mm;margin-bottom:24px;min-height:297mm;}
+  }
+
+  /* ---------- shared head ---------- */
+  .sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8mm;
+    border-bottom:1.2mm solid var(--charcoal);padding-bottom:2.5mm;margin-bottom:4mm;}
+  .eyebrow{font-size:8.5pt;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-family:'Fredoka',sans-serif;}
+  h1{font-size:17pt;margin-top:1mm;}
+  h1 .sub{display:block;font-size:11.5pt;font-weight:500;color:var(--muted);margin-top:0.6mm;}
+  .name-line{font-size:10.5pt;white-space:nowrap;}
+  .name-line .rule{display:inline-block;width:52mm;border-bottom:0.4mm solid var(--ink);height:4mm;}
+
+  .intro{font-size:10.5pt;margin-bottom:3.5mm;}
+
+  /* ---------- word bank strip ---------- */
+  .wordbank{
+    border:0.5mm solid var(--charcoal);border-radius:3mm;overflow:hidden;margin-bottom:4mm;
+    break-inside:avoid;
+  }
+  .wordbank .wb-head{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:9.5pt;
+    letter-spacing:1.1px;text-transform:uppercase;
+    background:var(--amber-soft);color:var(--amber-ink);
+    padding:1.6mm 4mm;border-bottom:0.45mm solid var(--charcoal);
+  }
+  .wordbank .wb-body{padding:2.2mm 4mm 2.6mm;font-size:10pt;line-height:1.5;
+    display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.6mm;row-gap:0.6mm;}
+  .wordbank .wb-body span{white-space:nowrap;}
+  .wordbank .sep{color:var(--muted);}
+
+  /* ---------- the guide table ---------- */
+  table.guide{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.guide th, table.guide td{border:0.45mm solid var(--charcoal);padding:2.2mm 3mm;vertical-align:top;text-align:left;}
+  table.guide th{font-family:'Fredoka',sans-serif;font-weight:600;font-size:10.5pt;background:var(--green-soft);}
+  table.guide tr{break-inside:avoid;page-break-inside:avoid;}
+  th.prob-col{width:36mm;}
+  th.sol-col{width:80mm;}
+  td.prob{font-family:'Fredoka',sans-serif;font-weight:500;font-size:10.5pt;background:#f6f4ef;}
+  td.prob .stn{display:block;font-family:'Source Sans 3',sans-serif;font-weight:400;
+    font-size:8.5pt;color:var(--muted);letter-spacing:0.6px;text-transform:uppercase;margin-bottom:0.6mm;}
+  td.write{
+    height:30mm;
+    background-image:repeating-linear-gradient(to bottom,
+      transparent 0mm, transparent 7.6mm,
+      var(--faint) 7.6mm, var(--faint) 7.95mm);
+    background-position:0 2.2mm;
+  }
+
+  .footnote{margin-top:auto;padding-top:3mm;font-size:8.5pt;color:var(--muted);font-style:italic;
+    border-top:0.3mm solid var(--line);}
+
+  /* ---------- page 2 boxes ---------- */
+  .box{border:0.5mm solid var(--charcoal);border-radius:3mm;overflow:hidden;margin-bottom:5mm;break-inside:avoid;}
+  .box .b-head{font-family:'Fredoka',sans-serif;font-weight:600;font-size:12pt;
+    padding:2.5mm 4mm;border-bottom:0.45mm solid var(--charcoal);}
+  .box.haz .b-head{background:var(--orange-soft);color:var(--orange-ink);}
+  .box.mars .b-head{background:var(--purple-soft);color:var(--purple-ink);}
+  .box .b-body{padding:3mm 4mm 4mm;}
+  .b-instr{font-size:10.5pt;margin-bottom:3mm;}
+  .prompt{font-size:10.5pt;font-weight:600;margin-bottom:2mm;}
+
+  .blanks{display:flex;gap:5mm;margin-bottom:4.5mm;}
+  .blank{flex:1;}
+  .blank .bnum{font-family:'Fredoka',sans-serif;font-weight:600;font-size:10pt;color:var(--orange-ink);
+    display:block;margin-bottom:1mm;}
+  .blank .bline{border-bottom:0.45mm solid var(--rule);height:9mm;}
+
+  .lines .wl{border-bottom:0.35mm solid var(--rule);height:8.8mm;}
+
+  .stem{font-size:11.5pt;font-family:'Fredoka',sans-serif;font-weight:500;line-height:2.1;margin-bottom:2.5mm;}
+  .stem .gap{display:inline-block;border-bottom:0.45mm solid var(--rule);height:5mm;vertical-align:-1mm;}
+  .stem .gap.short{width:52mm;}
+  .stem .gap.long{width:74mm;}
+
+  /* ---------- teacher pages ---------- */
+  .teacher-warning{
+    background:var(--red-soft);border:0.7mm solid var(--red);border-radius:3mm;
+    padding:2.4mm 4mm;margin-bottom:4mm;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:11pt;color:var(--red-dark);
+    break-inside:avoid;
+  }
+  .t-sub{font-size:10pt;color:var(--muted);margin-bottom:4mm;}
+  .teacher-warning.slim{font-size:10pt;padding:1.8mm 4mm;margin-bottom:3.5mm;}
+  .answer{
+    border-radius:3mm;padding:2.6mm 4mm 3mm;margin-bottom:3mm;
+    background:#f6f4ef;border-left:1.6mm solid var(--line);
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .answer h3{font-size:11pt;margin-bottom:1.2mm;}
+  .answer p{font-size:9.6pt;line-height:1.45;margin-bottom:1mm;}
+  .answer p:last-child{margin-bottom:0;}
+  .answer p b{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .answer.a1{border-left-color:var(--amber);} .answer.a1 h3{color:var(--amber-ink);}
+  .answer.a2{border-left-color:var(--blue);}  .answer.a2 h3{color:var(--blue-ink);}
+  .answer.a3{border-left-color:var(--green);} .answer.a3 h3{color:var(--green-ink);}
+  .answer.a4{border-left-color:var(--orange);}.answer.a4 h3{color:var(--orange-ink);}
+  .answer.a5{border-left-color:var(--purple);}.answer.a5 h3{color:var(--purple-ink);}
+  .answer.a6{border-left-color:var(--teal);}  .answer.a6 h3{color:var(--teal-ink);}
+  .answer.hz{background:var(--orange-soft);border-left-color:var(--orange);} .answer.hz h3{color:var(--orange-ink);}
+  .answer.mr{background:var(--purple-soft);border-left-color:var(--purple);} .answer.mr h3{color:var(--purple-ink);}
+  .accuracy{
+    background:#faf3e0;border:0.35mm dashed #8a6a2f;border-radius:2mm;
+    color:#6b4f1d;font-size:9.2pt;padding:2.2mm 3.5mm;margin-bottom:3mm;break-inside:avoid;
+  }
+  .accuracy strong{font-family:'Fredoka',sans-serif;}
+  .run-note{
+    border-radius:3mm;padding:2.6mm 4mm 3mm;margin-bottom:3mm;
+    background:var(--teal-soft);border-left:1.6mm solid var(--teal);break-inside:avoid;
+  }
+  .run-note h3{font-size:11pt;color:var(--teal-ink);margin-bottom:1.2mm;}
+  .run-note p{font-size:9.6pt;line-height:1.45;}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: THE SURVIVAL GUIDE ================= -->
+<div class="page page-1">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</div>
+      <h1>How to Stay Alive in Space<span class="sub">Our class survival guide</span></h1>
+    </div>
+    <div class="name-line">Name <span class="rule"></span></div>
+  </div>
+
+  <p class="intro">You are the expert on one problem. Fill in your own row in detail first. Then, as each group teaches the class, fill in the other rows.</p>
+
+  <div class="wordbank">
+    <div class="wb-head">Word bank</div>
+    <div class="wb-body">
+      <span>recycle</span><span class="sep">&middot;</span><span>oxygen</span><span class="sep">&middot;</span><span>carbon dioxide</span><span class="sep">&middot;</span><span>sleeping pod</span><span class="sep">&middot;</span><span>strapped in</span><span class="sep">&middot;</span><span>spacesuit</span><span class="sep">&middot;</span><span>two hours a day</span><span class="sep">&middot;</span><span>garden</span><span class="sep">&middot;</span><span>dried food</span><span class="sep">&middot;</span><span>water tubes</span><span class="sep">&middot;</span><span>insulation</span>
+    </div>
+  </div>
+
+  <table class="guide">
+    <tr>
+      <th class="prob-col">Problem</th>
+      <th class="sol-col">How astronauts solve it</th>
+      <th>My wow fact</th>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 1</span>Air to breathe</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 2</span>Water to drink</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 3</span>Food to eat</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 4</span>Exercise</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 5</span>Sleep</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+    <tr>
+      <td class="prob"><span class="stn">Station 6</span>Temperature and protection</td>
+      <td class="write"></td>
+      <td class="write"></td>
+    </tr>
+  </table>
+
+  <p class="footnote">Keep this sheet. It becomes the class survival guide for our journey to Mars.</p>
+</div>
+
+<!-- ================= PAGE 2: HIDDEN HAZARDS AND THINK IT THROUGH ================= -->
+<div class="page page-2">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</div>
+      <h1>The hidden hazards<span class="sub">The dangers you cannot see</span></h1>
+    </div>
+    <div class="name-line">Name <span class="rule"></span></div>
+  </div>
+
+  <div class="box haz">
+    <div class="b-head">The hidden hazards</div>
+    <div class="b-body">
+      <p class="b-instr">Watch the Five Hazards playlist. Three dangers the crew never listed on our wall:</p>
+      <div class="blanks">
+        <div class="blank"><span class="bnum">1</span><div class="bline"></div></div>
+        <div class="blank"><span class="bnum">2</span><div class="bline"></div></div>
+        <div class="blank"><span class="bnum">3</span><div class="bline"></div></div>
+      </div>
+      <p class="prompt">Pick one and explain why it is so hard to solve.</p>
+      <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+    </div>
+  </div>
+
+  <div class="box mars">
+    <div class="b-head">Think it through</div>
+    <div class="b-body">
+      <p class="stem">The hardest problem to survive on a three-year trip to Mars is <span class="gap short"></span> because <span class="gap long"></span>.</p>
+      <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+    </div>
+  </div>
+
+  <p class="footnote">Every one of these was a problem somebody had to solve. Nothing up there is an accident.</p>
+</div>
+
+<!-- ================= TEACHER ANSWER GUIDE, PAGE 1 ================= -->
+<div class="page page-teacher page-teacher-a">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</div>
+      <h1>Teacher answer guide<span class="sub">Staying Alive station pack. Model answers and talking points.</span></h1>
+    </div>
+  </div>
+
+  <div class="teacher-warning">Teacher page. Do not print or hand this out for students.</div>
+
+  <div class="answer a1">
+    <h3>Station 1 &middot; Air to breathe</h3>
+    <p><b>Solution.</b> Oxygen is made by splitting water with electricity (electrolysis). Machines scrub carbon dioxide out of the cabin air. The spacesuit backpack makes oxygen and removes carbon dioxide for one person outside.</p>
+    <p><b>Going further.</b> Water is also drunk, used to grow food, and split for oxygen, so on a long trip the same limited supply is pulled in several directions. Good answers spot that everything depends on water.</p>
+    <p><b>Wow fact.</b> The air the crew breathe is made from water.</p>
+  </div>
+  <div class="answer a2">
+    <h3>Station 2 &middot; Water to drink</h3>
+    <p><b>Solution.</b> About 98 per cent of all water is recycled, including sweat, breath moisture and urine, cleaned back into safe drinking water.</p>
+    <p><b>Going further.</b> 16 litres a day for the crew, so 112 litres a week. Packing three years of water would be far too heavy, and there are no deliveries, so recycling is essential.</p>
+    <p><b>Wow fact.</b> Roughly 98 per cent is recycled, urine included.</p>
+  </div>
+  <div class="answer a3">
+    <h3>Station 3 &middot; Food to eat</h3>
+    <p><b>Solution.</b> Food is dried or sealed to last, then rehydrated or heated. Crews also grow fresh crops (lettuce and mustard greens, and also kale, tomatoes and chilli peppers) in the Veggie garden under red and blue light.</p>
+    <p><b>Going further.</b> Fresh food adds nutrients and, just as importantly, lifts mood and morale on long, isolating missions, and reduces reliance on resupply.</p>
+    <p><b>Wow fact.</b> Astronauts have grown and eaten lettuce and mustard greens in orbit.</p>
+  </div>
+  <div class="answer a4">
+    <h3>Station 4 &middot; Exercise</h3>
+    <p><b>Solution.</b> About two hours a day on a strapped-down treadmill, a seatless bike, and a resistance machine that uses suction rather than weights.</p>
+    <p><b>Going further.</b> Accept any workable rule: a fixed timetable, a buddy system, tracking, or making it fun (for example, virtual-reality cycling). Reasoning matters more than the idea.</p>
+    <p><b>Wow fact.</b> Weights are useless with no gravity, so they pull against suction instead.</p>
+  </div>
+  <div class="accuracy"><strong>Accuracy note.</strong> Radishes are often named as a Veggie crop, but they were grown in a different chamber, the Advanced Plant Habitat, in 2020, and were frozen and flown home for scientists rather than eaten. The crops crews have grown and eaten in Veggie include lettuce and mustard greens, with kale, tomatoes and chilli peppers also grown aboard. Correct this gently if a group reads it out.</div>
+</div>
+
+<!-- ================= TEACHER ANSWER GUIDE, PAGE 2 ================= -->
+<div class="page page-teacher-b">
+  <div class="sheet-head">
+    <div>
+      <div class="eyebrow">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</div>
+      <h1>Teacher answer guide, continued<span class="sub">Stations 5 and 6, the hidden hazards, and running the stations.</span></h1>
+    </div>
+  </div>
+
+  <div class="teacher-warning slim">Teacher page. Do not print or hand this out for students.</div>
+
+  <div class="answer a5">
+    <h3>Station 5 &middot; Sleep</h3>
+    <p><b>Solution.</b> A padded pod the size of a phone booth, a sleeping bag strapped to the wall, earplugs and an eye mask, and one shared clock for the whole crew.</p>
+    <p><b>Going further.</b> Use scheduled lights and a fixed timetable to mimic day and night, and block the real sunrises with an eye mask, so the body keeps one rhythm.</p>
+    <p><b>Wow fact.</b> There is no up or down, so any sleeping position works.</p>
+  </div>
+  <div class="answer a6">
+    <h3>Station 6 &middot; Right temperature and protection</h3>
+    <p><b>Solution.</b> The spacecraft controls its inside temperature. Outside, the spacesuit uses thick insulation, about 90 metres of water tubes to carry off body heat, an oxygen backpack, and a gold visor.</p>
+    <p><b>Going further.</b> Insulation holds a steady temperature against the extremes outside, while the water-cooled undersuit actively removes the heat the body itself makes, so the suit both holds warmth and sheds heat.</p>
+    <p><b>Wow fact.</b> About 90 metres of thin water tubes are woven through the cooling undersuit.</p>
+  </div>
+  <div class="answer hz">
+    <h3>The hidden hazards</h3>
+    <p>NASA names five hazards of human spaceflight: <b>Space Radiation</b>, <b>Isolation and Confinement</b>, <b>Distance From Earth</b>, <b>Gravity Fields</b>, <b>Hostile Closed Environments</b>.</p>
+    <p>The class wall will already carry gravity and the hostile closed environment, because those are the visible ones. The three invisible hazards, the ones nobody lists, are <b>radiation</b>, <b>isolation and confinement</b>, and <b>distance from Earth</b>. Accept any three of these.</p>
+    <p>For the "why is it hard to solve" answer: radiation cannot be seen or felt and shielding is heavy; isolation cannot be engineered away, only managed; distance means help and supplies are years away and even a radio message takes many minutes each way.</p>
+  </div>
+  <div class="answer mr">
+    <h3>Mars reasoning</h3>
+    <p>No single right answer. Strong responses note that food and water cannot be resupplied, radiation climbs far from Earth's protection, and no rescue is possible, so any one failure becomes far more serious than on the station.</p>
+    <p>Push for the <b>because</b>. A named problem with no reasoning is not yet a strong answer; a well-argued case for any of the six, or for an invisible hazard, is.</p>
+  </div>
+  <div class="run-note">
+    <h3>Running the stations</h3>
+    <p>Six groups, one printed station card each, about 15 minutes at the station: read the card, answer the three Find out questions, use the link, agree one wow fact, and rehearse the 60-second teach-back. Then each group teaches in turn while the rest of the class fills in that row of the survival guide, roughly 2 minutes per group including questions. Support groups may match solutions to problems rather than write from scratch; extension groups should attempt Going further in full sentences. Hold the hidden hazards page back until all six rows are filled, so the reveal that three hazards never made the wall still lands.</p>
+  </div>
+</div>
+
+</body>
+</html>

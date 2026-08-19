@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5, Lesson 1-2 &middot; Station Cards &middot; Staying Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --ink:#2b2f38;
+    --muted:#6b7280;
+    --charcoal:#26272e;
+    --line:#e5e0d6;
+    --rule:#8a8271;
+
+    --red:#e05252;      --red-dark:#c0392b;   --red-soft:#fbe4e4;
+    --amber:#eda427;    --amber-soft:#fdf3e0; --amber-ink:#a86a0c;
+    --blue:#4a7fd4;     --blue-soft:#e9f0fb;  --blue-ink:#2c5aa8;
+    --teal:#199e8c;     --teal-soft:#e2f4f1;  --teal-ink:#0e6e61;
+    --green:#4d9b48;    --green-soft:#e9f4e8; --green-ink:#33702f;
+    --orange:#e2762d;   --orange-soft:#fcefe3;--orange-ink:#a8500f;
+    --purple:#8455b8;   --purple-soft:#f1eaf9;--purple-ink:#5f3690;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3',Arial,sans-serif;
+    line-height:1.45;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.2;}
+
+  /* ---------- screen-only banner ---------- */
+  .no-print-banner{
+    max-width:820px;margin:22px auto 6px;
+    background:var(--charcoal);color:#fff;
+    border-radius:14px;padding:16px 24px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .no-print-banner .npb-tag{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.8rem;
+    letter-spacing:1.2px;text-transform:uppercase;
+    background:var(--teal);border-radius:999px;padding:4px 14px;white-space:nowrap;
+  }
+  .no-print-banner p{font-size:1rem;color:#e6e9f0;}
+
+  /* ---------- pages ---------- */
+  .page{
+    background:#fff;
+    max-width:820px;
+    margin:20px auto;
+    padding:28px 42px 24px;
+    border-radius:18px;
+    box-shadow:0 8px 28px rgba(43,47,56,0.10);
+    page-break-after:always;
+    break-after:page;
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .page:last-of-type{page-break-after:auto;break-after:auto;}
+
+  /* per-station accent, colour is never the only signal */
+  .page.st1{--ac:var(--amber); --ac-soft:var(--amber-soft); --ac-ink:var(--amber-ink);}
+  .page.st2{--ac:var(--blue);  --ac-soft:var(--blue-soft);  --ac-ink:var(--blue-ink);}
+  .page.st3{--ac:var(--green); --ac-soft:var(--green-soft); --ac-ink:var(--green-ink);}
+  .page.st4{--ac:var(--orange);--ac-soft:var(--orange-soft);--ac-ink:var(--orange-ink);}
+  .page.st5{--ac:var(--purple);--ac-soft:var(--purple-soft);--ac-ink:var(--purple-ink);}
+  .page.st6{--ac:var(--teal);  --ac-soft:var(--teal-soft);  --ac-ink:var(--teal-ink);}
+
+  /* ---------- top identity strip ---------- */
+  .brand-strip{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    border-bottom:2.5px solid var(--charcoal);
+    padding-bottom:4px;margin-bottom:10px;
+  }
+  .brand-strip .school{
+    font-family:'Fredoka',sans-serif;font-weight:500;font-size:0.78rem;
+    letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);
+  }
+  .brand-strip .pack{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.85rem;
+    color:var(--charcoal);
+  }
+
+  /* ---------- station head band ---------- */
+  .page-head{
+    display:flex;align-items:center;gap:18px;
+    border-radius:14px;padding:10px 22px;margin-bottom:12px;color:#fff;
+    background:var(--ac);
+  }
+  .st-num{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.85rem;
+    letter-spacing:1.5px;text-transform:uppercase;
+    background:rgba(255,255,255,0.24);border-radius:999px;padding:5px 16px;white-space:nowrap;
+  }
+  .page-head h1{font-size:1.75rem;font-weight:600;flex:1;}
+  .head-sub{font-size:0.8rem;color:rgba(255,255,255,0.9);text-align:right;line-height:1.3;}
+
+  /* ---------- the problem ---------- */
+  .puzzle{
+    position:relative;border-radius:16px;padding:10px 22px 10px;
+    margin:0 0 12px 0;background:var(--ac-soft);
+    break-inside:avoid;
+  }
+  .puzzle::after{
+    content:'';position:absolute;bottom:-13px;left:42px;width:0;height:0;
+    border:13px solid transparent;border-bottom:0;border-top-color:var(--ac-soft);
+  }
+  .block-label{
+    display:block;font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:0.76rem;letter-spacing:1.2px;text-transform:uppercase;
+    margin-bottom:3px;color:var(--ac-ink);
+  }
+  .puzzle p{font-size:0.99rem;line-height:1.37;}
+
+  /* ---------- how they solve it ---------- */
+  .solve{
+    border-left:6px solid var(--ac);background:#f8f6f1;
+    border-radius:0 12px 12px 0;padding:10px 20px;margin-bottom:12px;
+    break-inside:avoid;
+  }
+  .solve p{font-size:0.97rem;line-height:1.38;}
+
+  /* ---------- find out ---------- */
+  .find-out{margin-bottom:10px;}
+  .find-out > h2{
+    font-family:'Fredoka',sans-serif;font-size:1.05rem;color:var(--ac-ink);
+    margin-bottom:5px;
+  }
+  .find-out ol{list-style:none;counter-reset:fq;}
+  .find-out li{counter-increment:fq;margin-bottom:7px;break-inside:avoid;}
+  .find-out li .q{
+    display:flex;gap:9px;font-size:0.96rem;font-weight:600;margin-bottom:1px;line-height:1.3;
+  }
+  .find-out li .q::before{
+    content:counter(fq);
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.82rem;
+    background:var(--ac);color:#fff;border-radius:999px;
+    min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+    flex:0 0 20px;margin-top:2px;
+  }
+  .lines .wl{border-bottom:0.35mm solid var(--rule);height:8mm;}
+
+  /* ---------- going further ---------- */
+  .go-deeper{
+    border-radius:12px;padding:9px 20px 10px;margin-bottom:10px;
+    background:var(--ac-soft);border-left:6px solid var(--ac);
+    break-inside:avoid;
+  }
+  .go-deeper p.gd-q{font-size:0.96rem;font-weight:600;margin-bottom:1px;line-height:1.3;}
+  .go-deeper .lines .wl{border-bottom:0.35mm solid var(--rule);height:8mm;}
+
+  /* ---------- watch or read ---------- */
+  .watch{
+    border:1.5px dashed var(--line);border-radius:12px;
+    padding:8px 18px;margin-bottom:10px;background:#fdfcfa;
+    break-inside:avoid;
+  }
+  .watch .url{
+    display:block;font-family:'Source Sans 3',monospace;font-size:0.82rem;
+    color:var(--ac-ink);word-break:break-all;line-height:1.35;margin-top:2px;
+  }
+  .watch .nolink{font-size:0.95rem;font-weight:600;}
+
+  /* ---------- teach it footer band ---------- */
+  .teach-it{
+    margin-top:auto;background:var(--charcoal);color:#fff;
+    border-radius:12px;padding:10px 20px;
+    display:flex;align-items:center;gap:16px;
+    break-inside:avoid;
+  }
+  .teach-it .ti-tag{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:0.76rem;
+    letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;
+    background:var(--ac);border-radius:999px;padding:4px 14px;
+  }
+  .teach-it p{font-size:0.97rem;}
+
+  /* ---------- print ---------- */
+  @page{size:A4;margin:11mm 12mm;}
+  @media print{
+    body{background:#fff;}
+    .no-print-banner{display:none;}
+    .page{
+      max-width:none;margin:0;padding:0;
+      border-radius:0;box-shadow:none;
+      min-height:0;height:273mm;
+    }
+  }
+  @media screen{
+    .page{min-height:1000px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print-banner">
+  <span class="npb-tag">Teacher note</span>
+  <p>Six station cards, one per A4 sheet. Print one card per station and hand it to the group. Model answers are in the capture sheet teacher guide.</p>
+</div>
+
+<!-- ================= STATION 1: AIR TO BREATHE ================= -->
+<section class="page st1" id="station-1">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 1</span>
+    <h1>Air to breathe</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>On Earth, air is all around us and about a fifth of it is oxygen. Inside a sealed spacecraft no fresh air comes in, and the carbon dioxide the crew breathe out would slowly poison them if it built up. You cannot open a window in space.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>The station makes its own oxygen by using electricity to split water into oxygen and hydrogen. Other machines scrub the carbon dioxide back out of the air, so it is cleaned and refreshed all day and night. On a spacewalk, the backpack on the spacesuit does the same job for one person.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">Where does the oxygen on the station come from?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Why is carbon dioxide a problem in a sealed spacecraft?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">What does the spacesuit backpack do?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">The oxygen machine splits water to make air. What else is that same water needed for on a long trip, and why could sharing it be a problem?</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="nolink">No link needed. Everything you need is on this card.</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, explain how the crew keep breathing when no fresh air can get in.</p>
+  </div>
+</section>
+
+<!-- ================= STATION 2: WATER TO DRINK ================= -->
+<section class="page st2" id="station-2">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 2</span>
+    <h1>Water to drink</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>Water is heavy, so a spacecraft cannot carry enough for a long journey. There are no deliveries once you leave, and no rivers or taps in space.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>The station recycles about 98 per cent of its water. It collects sweat, the moisture in the crew's breath, and even their urine, cleans it, and turns it back into safe drinking water. Astronauts joke that yesterday's coffee becomes today's coffee.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">About how much of the station's water is recycled?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Name two things the water is collected from.</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Why can a spacecraft not simply carry all the water it needs?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">A crew of four each need about four litres of water a day. Work out how much that is for one week. Then explain why recycling matters even more on a three-year trip to Mars.</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="url">https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, amaze the class with where their drinking water really comes from.</p>
+  </div>
+</section>
+
+<!-- ================= STATION 3: FOOD TO EAT ================= -->
+<section class="page st3" id="station-3">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 3</span>
+    <h1>Food to eat</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>There is no fridge to restock and no fresh food once you pass the Moon. Food must be light, last a long time, and make no crumbs, because crumbs float and can clog machines. Taste also fades in space.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>Most meals are dried or sealed to last for months, and eaten by adding water or warming them up. Crews also grow small fresh crops like lettuce and mustard greens in a garden box called Veggie, lit by red and blue lights. Fresh food is good for the body and lifts the crew's mood.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">Why must space food make no crumbs?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">How is dried food made ready to eat?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">What do crews grow fresh in space, and why does it help?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">Growing food takes up space, power and a crew member's time. Explain why NASA still thinks it is worth doing on a long mission.</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="url">https://www.nasa.gov/directorates/esdmd/hhp/space-food-systems/</span>
+    <span class="url">https://www.nasa.gov/missions/station/ways-the-international-space-station-helps-us-study-plant-growth-in-space/</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, tell the class how a crew eats well millions of miles from the nearest shop.</p>
+  </div>
+</section>
+
+<!-- ================= STATION 4: EXERCISE ================= -->
+<section class="page st4" id="station-4">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 4</span>
+    <h1>Exercise</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>In space there is almost no gravity, so muscles and bones barely have to work. They quickly grow weaker and thinner, and astronauts can lose bone every month they are up there.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>Astronauts exercise for about two hours every single day. They run on a treadmill while bungee straps hold them down, cycle on a bike with no seat, and pull against a machine that uses suction instead of weights, because weights are useless with no gravity. Some come home stronger than they left.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">Why do muscles and bones grow weaker in space?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">About how long do astronauts exercise each day?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Why will ordinary weights not work in space?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">Design a rule that would make sure nobody on a Mars crew ever skips their two hours, even when they are tired or busy.</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="url">https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, show the class how astronauts stop their bodies wasting away.</p>
+  </div>
+</section>
+
+<!-- ================= STATION 5: SLEEP ================= -->
+<section class="page st5" id="station-5">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 5</span>
+    <h1>Sleep</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>In space there is no up or down and nothing to lie on, so a sleeping astronaut would drift about and bump into things. The station is noisy, and the crew see 16 sunrises a day, which confuses the body's clock.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>Each astronaut has a small padded sleep pod about the size of a phone booth. They zip into a sleeping bag strapped to the wall so they do not float away, and wear earplugs and an eye mask. The whole crew follows one clock so they keep a steady routine.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">Why do astronauts strap themselves down to sleep?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">How many sunrises do they see in one day?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Name two things that make sleeping in space hard.</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">With 16 sunrises a day and no real night, how could a crew trick their bodies into knowing when it is time to sleep?</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="url">https://www.nasa.gov/international-space-station/suni-iss-tour/</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, describe the strangest bedtime in the universe.</p>
+  </div>
+</section>
+
+<!-- ================= STATION 6: RIGHT TEMPERATURE AND PROTECTION ================= -->
+<section class="page st6" id="station-6">
+  <div class="brand-strip">
+    <span class="school">Roseville College &nbsp;|&nbsp; Year 5 &nbsp;|&nbsp; How the World Works</span>
+    <span class="pack">Staying Alive: Station Cards</span>
+  </div>
+  <div class="page-head">
+    <span class="st-num">Station 6</span>
+    <h1>Right temperature and protection</h1>
+    <span class="head-sub">Your group becomes<br>the expert on this one</span>
+  </div>
+
+  <div class="puzzle">
+    <span class="block-label">The problem</span>
+    <p>Space is a place of extremes. In sunlight a spacewalking astronaut can face about 120 degrees Celsius, and in shadow about minus 150. There is also radiation, and dust that moves faster than a bullet.</p>
+  </div>
+
+  <div class="solve">
+    <span class="block-label">How they solve it</span>
+    <p>The spacecraft controls its own temperature inside. To go outside, an astronaut wears a spacesuit, which is really a one-person spacecraft. It has thick insulation like a thermos, an undersuit threaded with about 90 metres of water tubes to carry away body heat, a backpack of oxygen, and a gold-tinted visor against the fierce sunlight.</p>
+  </div>
+
+  <div class="find-out">
+    <h2>Find out</h2>
+    <ol>
+      <li>
+        <span class="q">How hot and how cold can it get on a spacewalk?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">How does the suit stop the astronaut overheating?</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+      <li>
+        <span class="q">Name two dangers the spacesuit protects against.</span>
+        <div class="lines"><div class="wl"></div><div class="wl"></div></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="go-deeper">
+    <span class="block-label">Going further</span>
+    <p class="gd-q">One suit has to keep an astronaut cool in blazing sun and warm in freezing shadow. Explain how it can do both opposite jobs at once.</p>
+    <div class="lines"><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+  </div>
+
+  <div class="watch">
+    <span class="block-label">Watch or read</span>
+    <span class="url">https://www.nasa.gov/humans-in-space/what-is-a-spacesuit/</span>
+  </div>
+
+  <div class="teach-it">
+    <span class="ti-tag">Teach it</span>
+    <p>In 60 seconds, explain why a spacesuit is really a tiny spaceship.</p>
+  </div>
+</section>
+
+</body>
+</html>
